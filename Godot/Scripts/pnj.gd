@@ -1,0 +1,603 @@
+extends CharacterBody2D
+
+# ======================================================
+# --- CONFIGURATION --- (exportée dans l'inspecteur)
+# ======================================================
+@export var fiche: FichePNJ
+@export var distance_vision: int = 4
+@export var vitesse_marche : float = 64.0
+
+# ======================================================
+# --- VARIABLES D'ETAT ---
+# ======================================================
+var etape_actuelle: EtapeDialogue    # L'étape de dialogue en cours 
+var categorie_actuelle: String = "dialogue_debut"
+var index_actuel: int = 0
+
+var quete_completee: bool = false
+var est_en_dialogue: bool = false
+var est_en_train_de_marcher : bool = false
+var cible_marche : Vector2 = Vector2.ZERO
+var position_intiale: Vector2        # Position de départ snappée à la grille
+var direction_initiale: String
+var peut_combattre: bool = true
+var timers_actifs: Dictionary = {}
+var manager_ui: MessageManagerUI # Variable pour stocker le manager
+enum State {IDLE, WALKING, DIALOGUE, RETURNING}
+var etat_actuel: State = State.IDLE
+
+var _en_attente_condition: bool = false
+var _coolldown_detection: bool = false       # Empêche la redétection pendant le retour
+var _est_a_sa_place: bool = true
+var _zones_blocage_actives: Array[Area2D] = []
+
+@onready var sprite = $Sprite
+@onready var raycast = $RayCast2D
+
+# ======================================================
+# --- INITIALISATION ---
+# ======================================================
+
+func _ready():
+	manager_ui = get_tree().root.find_child("MessageManager", true, false)
+	
+	position_intiale = Vector2(
+		round(global_position.x / 32.0) * 32.0,
+		round(global_position.y / 32.0) * 32.0
+	)
+	if fiche:
+		_actualiser_etape_par_index()
+		direction_initiale = fiche.direction_depart
+		configurer_vision(direction_initiale)
+		_maj_animation("idle")
+	_verifier_condition_presence()
+
+func _verifier_condition_presence():
+	if not fiche or not fiche.condition_presence: return
+	
+	var cp = fiche.condition_presence
+	if cp.cle_etat == "": return
+	
+	var global = get_tree().root.find_child("Global", true, false)
+	if not global: return
+	
+	if global.get_etat(cp.cle_etat) != cp.valeur_attendue: return
+	
+	match cp.action:
+		"CACHER":
+			hide()
+			set_process(false)
+			set_physics_process(false)
+		"SUPPRIMER":
+			queue_free()
+		"DEPLACER":
+			global_position = cp.position_cible * 32
+
+func _actualiser_etape_par_index():
+	if not fiche: return
+	
+	var point_entree = fiche.get(categorie_actuelle)
+	if not point_entree: return
+	var etape_temp = point_entree
+	for i in range(index_actuel):
+		if etape_temp and etape_temp.etape_suivante:
+			etape_temp = etape_temp.etape_suivante
+		else:
+			index_actuel = i
+			break
+	etape_actuelle = etape_temp
+	_mettre_a_jour_zones_blocage()
+	
+		
+# ======================================================
+# --- BOUCLES PRINCIPALES ---
+# ======================================================
+		
+func _process(_delta):
+	# Gère les boutons A/B pendant un dialogue actif
+	if not est_en_dialogue: return
+	if est_en_train_de_marcher: return
+	if not MessageManagerUI.instance.dialogue_ouvert: return
+	
+	if Input.is_action_just_pressed("bouton_a"):
+		valider_ou_continuer()
+		Input.action_release("bouton_a")
+	elif Input.is_action_just_pressed("bouton_b"):
+		# B interdit si COMBAT ou si l'etape a des zones de blocage
+		if etape_actuelle and etape_actuelle.action_type != "COMBAT" \
+		and etape_actuelle.zones_blocage.is_empty():
+			quitter_dialogue()
+			Input.action_release("bouton_b")
+		
+func _physics_process(_delta):
+	if etat_actuel == State.IDLE and etape_actuelle and etape_actuelle.detection_raycast:
+		_detecter_joueur()
+		
+# ======================================================
+# --- SYSTEME DE DETECTION & INTERACTION PAR RAYCAST ---
+# ======================================================
+		
+func _detecter_joueur():
+	if _coolldown_detection or etat_actuel != State.IDLE: return
+	if not peut_combattre: return
+	if not raycast.is_colliding(): return
+	var objet = raycast.get_collider()
+	if not objet or not objet.is_in_group("Joueur"): return
+	if MessageManagerUI.instance and MessageManagerUI.instance.dialogue_ouvert: return
+	
+	_bloquer_joueur(true)
+			
+	var ma_grille_pos = global_position.snapped(Vector2(32, 32))
+	var joueur_grille_pos = objet.global_position.snapped(Vector2(32, 32))
+	var diff = ma_grille_pos - joueur_grille_pos
+	var dir_joueur = Vector2.ZERO
+	
+	if abs(diff.x) > abs(diff.y):
+		dir_joueur.x = sign(diff.x)
+	else:
+		dir_joueur.y = sign(diff.y)
+	
+	var point_arret = joueur_grille_pos + (dir_joueur * 32.0)
+	
+	if point_arret == global_position:
+		_coolldown_detection = true
+		if not est_en_dialogue:
+			if _en_attente_condition:
+				interagir()
+			else:
+				_demarrer_dialogue_depuis_raycast(objet)
+		return
+		
+	_orienter_vers(objet.global_position)
+	marcher_vers(point_arret)
+	_est_a_sa_place = false
+			
+func _demarrer_dialogue_depuis_raycast(objet: Node2D):
+	est_en_dialogue = true
+	
+	etat_actuel = State.DIALOGUE
+	raycast.enabled = false
+	
+	_orienter_vers(objet.global_position)
+	_orienter_joueur_vers_nous(objet)
+	# Attend que A soit relaché pour ne pas sauter la premiere replique
+	await get_tree().process_frame
+	afficher_etape_actuelle()
+			
+func interagir():
+	# Appelé par joueur_logique quand le joueur appuie sur A devant un PNJ
+	if _en_attente_condition:
+		est_en_dialogue = true
+		_bloquer_joueur(true)
+		var joueur = get_tree().get_first_node_in_group("Joueur")
+		if joueur:
+			_orienter_vers(joueur.global_position)
+			_orienter_joueur_vers_nous(joueur)
+		if _verifier_si_condition_ok():
+			_en_attente_condition = false
+			var cond = etape_actuelle.condition_pour_suivant
+			if cond and cond.temps_secondes > 0 and cond.type_condition != "TEMPS_ECOULE":
+				afficher_etape_actuelle()
+				lancer_timer_custom("CONDITION_STEP", cond.temps_secondes, cond.mode_declenchement == "POP_UP_AUTO")
+				await timers_actifs["CONDITION_STEP"].timeout
+			_appliquer_saut_etape()
+			afficher_etape_actuelle()
+		else:
+			manager_ui.ouvrir_fenetre()
+			manager_ui.play_text(str(fiche.nom), " : ", "Reviens me voir plus tard...")
+			await get_tree().create_timer(1.5).timeout
+			quitter_dialogue()
+		return
+
+	if est_en_dialogue: return
+
+	est_en_dialogue = true
+	_bloquer_joueur(true)
+	var joueur = get_tree().get_first_node_in_group("Joueur")
+	if joueur:
+		_orienter_vers(joueur.global_position)
+		_orienter_joueur_vers_nous(joueur)
+	_actualiser_etape_par_index()
+	afficher_etape_actuelle()
+	
+# ======================================================
+# --- LOGIQUE DES DIALOGUES ---
+# ======================================================
+			
+func afficher_etape_actuelle():
+	if not etape_actuelle or not manager_ui:
+		quitter_dialogue()
+		return
+	manager_ui.ouvrir_fenetre()
+	manager_ui.play_text(str(fiche.nom), " : ", str(etape_actuelle.texte).replace("{nom}", Global.joueur_nom))
+	
+func valider_ou_continuer():
+	if not manager_ui: return
+	# Si le texte defile encore, on le finit instantanement
+	if manager_ui.est_en_train_de_defiler:
+		manager_ui.forcer_fin_defilement()
+		return
+	
+	if etape_actuelle.courrier.size() > 0:
+		for msg in etape_actuelle.courrier:
+			var deja_envoye = Global.messages.any(func(m): return m.id == msg.id)
+			if deja_envoye: continue
+			
+			var msg_copie = msg.duplicate()
+			msg_copie.contenu = msg_copie.contenu.replace("{nom}", Global.joueur_nom)
+			msg_copie.destinataire = Global.joueur_nom
+			Global.ajouter_message(msg_copie)
+	
+	await _executer_action()
+	
+	if not est_en_dialogue: return
+		
+	var cond = etape_actuelle.condition_pour_suivant
+		
+	if not cond or cond.type_condition == "AUCUNE":
+		if cond and cond.temps_secondes > 0:
+			# Condition temporelle -> ferme le dialogue et lance le timer
+			quitter_dialogue()
+			lancer_timer_custom("CONDITION_STEP", cond.temps_secondes, cond.mode_declenchement == "POP_UP_AUTO")
+		else:
+			# Pas de condition -> passe à l'etape suivante directement
+			_appliquer_saut_etape()
+			if etape_actuelle and est_en_dialogue:
+				afficher_etape_actuelle()
+		return
+	
+	quitter_dialogue()
+	_en_attente_condition = true
+	
+	match cond.type_condition:
+		"INTERACTION": pass
+		"COMBAT_VICTOIRE": pass
+		"TEMPS_ECOULE":
+			lancer_timer_custom("CONDITION_STEP", cond.temps_secondes, cond.mode_declenchement == "POP_UP_AUTO")
+		"OBJET": pass # A relier plus tard au futur systeme d'inventaire
+
+func _executer_action():
+	# Dispatcher central des actions selon le type de l'etape actuelle
+	if not etape_actuelle: return
+	match etape_actuelle.action_type:
+		"AUCUNE": pass
+		"BLOQUER_PASSAGE":
+			await _action_bloquer_passage()
+		"DONNER_OBJET": pass # A implementer
+		"COMBAT": pass # Géré ailleurs
+		"QUETE": pass # A implementer
+		"MODIFIER_ETAT": _action_modifier_etat()
+		"DECLENCHER_CINEMATIQUE": _action_declancher_cinematique()
+		
+# ======================================================
+# --- VERIFICATION DES CONDITIONS --- (chaîne recursive)
+# ======================================================
+
+func _verifier_si_condition_ok() -> bool:
+	# Retourne true si au moins une condition de la chaine est remplie
+	if not etape_actuelle.condition_pour_suivant:
+		return true
+	return _verifier_condition_chaine(etape_actuelle.condition_pour_suivant)
+		
+func _verifier_condition_chaine(cond: ConditionDialogue) -> bool:
+	if not cond: return false
+	var resultat = false
+	match cond.type_condition:
+		"AUCUNE": resultat = true
+		"INTERACTION": resultat = true
+		"COMBAT_VICTOIRE": resultat = !peut_combattre
+		"TEMPS_ECOULE": resultat = not timers_actifs.has("CONDITION_STEP")
+		"OBJET": resultat = false # A relier plus tard au futur systeme d'inventaire
+	if resultat: return true
+	if cond.condition_suivante:
+		return _verifier_condition_chaine(cond.condition_suivante)
+	return false
+		
+func _appliquer_saut_etape():
+	# Saute à la bonne etape selon la première condition remplie
+	var cond = _trouver_condition_remplie(etape_actuelle.condition_pour_suivant)
+	if not cond or cond.destination_type == "ETAPE_SUIVANTE":
+		index_actuel += 1
+	else:
+		match cond.destination_type:
+			"DIALOGUE_DEBUT": categorie_actuelle = "dialogue_debut"
+			"DIALOGUE_QUETE_EN_COURS": categorie_actuelle = "dialogue_quete_en_cours"
+			"DIALOGUE_APRES_QUETE": categorie_actuelle = "dialogue_apres_quete"
+		index_actuel = cond.index_etape
+	_actualiser_etape_par_index()
+	if not etape_actuelle:
+		quitter_dialogue()
+		
+func _trouver_condition_remplie(cond: ConditionDialogue) -> ConditionDialogue:
+	# Retourne la premiere condition remplie dans la chaîne
+	if not cond: return null
+	var resultat = false
+	match cond.type_condition:
+		"AUCUNE": resultat = true
+		"INTERACTION": resultat = true
+		"COMBAT_VICTOIRE": resultat = !peut_combattre
+		"TEMPS_ECOULE": resultat = not timers_actifs.has("CONDITION_STEP")
+		"OBJET": resultat = false
+	if resultat: return cond
+	if cond.condition_suivante:
+		return _trouver_condition_remplie(cond.condition_suivante)
+	return cond
+	
+# ======================================================
+# --- MOUVEMENTS ET ORIENTATION ---
+# ======================================================
+
+func marcher_vers(destination: Vector2):
+	if etat_actuel == State.WALKING: return
+	cible_marche = Vector2(
+		round(destination.x / 32.0) * 32.0,
+		round(destination.y / 32.0) * 32.0
+	)
+	est_en_train_de_marcher = true
+	etat_actuel = State.WALKING
+	sprite.play("marche_" + _calculer_direction_string(destination - global_position))
+	
+	var distance = global_position.distance_to(cible_marche)
+	var duree = distance / vitesse_marche
+	
+	var tween = create_tween()
+	tween.tween_property(self, "global_position", cible_marche, duree).set_trans(Tween.TRANS_LINEAR)
+	await tween.finished
+	
+	s_arreter()
+	
+func s_arreter():
+	est_en_train_de_marcher = false
+	etat_actuel = State.IDLE
+	velocity = Vector2.ZERO
+	cible_marche = Vector2(-9999, -9999)
+	
+	if global_position.distance_to(position_intiale) < 5:
+		# Le PNJ est revenu a sa place initiale
+		_est_a_sa_place = true 
+		_orienter_vers_string(direction_initiale)
+		return
+			
+	# Le PNJ vient d'arriver devant le joueur -> démarre le dialogue
+	_maj_animation("idle")
+	if _en_attente_condition:
+		interagir()
+		return
+	est_en_dialogue = true
+	etat_actuel = State.DIALOGUE
+	raycast.enabled = false
+	_bloquer_joueur(true)
+	var joueur = get_tree().get_first_node_in_group("Joueur")
+	if joueur:
+		_orienter_vers(joueur.global_position)
+		_orienter_joueur_vers_nous(joueur)
+	await get_tree().process_frame
+	afficher_etape_actuelle()
+
+func _orienter_vers(pos: Vector2):
+	sprite.play("turn_" + _calculer_direction_string(pos - global_position))
+	
+func _orienter_vers_string(dir: String):
+	sprite.play("turn_" + dir)
+
+func _calculer_direction_string(diff: Vector2) -> String:
+	if abs(diff.x) > abs(diff.y):
+		return "droite" if diff.x > 0 else "gauche"
+	else:
+		return "bas" if diff.y > 0 else "haut"
+		
+func _orienter_joueur_vers_nous(joueur: Node2D):
+	var mouvement = joueur.get_node_or_null("Mouvement")
+	var sprite_joueur = joueur.get_node_or_null("AnimatedSprite2D")
+	if not mouvement: return
+	var diff = global_position - joueur.global_position
+	var dir = Vector2.ZERO
+	
+	if abs(diff.x) > abs(diff.y):
+		dir.x = sign(diff.x)
+	else:
+		dir.y = sign(diff.y)
+		
+	mouvement.derniere_direction = dir
+	
+	if sprite_joueur and sprite_joueur.has_method("play"):
+		var dir_str = _calculer_direction_string(dir)
+		sprite_joueur.play("idle " + dir_str)
+		
+func _bloquer_joueur(bloquer: bool):
+	for joueur in get_tree().get_nodes_in_group("Joueur"):
+		joueur.joueur_bloque = bloquer
+		joueur._bloquer_joueur(bloquer)
+		
+# ======================================================
+# --- GESTION DES TIMERS ---
+# ======================================================
+
+func lancer_timer_custom(nom: String, duree: float, popup_auto: bool = false):
+	var t = get_tree().create_timer(duree)
+	timers_actifs[nom] = t
+	await t.timeout
+	timers_actifs.erase(nom)
+	if popup_auto:
+		_declencher_popup_securise()
+
+func _declencher_popup_securise():
+	while MessageManagerUI.instance.box.visible:
+		await get_tree().create_timer(0.5).timeout
+	_bloquer_joueur(true)
+	_appliquer_saut_etape()
+	est_en_dialogue = true
+	afficher_etape_actuelle()
+	
+# ======================================================
+# --- GESTION DU BLOCAGE DE PASSAGE ---
+# ======================================================
+
+func _mettre_a_jour_zones_blocage():
+	# suppime les zones de l'etape prcedente et crée celles de l'etape actuelle
+	for zone in _zones_blocage_actives:
+		zone.queue_free()
+	_zones_blocage_actives.clear()
+	
+	if not etape_actuelle or etape_actuelle.zones_blocage.is_empty(): return
+	
+	for data in etape_actuelle.zones_blocage:
+		var area = Area2D.new()
+		var shape = CollisionShape2D.new()
+		var rect = RectangleShape2D.new()
+		rect.size = data.taille * 32
+		shape.shape = rect
+		area.add_child(shape)
+		# Position depuis le coin supérieur gauche + demi-taille pour centrer
+		area.position = (data.position * 32) + (data.taille * 8)
+		area.collision_layer = 3
+		area.collision_mask = 1
+		add_child(area)
+		_zones_blocage_actives.append(area)
+
+func _action_bloquer_passage():
+	# Repousse le joueur dans la direction configurée sur la zone la plus proche
+	var joueur = get_tree().get_first_node_in_group("Joueur")
+	if not joueur: return
+	var mouvement = joueur.get_node_or_null("Mouvement")
+	if not mouvement or mouvement.est_en_marche: return
+	
+	_coolldown_detection = true
+	
+	# Trouve la zone la plus proche du joueur
+	var zone_plus_proche: ZoneBlocageData = null
+	var distance_min = INF
+	for data in etape_actuelle.zones_blocage:
+		var centre_zone = global_position + (data.position * 32) + (data.taille * 16)
+		var dist = joueur.global_position.distance_to(centre_zone)
+		if dist < distance_min:
+			distance_min = dist
+			zone_plus_proche = data
+	if not zone_plus_proche: return
+	
+	var direction_recul = Vector2.ZERO
+	match zone_plus_proche.direction_recul:
+		"haut": direction_recul = Vector2(0, -1)
+		"bas": direction_recul = Vector2(0, 1)
+		"gauche": direction_recul = Vector2(-1, 0)
+		"droite": direction_recul = Vector2(1, 0)
+		 
+	var destination = Vector2(
+		round((joueur.global_position.x + round(direction_recul.x) * 32) / 32.0) * 32.0,
+		round((joueur.global_position.y + round(direction_recul.y) * 32) / 32.0) * 32.0
+	)
+	mouvement.est_en_marche = true
+	var tween = joueur.create_tween()
+	tween.tween_property(joueur, "global_position", destination, 0.15)
+	await tween.finished
+	mouvement.est_en_marche = false
+
+# ======================================================
+# --- MODIFICATION D'ÉTAT ---
+# ======================================================
+
+func _action_modifier_etat():
+	if etape_actuelle.cle_etat_a_modifier == "": return
+	var global = get_tree().root.find_child("Global", true, false)
+	if not global: return
+	global.set_etat(etape_actuelle.cle_etat_a_modifier, etape_actuelle.valeur_etat)
+
+# ======================================================
+# --- DÉCLENCHEMANT DE CINÉMATIQUE ---
+# ======================================================
+
+func _action_declancher_cinematique():
+	if not etape_actuelle.script_cinematique: return
+	var cinema = get_tree().root.find_child("CinematiqueManager", true, false)
+	if not cinema: return
+	quitter_dialogue()
+	cinema.jouer(etape_actuelle.script_cinematique)
+
+# ======================================================
+# --- COMBAT ---
+# ======================================================
+
+func terminer_combat(victoire: bool):
+	if victoire and etape_actuelle:
+		MessageManagerUI.instance.play_text(str(fiche.nom), " : ", etape_actuelle.message_victoire_perso)
+		await get_tree().create_timer(2.0).timeout
+		MessageManagerUI.instance.play_text("Système", " : ", "Vous gagnez " + str(etape_actuelle.argent_recompense) + " $.")
+		peut_combattre = false
+		lancer_timer_custom("RECOMBATTRE", etape_actuelle.delai_recombattre_secondes)
+		timers_actifs["RECOMBATTRE"].timeout.connect(func(): peut_combattre = true)
+	else:
+		MessageManagerUI.instance.play_text("Système", " : ", "Defaite... retour au centre Pokémon")
+	quitter_dialogue()
+
+# ======================================================
+# --- FIN DE DIALOGUE ET RETOUR A LA PLACE
+# ======================================================
+
+func quitter_dialogue():
+	est_en_dialogue = false
+	etat_actuel = State.IDLE
+	_coolldown_detection = true
+	
+	# Garde _en_attente_condition si la condition est INTERACTION
+	var cond = etape_actuelle.condition_pour_suivant if etape_actuelle else null
+	if not cond or cond.type_condition != "INTERACTION":
+		_en_attente_condition = false
+	
+	if manager_ui:
+		manager_ui.fermer_fenetre()
+		
+	# Gère le retour à la position initiale selon le mode configuré
+	if etape_actuelle and etape_actuelle.mode_retour == "RETOUR_IMMEDIAT":
+		if global_position.distance_to(position_intiale) > 5:
+			marcher_vers(position_intiale)
+			_orienter_vers_string(direction_initiale)
+			_est_a_sa_place = false
+		else:
+			_est_a_sa_place = true
+			_orienter_vers_string(direction_initiale)
+	elif etape_actuelle and etape_actuelle.mode_retour == "RETOUR_HORS_CHAMP":
+		etat_actuel = State.RETURNING
+		while get_viewport().get_visible_rect().has_point(get_global_transform_with_canvas().origin):
+			await get_tree().create_timer(1.0).timeout
+		marcher_vers(position_intiale)
+		_orienter_vers_string(direction_initiale)
+		
+	# Si dernière étape sans condition -> repart e l'étape 0 à la prochaine interaction
+	if etape_actuelle and not etape_actuelle.etape_suivante and not cond:
+		index_actuel = -1
+		categorie_actuelle = "dialogue_debut"
+	_actualiser_etape_par_index()
+	_attendre_retour_et_degagement()
+	
+func _attendre_retour_et_degagement():
+	# Etape 1 : attend que le PNJ soit revenu à sa position initiale
+	if not _est_a_sa_place:
+		while not _est_a_sa_place:
+			await get_tree().create_timer(0.1).timeout
+	# Etape 2 : attend que le joueur se dégage du raycast
+	raycast.enabled = true
+	
+	while raycast.is_colliding():
+		var objet = raycast.get_collider()
+		if objet and objet.is_in_group("Joueur"):
+			await get_tree().create_timer(0.1).timeout
+		else:
+			break
+	_coolldown_detection = false
+	etat_actuel = State.IDLE
+
+# ======================================================
+# --- UTILITAIRES ---
+# ======================================================
+
+func configurer_vision(direction):
+	# Oriente le RayCast selon la direction du pnj
+	match direction:
+		"bas": raycast.target_position = Vector2(0, distance_vision * 32)
+		"haut": raycast.target_position = Vector2(0, -distance_vision * 32)
+		"gauche": raycast.target_position = Vector2(-distance_vision * 32, 0)
+		"droite": raycast.target_position = Vector2(distance_vision * 32, 0)
+		
+func _maj_animation(prefixe: String):
+	sprite.play(prefixe + "_" + fiche.direction_depart)
+		

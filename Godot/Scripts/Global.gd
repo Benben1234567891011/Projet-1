@@ -1,0 +1,164 @@
+extends Node
+
+signal personnages_prets
+
+# ======================================================
+# --- SIGNAUX GLOBAUX DU JEU ---
+# ======================================================
+signal starter_recupere
+signal objet_recupere(nom_objet: String)
+signal quete_completee(nom_quete: String)
+
+# ======================================================
+# --- COMPTE ---
+# ======================================================
+var compte_email: String = ""
+var compte_pseudo: String = ""
+var compte_mdp: String = ""
+var compte_date_creation: String = _get_date_actuelle()
+var compte_temps_de_connexion: float = 0.0
+var compte_en_ligne: bool = false
+var personnages: Array[Personnage] = []
+var personnage_actif: Personnage = null
+var est_pret: bool = false
+
+# ======================================================
+# MEMOIRE PERSISTANTE DU JEU
+# ======================================================
+# Dictionnaire central depuis n'importe quel script
+# Exemples de clés : "starter_recupere", "mere_a_parle", "rival_parti"
+var joueur_nom: String:
+	get: return personnage_actif.nom if personnage_actif else ""
+var joueur_genre: String: # "garcon" ou "fille"
+	get: return personnage_actif.genre if personnage_actif else ""
+var messages: Array:
+	get: return personnage_actif.messages if personnage_actif else []
+var etat_jeu: Dictionary:
+	get: return personnage_actif.etat_jeu if personnage_actif else {}
+
+func _process(delta):
+	if compte_en_ligne:
+		compte_temps_de_connexion += delta
+
+func _get_date_actuelle():
+	var datetime = Time.get_datetime_dict_from_system()
+	return "%02d/%02d/%04d %02dh%02dmin%02ds" % [datetime.day, datetime.month, datetime.year, datetime.hour, datetime.minute, datetime.second]
+
+# ======================================================
+# --- METHODES MESSAGES ---
+# ======================================================
+func ajouter_message(msg: Message):
+	if not personnage_actif: return
+	personnage_actif.messages.append(msg)
+	SaveManager.sauvegarder()
+
+func get_messages_recus() -> Array:
+	if not personnage_actif: return []
+	return personnage_actif.messages.filter(func(m): return m.type == "recu")
+
+func get_messages_envoyes() -> Array:
+	if not personnage_actif: return []
+	return personnage_actif.messages.filter(func(m): return m.type == "envoye")
+
+# ======================================================
+# --- METHODES ETAT ---
+# ======================================================
+func get_etat(cle: String, valeur_defaut = false):
+	# Retourne la valeur de la clé, ou valeur_defaut si elle n'existe pas encore
+	if not personnage_actif: return valeur_defaut
+	return personnage_actif.etat_jeu.get(cle, valeur_defaut)
+	
+func set_etat(cle: String, valeur):
+	# Ecrit une valeur dans la memoire du jeu
+	if not personnage_actif: return
+	personnage_actif.etat_jeu[cle] = valeur
+	SaveManager.sauvegarder()
+
+# Cette fonction va décider quelle est la meilleure liste de personnages
+func synchroniser_les_listes(liste_cloud_json: Array):
+	print("Début de la synchronisation...")
+	
+	# Sécurité si le pseudo est vide
+	if compte_pseudo == "":
+		print("Erreur: pseudo vide dans Global")
+		est_pret = true
+		SupabaseManager.connexion_reussie.emit()
+		return
+	
+	# 1. On transforme le JSON du Cloud en objets Personnages
+	var personnages_cloud: Array[Personnage] = []
+	for d in liste_cloud_json:
+		personnages_cloud.append(Personnage.from_dict(d))
+	
+	print("Persos trouvés sur le Cloud : ", personnages_cloud.size())
+	
+	# 2. On récupère TOUS les fichiers de personnages sur l'appareil (via SaveManager)
+	var personnages_locaux: Array[Personnage] = SaveManager.charger_tous_les_persos_locaux(compte_pseudo)
+	
+	print("Persos trouvés sur l'appareil : ", personnages_locaux.size())
+	
+	# 3. COMPARAISON (Le coeur du système)
+	# On commence par mettre tous les persos du Cloud dans la liste finale
+	var liste_finale: Array[Personnage] = []
+	liste_finale.assign(personnages_cloud)
+	
+	for p_local in personnages_locaux:
+		var trouve = false
+		for i in range(liste_finale.size()):
+			if liste_finale[i].nom == p_local.nom:
+				trouve = true
+				# SI LE LOCAL EST PLUS RÉCENT : On remplace le Cloud par le Local
+				if p_local.derniere_maj > liste_finale[i].derniere_maj:
+					print("Sync: ", p_local.nom, " local est plus récent.")
+					liste_finale[i] = p_local
+				liste_finale[i].derniere_maj = Time.get_unix_time_from_system()
+				break
+		# Si le perso local n'est pas du tout sur le Cloud (créé hors-ligne)
+		if not trouve:
+			print("Sync: ", p_local.nom, " n'existe que sur l'appareil. Ajout.")
+			p_local.derniere_maj = Time.get_unix_time_from_system()
+			liste_finale.append(p_local)
+	self.personnages = liste_finale
+	print("SYNCHRO FINIE. Total : ", self.personnages.size())
+	for p in self.personnages:
+		# On simule une sauvegarde pour chaque perso pour créer les fichiers .save
+		_forcer_sauvegarde_locale_initiale(p)
+	est_pret = true
+	personnages_prets.emit()
+	SupabaseManager.connexion_reussie.emit()
+	SaveManager.synchroniser_au_serveur()
+
+func charger_hors_ligne():
+	est_pret = false
+	print("Chargement en mode hors-ligne...")
+	if compte_pseudo == "":
+		print("Erreur : Pseudo vide")
+		return
+	
+	var liste_temp: Array[Personnage] = []
+	
+	# On récupère juste ce qu'il y a sur le téléphone
+	var trouves = SaveManager.charger_tous_les_persos_locaux(compte_pseudo)
+	
+	if trouves is Array:
+		liste_temp.assign(trouves)
+	
+	self.personnages = liste_temp
+	print("Persos locaux chargés : ", self.personnages.size())
+	
+	# On prévient l'UI que c'est bon
+	# (On utilise le même signal que pour Supabase pour que liste_personnage.gd réagisse)
+	# On émet le signal manuellement pour changer de scène
+	est_pret = true
+	personnages_prets.emit()
+	SupabaseManager.connexion_reussie.emit()
+
+func _forcer_sauvegarde_locale_initiale(p: Personnage):
+	var pseudo_f = compte_pseudo.strip_edges()
+	var chemin = SaveManager.SAVE_DIR + pseudo_f + "_" + p.nom + ".save"
+	
+	var fichier = FileAccess.open(chemin, FileAccess.WRITE)
+	if fichier:
+		fichier.store_var(p.to_dict())
+		fichier.close()
+		print("Cache local créé pour : ", p.nom)

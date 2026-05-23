@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="FichePNJ" load_steps=2 format=3 uid="uid://eawhvw7o73ym"]
+
+[ext_resource type="Script" uid="uid://cv246dg0b4fte" path="res://Scripts/FichePNJ.gd" id="1_6ubl5"]
+
+[resource]
+script = ExtResource("1_6ubl5")
+nom = "Inconnu"
+direction_depart = "bas"
+metadata/_custom_type_script = "uid://cv246dg0b4fte"

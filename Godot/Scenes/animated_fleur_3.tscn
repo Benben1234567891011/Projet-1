@@ -1,0 +1,45 @@
+[gd_scene load_steps=7 format=3 uid="uid://44axmb1a81ee"]
+
+[ext_resource type="Texture2D" uid="uid://uk65vy5rj3i2" path="res://Asset/_6_4.png" id="1_uvq43"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvq43"]
+atlas = ExtResource("1_uvq43")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r17le"]
+atlas = ExtResource("1_uvq43")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nsx8h"]
+atlas = ExtResource("1_uvq43")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dm5va"]
+atlas = ExtResource("1_uvq43")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_740hv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uvq43")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r17le")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nsx8h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dm5va")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="AnimatedFleur3" type="AnimatedSprite2D"]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_740hv")
+autoplay = "default"
+frame_progress = 0.806305

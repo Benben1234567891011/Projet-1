@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bys4vtjylsh5q"]
+
+[ext_resource type="Script" uid="uid://t4e3c7t0f4vk" path="res://Scripts/Input.gd" id="1_sc3x6"]
+[ext_resource type="Script" uid="uid://dfum8p4qjdav5" path="res://Scripts/joueur_logique.gd" id="1_wr1qv"]
+[ext_resource type="Script" uid="uid://b5yvophs3qpue" path="res://Scripts/Mouvement.gd" id="2_l85yd"]
+[ext_resource type="Script" uid="uid://drd7qkobrndle" path="res://Scripts/collision_ray_cast_2d.gd" id="4_7j7mc"]
+[ext_resource type="SpriteFrames" uid="uid://6ow6iyxqy2lk" path="res://Ressources/SpriteFrames/Joueur/joueur_garcon_sprite_frames.tres" id="4_umn3c"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v1dce"]
+size = Vector2(32, 32)
+
+[node name="Joueur" type="CharacterBody2D" unique_id=995675222 groups=["Joueur"]]
+script = ExtResource("1_wr1qv")
+
+[node name="Collisions" type="CollisionShape2D" parent="." unique_id=676150284]
+position = Vector2(16, 16)
+shape = SubResource("RectangleShape2D_v1dce")
+
+[node name="Input" type="Node" parent="." unique_id=1948330233]
+script = ExtResource("1_sc3x6")
+
+[node name="Mouvement" type="Node" parent="." unique_id=1334413969]
+script = ExtResource("2_l85yd")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1501363550]
+texture_filter = 1
+position = Vector2(16, 4)
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("4_umn3c")
+animation = &"idle bas"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=663098937]
+position = Vector2(16, 16)
+zoom = Vector2(2.12, 2.12)
+position_smoothing_enabled = true
+
+[node name="CollisionRayCast2D" type="RayCast2D" parent="." unique_id=1164928858]
+position = Vector2(16, 16)
+target_position = Vector2(0, 32)
+collide_with_areas = true
+script = ExtResource("4_7j7mc")
+
+[node name="MachineEtat" type="Node" parent="." unique_id=1678142355]
+
+[node name="Roam" type="Node" parent="MachineEtat" unique_id=1650226880]

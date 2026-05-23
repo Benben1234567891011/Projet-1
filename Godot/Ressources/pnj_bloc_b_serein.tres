@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="FichePNJ" format=3 uid="uid://duva8vdw7747f"]
+
+[ext_resource type="Script" uid="uid://cr4elqmq5fvgh" path="res://Scripts/Message.gd" id="1_2u7lk"]
+[ext_resource type="Script" uid="uid://cuo22fo622glf" path="res://Scripts/ConditionDialogue.gd" id="1_aaqm2"]
+[ext_resource type="Script" uid="uid://dcnov32ibxenn" path="res://Scripts/EtapeDialogue.gd" id="1_s2c8b"]
+[ext_resource type="Script" uid="uid://i3cfl86itm6" path="res://Scripts/ZoneBlocageData.gd" id="2_aaqm2"]
+[ext_resource type="Script" uid="uid://cv246dg0b4fte" path="res://Scripts/FichePNJ.gd" id="3_dq5cy"]
+
+[sub_resource type="Resource" id="Resource_fao8w"]
+script = ExtResource("1_aaqm2")
+type_condition = "INTERACTION"
+destination_type = "DIALOGUE_DEBUT"
+metadata/_custom_type_script = "uid://cuo22fo622glf"
+
+[sub_resource type="Resource" id="Resource_ono8w"]
+script = ExtResource("2_aaqm2")
+position = Vector2(1, 1)
+taille = Vector2(1, 7)
+direction_recul = "gauche"
+metadata/_custom_type_script = "uid://i3cfl86itm6"
+
+[sub_resource type="Resource" id="Resource_7qg6i"]
+script = ExtResource("1_s2c8b")
+texte = "C'est trop dangereux !"
+action_type = "BLOQUER_PASSAGE"
+zones_blocage = Array[ExtResource("2_aaqm2")]([SubResource("Resource_ono8w")])
+mode_retour = "RETOUR_IMMEDIAT"
+detection_raycast = true
+condition_pour_suivant = SubResource("Resource_fao8w")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_yge42"]
+script = ExtResource("2_aaqm2")
+position = Vector2(1, 1)
+taille = Vector2(1, 7)
+direction_recul = "gauche"
+metadata/_custom_type_script = "uid://i3cfl86itm6"
+
+[sub_resource type="Resource" id="Resource_nsnfc"]
+script = ExtResource("1_s2c8b")
+texte = "Tu ne peux pas encore aller là bas..."
+zones_blocage = Array[ExtResource("2_aaqm2")]([SubResource("Resource_yge42")])
+mode_retour = "RETOUR_IMMEDIAT"
+detection_raycast = true
+etape_suivante = SubResource("Resource_7qg6i")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_s2c8b"]
+script = ExtResource("2_aaqm2")
+position = Vector2(1, 1)
+taille = Vector2(1, 7)
+direction_recul = "gauche"
+metadata/_custom_type_script = "uid://i3cfl86itm6"
+
+[sub_resource type="Resource" id="Resource_ceje3"]
+script = ExtResource("1_s2c8b")
+zones_blocage = Array[ExtResource("2_aaqm2")]([SubResource("Resource_s2c8b")])
+mode_retour = "RETOUR_IMMEDIAT"
+detection_raycast = true
+etape_suivante = SubResource("Resource_nsnfc")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[resource]
+script = ExtResource("3_dq5cy")
+nom = "Tim"
+dialogue_debut = SubResource("Resource_ceje3")
+metadata/_custom_type_script = "uid://cv246dg0b4fte"
