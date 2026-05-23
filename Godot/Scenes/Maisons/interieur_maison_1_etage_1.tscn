@@ -1,10 +1,10 @@
 [gd_scene format=4 uid="uid://cdgmm7b80bj45"]
 
-[ext_resource type="Texture2D" uid="uid://7nke286rhl6q" path="res://Asset/Tileset/DP_Interieur_part1.png" id="1_aggl0"]
-[ext_resource type="TileSet" uid="uid://bel5nrksxpjso" path="res://Ressources/SpriteFrames/PNJ/Tilesets/meubles_interieur_maison.tres" id="2_m28q4"]
-[ext_resource type="TileSet" uid="uid://0ih8jdppl4yu" path="res://Ressources/SpriteFrames/PNJ/Tilesets/lit.tres" id="3_homer"]
-[ext_resource type="TileSet" uid="uid://dn8keuup3a7i0" path="res://Ressources/SpriteFrames/PNJ/Tilesets/plantes_interieur_maison.tres" id="4_35q8u"]
-[ext_resource type="TileSet" uid="uid://r6pv3q3cwsbw" path="res://Ressources/SpriteFrames/PNJ/Tilesets/ecalier.tres" id="5_bw1in"]
+[ext_resource type="Texture2D" uid="uid://7nke286rhl6q" path="res://Asset/DP_Interieur_part1.png" id="1_aggl0"]
+[ext_resource type="TileSet" uid="uid://bel5nrksxpjso" path="res://Ressources/meubles_interieur_maison.tres" id="2_m28q4"]
+[ext_resource type="TileSet" uid="uid://0ih8jdppl4yu" path="res://Ressources/lit.tres" id="3_homer"]
+[ext_resource type="TileSet" uid="uid://dn8keuup3a7i0" path="res://Ressources/plantes_interieur_maison.tres" id="4_35q8u"]
+[ext_resource type="TileSet" uid="uid://r6pv3q3cwsbw" path="res://Ressources/ecalier.tres" id="5_bw1in"]
 [ext_resource type="PackedScene" uid="uid://cemuqc6eptvte" path="res://Scenes/scene_trigger.tscn" id="6_xqwqe"]
 [ext_resource type="Script" uid="uid://u7e3y1kw2f6a" path="res://Scripts/pc.gd" id="7_d5521"]
 [ext_resource type="PackedScene" uid="uid://bys4vtjylsh5q" path="res://Scenes/joueur.tscn" id="8_qlakp"]
@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://dqpbvmaqr8vck" path="res://Scenes/interface_pc.tscn" id="11_5d1i4"]
 [ext_resource type="PackedScene" uid="uid://pc582xwmqarr" path="res://Scenes/interface_courrier.tscn" id="12_x8tw6"]
 [ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="13_sw3vf"]
-[ext_resource type="Script" uid="uid://dlagk381i4bve" path="res://Scripts/precharge_scene.gd" id="14_8jkjw"]
+[ext_resource type="Script" uid="uid://dlagk381i4bve" path="res://Scripts/precharge_scene.gd" id="14_aggl0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wb38y"]
 texture = ExtResource("1_aggl0")
@@ -1524,4 +1524,4 @@ shape = SubResource("RectangleShape2D_jxq7v")
 [node name="TransitionManager" parent="." unique_id=361303392 instance=ExtResource("13_sw3vf")]
 
 [node name="PrechargeScene" type="Node" parent="." unique_id=451181518]
-script = ExtResource("14_8jkjw")
+script = ExtResource("14_aggl0")
