@@ -60,6 +60,8 @@ func tenter_deplacement(vecteur):
 					sauter(vecteur)
 					return
 			jouer_animation_marche(vecteur)
+			if not SoundManager.son_en_ecoute:
+				SoundManager.play_sfx(SoundManager.bump)
 	else:
 		marcher(vecteur)
 	
