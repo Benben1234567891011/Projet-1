@@ -9,3 +9,6 @@ func _ready() -> void:
 	for trigger in triggers:
 		if trigger.scene_cible != "":
 			ResourceLoader.load_threaded_request(trigger.scene_cible)
+		if trigger.musique_de_la_zone != null:
+			var chemin_musique = trigger.musique_de_la_zone.resource_path
+			ResourceLoader.load_threaded_request(chemin_musique)

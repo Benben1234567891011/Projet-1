@@ -1,8 +1,8 @@
 [gd_scene format=4 uid="uid://011uky8jc6yy"]
 
-[ext_resource type="Texture2D" uid="uid://7nke286rhl6q" path="res://Asset/Tileset/DP_Interieur_part1.png" id="1_pd7i7"]
-[ext_resource type="TileSet" uid="uid://0ih8jdppl4yu" path="res://Ressources/SpriteFrames/PNJ/Tilesets/lit.tres" id="2_2q6t3"]
-[ext_resource type="TileSet" uid="uid://dn8keuup3a7i0" path="res://Ressources/SpriteFrames/PNJ/Tilesets/plantes_interieur_maison.tres" id="3_c6e8b"]
+[ext_resource type="Texture2D" uid="uid://7nke286rhl6q" path="res://Asset/DP_Interieur_part1.png" id="1_pd7i7"]
+[ext_resource type="TileSet" uid="uid://0ih8jdppl4yu" path="res://Ressources/lit.tres" id="2_2q6t3"]
+[ext_resource type="TileSet" uid="uid://dn8keuup3a7i0" path="res://Ressources/plantes_interieur_maison.tres" id="3_c6e8b"]
 [ext_resource type="PackedScene" uid="uid://cemuqc6eptvte" path="res://Scenes/scene_trigger.tscn" id="4_vxpjo"]
 [ext_resource type="PackedScene" uid="uid://bys4vtjylsh5q" path="res://Scenes/joueur.tscn" id="5_e7kbt"]
 [ext_resource type="PackedScene" uid="uid://bcy0s2fm75nxf" path="res://Scenes/canvas_layer.tscn" id="6_mq4vi"]
@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://dqpbvmaqr8vck" path="res://Scenes/interface_pc.tscn" id="8_jp5fj"]
 [ext_resource type="PackedScene" uid="uid://pc582xwmqarr" path="res://Scenes/interface_courrier.tscn" id="9_al82n"]
 [ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="10_n5as2"]
-[ext_resource type="Script" uid="uid://dlagk381i4bve" path="res://Scripts/precharge_scene.gd" id="11_7gt8n"]
+[ext_resource type="Script" uid="uid://dlagk381i4bve" path="res://Scripts/precharge_scene.gd" id="11_pd7i7"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wb38y"]
 texture = ExtResource("1_pd7i7")
@@ -14305,4 +14305,4 @@ shape = SubResource("RectangleShape2D_47ky6")
 [node name="TransitionManager" parent="." unique_id=1111072276 instance=ExtResource("10_n5as2")]
 
 [node name="PrechargeScene" type="Node" parent="." unique_id=1907432220]
-script = ExtResource("11_7gt8n")
+script = ExtResource("11_pd7i7")

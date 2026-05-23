@@ -29,7 +29,7 @@ func _ready():
 	add_child(_rect)
 	_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-func changer_scene(chemin_scene: String, nom_spawn: String):
+func changer_scene(chemin_scene: String, nom_spawn: String, stream: AudioStream = null):
 	if _en_transition: return
 	_en_transition = true
 	OS.set_environment("PROCHAIN_SPAWN", nom_spawn)
@@ -43,6 +43,7 @@ func changer_scene(chemin_scene: String, nom_spawn: String):
 	var tween = create_tween()
 	tween.tween_property(_rect, "color:a", 1.0, 0.3)
 	await tween.finished
+	SoundManager.arreter_bgm()
 	
 	#Lance le chargement en arriere plan
 	if ResourceLoader.load_threaded_get_status(chemin_scene) == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
@@ -70,6 +71,7 @@ func changer_scene(chemin_scene: String, nom_spawn: String):
 	await tween2.finished
 	
 	_en_transition = false
+	SoundManager.play_bgm(stream)
 	
 	var joueur_new_2 = Engine.get_main_loop().current_scene.find_child("Joueur", true, false)
 	if joueur_new_2:
