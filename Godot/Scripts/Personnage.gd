@@ -1,0 +1,36 @@
+extends Resource
+class_name Personnage
+
+@export var nom: String = ""
+@export var derniere_maj: float = 0.0
+@export var genre: String = ""
+@export var etat_jeu: Dictionary = {}
+@export var messages: Array[Message] = []
+
+func to_dict() -> Dictionary:
+	return {
+		"nom": nom,
+		"derniere_maj": derniere_maj,
+		"genre": genre,
+		"etat_jeu": etat_jeu,
+		"messages": messages.map(func(m): return m.to_dict())
+	}
+
+static func from_dict(d: Dictionary) -> Personnage:
+	var perso = Personnage.new()
+	if d == null: return perso
+	
+	perso.nom = d.get("nom", "Inconnu")
+	perso.derniere_maj = d.get("derniere_maj", 0.0)
+	perso.genre = d.get("genre", "garcon")
+	perso.etat_jeu = d.get("etat_jeu", {}).duplicate()
+	
+	perso.messages.clear()
+	var raw_messages = d.get("messages", [])
+	if raw_messages is Array:
+		for m_dict in raw_messages:
+			if m_dict is Dictionary:
+				var msg_obj = Message.from_dict(m_dict)
+				if msg_obj:
+					perso.messages.append(msg_obj)
+	return perso

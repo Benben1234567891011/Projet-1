@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://dqpbvmaqr8vck"]
+
+[ext_resource type="FontFile" uid="uid://cvh0raoov4slx" path="res://pokemon-emerald.ttf" id="1_qxa5s"]
+[ext_resource type="Script" uid="uid://brtw4pjlq44d0" path="res://Scripts/interface_pc.gd" id="1_uabe7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uabe7"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xamk5"]
+bg_color = Color(0, 0, 0, 1)
+
+[node name="InterfacePC" type="CanvasLayer" unique_id=1613153125]
+script = ExtResource("1_uabe7")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1578354477]
+offset_left = 352.0
+offset_top = 192.0
+offset_right = 736.0
+offset_bottom = 512.0
+color = Color(0, 0, 0, 0.5568628)
+
+[node name="Label" type="Label" parent="." unique_id=1245788196]
+offset_left = 448.0
+offset_top = 256.0
+offset_right = 640.0
+offset_bottom = 320.0
+theme_override_fonts/font = ExtResource("1_qxa5s")
+theme_override_font_sizes/font_size = 50
+text = "PC"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BoutonCourrier" type="Button" parent="." unique_id=815191678]
+offset_left = 448.0
+offset_top = 320.0
+offset_right = 640.0
+offset_bottom = 384.0
+theme_override_fonts/font = ExtResource("1_qxa5s")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_uabe7")
+text = "Courrier"
+
+[node name="BoutonFermer" type="Button" parent="." unique_id=78888360]
+offset_left = 448.0
+offset_top = 384.0
+offset_right = 640.0
+offset_bottom = 448.0
+theme_override_fonts/font = ExtResource("1_qxa5s")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_xamk5")
+text = "Fermer"

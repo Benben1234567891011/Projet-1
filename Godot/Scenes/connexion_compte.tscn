@@ -1,0 +1,133 @@
+[gd_scene format=3 uid="uid://bp00ikn4w5au1"]
+
+[ext_resource type="Script" uid="uid://c1ef8sjm1jv8l" path="res://Scripts/connexion_compte.gd" id="1_lmeb5"]
+[ext_resource type="FontFile" uid="uid://cvh0raoov4slx" path="res://pokemon-emerald.ttf" id="2_wmt8u"]
+[ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="3_nxc00"]
+[ext_resource type="Texture2D" uid="uid://w8dn3boa53qm" path="res://Asset/Capture14.PNG" id="3_sbg6r"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_01tkk"]
+bg_color = Color(0.34781694, 0.34781697, 0.34781682, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kgcf2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3cnmr"]
+bg_color = Color(0.6, 0.43529412, 0.03529412, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7mk3b"]
+bg_color = Color(0.6, 0.40784314, 0.79607844, 1)
+
+[node name="ConnexionCompte" type="Control" unique_id=1025284168]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lmeb5")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2018725780]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="LabelConnexionCompte" type="Label" parent="." unique_id=1022040056]
+texture_filter = 1
+layout_mode = 0
+offset_left = 192.0
+offset_top = 64.0
+offset_right = 945.0
+offset_bottom = 128.0
+theme_override_fonts/font = ExtResource("2_wmt8u")
+theme_override_font_sizes/font_size = 50
+text = "Connectez vous à votre comte votre compte"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelPseudo" type="Label" parent="." unique_id=727814734]
+layout_mode = 0
+offset_left = 384.0
+offset_top = 160.0
+offset_right = 736.0
+offset_bottom = 192.0
+theme_override_fonts/font = ExtResource("2_wmt8u")
+theme_override_font_sizes/font_size = 30
+text = "Renseignez votre pseudo"
+vertical_alignment = 1
+
+[node name="LineEditPseudo" type="LineEdit" parent="." unique_id=1103528132]
+texture_filter = 1
+layout_mode = 0
+offset_left = 384.0
+offset_top = 192.0
+offset_right = 736.0
+offset_bottom = 256.0
+theme_override_fonts/font = ExtResource("2_wmt8u")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_01tkk")
+placeholder_text = "Entrez votre pseudo"
+
+[node name="LabelMdp" type="Label" parent="." unique_id=1648559403]
+layout_mode = 0
+offset_left = 384.0
+offset_top = 256.0
+offset_right = 736.0
+offset_bottom = 288.0
+theme_override_fonts/font = ExtResource("2_wmt8u")
+theme_override_font_sizes/font_size = 30
+text = "Renseignez votre mot de passe"
+vertical_alignment = 1
+
+[node name="LineEditMpd" type="LineEdit" parent="." unique_id=1096109969]
+texture_filter = 1
+layout_mode = 0
+offset_left = 384.0
+offset_top = 288.0
+offset_right = 736.0
+offset_bottom = 352.0
+theme_override_fonts/font = ExtResource("2_wmt8u")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_01tkk")
+placeholder_text = "Entrez votre mot de passe"
+secret = true
+
+[node name="ButtonVisible" type="Button" parent="." unique_id=143824575]
+layout_mode = 0
+offset_left = 736.0
+offset_top = 288.0
+offset_right = 800.0
+offset_bottom = 352.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_kgcf2")
+icon = ExtResource("3_sbg6r")
+flat = true
+expand_icon = true
+
+[node name="ButtonConnexion" type="Button" parent="." unique_id=720811456]
+texture_filter = 1
+layout_mode = 0
+offset_left = 384.0
+offset_top = 384.0
+offset_right = 736.0
+offset_bottom = 448.0
+theme_override_fonts/font = ExtResource("2_wmt8u")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_3cnmr")
+text = "Connexion"
+
+[node name="ButtonCreer" type="Button" parent="." unique_id=1652376632]
+texture_filter = 1
+layout_mode = 0
+offset_left = 384.0
+offset_top = 480.0
+offset_right = 736.0
+offset_bottom = 544.0
+theme_override_fonts/font = ExtResource("2_wmt8u")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_7mk3b")
+text = "Je n'ai pas de compte : en créer un"
+
+[node name="TransitionManager" parent="." unique_id=281036916 instance=ExtResource("3_nxc00")]

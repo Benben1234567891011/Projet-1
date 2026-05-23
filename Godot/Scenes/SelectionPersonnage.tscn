@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://bfe7k6b0yyqpn"]
+
+[ext_resource type="Script" uid="uid://c02vrm5mxqaa5" path="res://Scripts/selection_personnage.gd" id="1_0u8t2"]
+[ext_resource type="FontFile" uid="uid://cvh0raoov4slx" path="res://pokemon-emerald.ttf" id="2_alqx1"]
+[ext_resource type="Texture2D" uid="uid://cwhguhjjaqt26" path="res://Asset/SpriteSheets/Joueur/ethan.png" id="3_hcao7"]
+[ext_resource type="Texture2D" uid="uid://b8l1ulexmljk8" path="res://Asset/SpriteSheets/Joueur/lyra.png" id="4_2wm48"]
+[ext_resource type="StyleBox" uid="uid://bkfjtmbbtpi1m" path="res://Ressources/red_style_box_flat.tres" id="5_hcao7"]
+[ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="6_hcao7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_py4wa"]
+bg_color = Color(0.2655453, 0.26553023, 0.27642906, 1)
+
+[node name="SelectionPersonnage" type="Control" unique_id=821979016]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0u8t2")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1722800320]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1294965472]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 96.0
+theme_override_fonts/font = ExtResource("2_alqx1")
+theme_override_font_sizes/font_size = 50
+text = "CHOISIS TON PERSONNAGE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ColorRectGarcon" type="ColorRect" parent="." unique_id=177195908]
+layout_mode = 0
+offset_left = 256.0
+offset_top = 160.0
+offset_right = 512.0
+offset_bottom = 512.0
+mouse_filter = 2
+color = Color(0, 0, 1, 1)
+
+[node name="ColorRectFille" type="ColorRect" parent="." unique_id=2072015037]
+layout_mode = 0
+offset_left = 640.0
+offset_top = 160.0
+offset_right = 896.0
+offset_bottom = 512.0
+mouse_filter = 2
+color = Color(0, 0, 1, 1)
+
+[node name="BoutonGarcon" type="Sprite2D" parent="." unique_id=158450820]
+texture_filter = 1
+position = Vector2(383.99997, 255.99998)
+scale = Vector2(3.2, 3.2)
+texture = ExtResource("3_hcao7")
+
+[node name="Button2" type="Button" parent="." unique_id=1991611934]
+modulate = Color(1, 1, 1, 0)
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 255.99998
+offset_top = 160.00002
+offset_right = 512.0
+offset_bottom = 512.0
+action_mode = 0
+
+[node name="LabelGarcon" type="Label" parent="." unique_id=1849025997]
+layout_mode = 0
+offset_left = 255.99998
+offset_top = 384.0
+offset_right = 512.0
+offset_bottom = 512.0
+theme_override_fonts/font = ExtResource("2_alqx1")
+theme_override_font_sizes/font_size = 90
+text = "Garçon"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BoutonFille" type="Sprite2D" parent="." unique_id=2046265079]
+texture_filter = 1
+position = Vector2(767.99994, 256)
+scale = Vector2(3.1999998, 3.1999998)
+texture = ExtResource("4_2wm48")
+
+[node name="LabelFille" type="Label" parent="." unique_id=1832966015]
+layout_mode = 0
+offset_left = 640.0
+offset_top = 384.0
+offset_right = 896.0
+offset_bottom = 512.0
+theme_override_fonts/font = ExtResource("2_alqx1")
+theme_override_font_sizes/font_size = 90
+text = "Fille"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=1202109617]
+modulate = Color(1, 1, 1, 0)
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 640.0
+offset_top = 160.0
+offset_right = 896.0
+offset_bottom = 512.0
+
+[node name="LineEdit" type="LineEdit" parent="." unique_id=840338191]
+layout_mode = 0
+offset_top = 512.0
+offset_right = 1152.0
+offset_bottom = 648.0
+theme_override_fonts/font = ExtResource("2_alqx1")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_py4wa")
+placeholder_text = "Entrez un pseudo pour votre personnage"
+
+[node name="ButtonValider" type="Button" parent="." unique_id=1198059193]
+texture_filter = 1
+layout_mode = 0
+offset_left = 896.0
+offset_top = 384.0
+offset_right = 1152.0
+offset_bottom = 512.0
+theme_override_colors/icon_normal_color = Color(1, 0.93333334, 1, 1)
+theme_override_fonts/font = ExtResource("2_alqx1")
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = ExtResource("5_hcao7")
+text = "Valider"
+
+[node name="TransitionManager" parent="." unique_id=1481712860 instance=ExtResource("6_hcao7")]

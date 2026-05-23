@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://cemuqc6eptvte"]
+
+[ext_resource type="Script" uid="uid://4g2pwcivh0b8" path="res://Scripts/scene_trigger.gd" id="1_csmkm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c7evu"]
+
+[node name="SceneTrigger" type="Area2D" groups=["SceneTrigger"]]
+collision_layer = 0
+script = ExtResource("1_csmkm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_c7evu")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

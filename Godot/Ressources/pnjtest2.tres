@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="FichePNJ" load_steps=4 format=3 uid="uid://64vuwwg8fha0"]
+
+[ext_resource type="Script" uid="uid://cv246dg0b4fte" path="res://Scripts/FichePNJ.gd" id="1_o4rc0"]
+[ext_resource type="Script" uid="uid://dcnov32ibxenn" path="res://Scripts/EtapeDialogue.gd" id="1_uga1m"]
+
+[sub_resource type="Resource" id="Resource_wvw75"]
+script = ExtResource("1_uga1m")
+texte = "Bonjour !"
+choix = Array[String]([])
+action_type = "AUCUNE"
+valeur_action = ""
+recompense_argent = 0
+etapes_choix = Array[ExtResource("1_uga1m")]([])
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[resource]
+script = ExtResource("1_o4rc0")
+nom = "Inconnu"
+direction_depart = "bas"
+dialogue_debut = SubResource("Resource_wvw75")
+metadata/_custom_type_script = "uid://cv246dg0b4fte"
