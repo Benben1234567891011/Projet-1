@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bcy0s2fm75nxf"]
 
-[ext_resource type="Script" uid="uid://b24oj3paynjlf" path="res://Scenes/canvas_layer.gd" id="1_o6y36"]
+[ext_resource type="Script" uid="uid://b24oj3paynjlf" path="res://Scripts/canvas_layer.gd" id="1_o6y36"]
 [ext_resource type="PackedScene" uid="uid://dmr0fcamx7t56" path="res://addons/virtual_joystick/virtual_joystick_scene.tscn" id="1_v2lfg"]
 [ext_resource type="PackedScene" uid="uid://roiean608qf1" path="res://Scenes/bouton_a.tscn" id="2_37rai"]
 [ext_resource type="PackedScene" uid="uid://d21mi8hq0pimy" path="res://Scenes/bouton_b.tscn" id="3_0qrqu"]
