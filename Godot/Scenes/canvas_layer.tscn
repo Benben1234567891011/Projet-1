@@ -38,3 +38,7 @@ mouse_filter = 2
 [node name="Bouton_courrier" type="TouchScreenButton" parent="PanelMenu" unique_id=761905632]
 texture_filter = 1
 texture_normal = ExtResource("6_shopd")
+
+[node name="Bouton_son" type="TouchScreenButton" parent="PanelMenu" unique_id=347051951]
+position = Vector2(128, 0)
+texture_normal = ExtResource("6_shopd")
