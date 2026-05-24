@@ -19,7 +19,18 @@ var compte_date_creation: String = _get_date_actuelle()
 var compte_temps_de_connexion: float = 0.0
 var compte_en_ligne: bool = false
 var personnages: Array[Personnage] = []
-var personnage_actif: Personnage = null
+var personnage_actif: Personnage = null:
+	set(valeur):
+		personnage_actif = valeur
+		if personnage_actif:
+			if has_node("/root/SoundManager"):
+				var sm = get_node("/root/SoundManager")
+				sm.volume_actuel_bgm = personnage_actif.volume_bgm
+				sm.volume_actuel_sfx = personnage_actif.volume_sfx
+				sm.changer_volume_bgm(sm.volume_actuel_bgm)
+				sm.changer_volume_sfx(sm.volume_actuel_sfx)
+			print("💾 [Global] Personnage actif défini : ", personnage_actif.nom)
+			print("🔊 Volumes appliqués : BGM ", personnage_actif.volume_bgm, "% | SFX ", personnage_actif.volume_sfx, "%")
 var est_pret: bool = false
 
 # ======================================================
@@ -35,6 +46,10 @@ var messages: Array:
 	get: return personnage_actif.messages if personnage_actif else []
 var etat_jeu: Dictionary:
 	get: return personnage_actif.etat_jeu if personnage_actif else {}
+var volume_sfx: float:
+	get: return personnage_actif.volume_sfx if personnage_actif else 100.0
+var volume_bgm: float:
+	get: return personnage_actif.volume_bgm if personnage_actif else 100.0
 
 func _process(delta):
 	if compte_en_ligne:
