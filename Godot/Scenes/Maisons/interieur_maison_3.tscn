@@ -4,6 +4,7 @@
 [ext_resource type="TileSet" uid="uid://0ih8jdppl4yu" path="res://Ressources/lit.tres" id="2_00cxi"]
 [ext_resource type="TileSet" uid="uid://dn8keuup3a7i0" path="res://Ressources/plantes_interieur_maison.tres" id="3_7j2pi"]
 [ext_resource type="PackedScene" uid="uid://cemuqc6eptvte" path="res://Scenes/scene_trigger.tscn" id="4_vgcgc"]
+[ext_resource type="AudioStream" uid="uid://b3qfef1aeshtu" path="res://Audio/lyra.ogg" id="5_00cxi"]
 [ext_resource type="PackedScene" uid="uid://bys4vtjylsh5q" path="res://Scenes/joueur.tscn" id="5_c6mc3"]
 [ext_resource type="PackedScene" uid="uid://bcy0s2fm75nxf" path="res://Scenes/canvas_layer.tscn" id="6_3wmgy"]
 [ext_resource type="PackedScene" uid="uid://b7tc2k648ws8o" path="res://Scenes/message_manager.tscn" id="7_kfbt4"]
@@ -14274,6 +14275,7 @@ position = Vector2(240, 352)
 scale = Vector2(2.5, 2.5)
 scene_cible = "res://Scenes/bourg_serein_2.tscn"
 spawn_point_cible = "SpawnMaison3"
+musique_de_la_zone = ExtResource("5_00cxi")
 
 [node name="SceneTrigger2" parent="." unique_id=1183392109 instance=ExtResource("4_vgcgc")]
 position = Vector2(832, 112)
@@ -14281,6 +14283,7 @@ scale = Vector2(2.5, 2.5)
 scene_cible = "res://Scenes/Maisons/interieur_maison_3_etage_1.tscn"
 spawn_point_cible = "SpawnPoint1"
 direction_arrivee = "gauche"
+musique_de_la_zone = ExtResource("5_00cxi")
 
 [node name="AutresJoueurs" type="Node2D" parent="." unique_id=1182849240]
 
