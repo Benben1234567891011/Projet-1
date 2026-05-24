@@ -6,6 +6,7 @@ extends Control
 @onready var color_rect_fille: ColorRect = $ColorRectFille
 @onready var line_edit: LineEdit = $LineEdit
 @onready var bouton_valider: Button = $ButtonValider
+var musique_depart = preload("res://Audio/lyra.ogg")
 
 var genre_choisi: String = ""
 
@@ -60,6 +61,7 @@ func _on_valider():
 			
 			SaveManager.sauvegarder()
 			MultiplayerManager.demarrer_mmo()
+			SoundManager.prochaine_musique = musique_depart
 			TransitionManager.instance.changer_scene("res://Scenes/Maisons/interieur_maison_1_etage_1.tscn", "SpawnDepart")
 		else:
 			print("Échec : Ce pseudo de personnage est déjà utilisé.")

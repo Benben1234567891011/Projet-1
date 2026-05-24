@@ -29,7 +29,7 @@ func _ready():
 	add_child(_rect)
 	_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-func changer_scene(chemin_scene: String, nom_spawn: String, stream: AudioStream = null):
+func changer_scene(chemin_scene: String, nom_spawn: String):
 	if _en_transition: return
 	_en_transition = true
 	OS.set_environment("PROCHAIN_SPAWN", nom_spawn)
@@ -43,11 +43,15 @@ func changer_scene(chemin_scene: String, nom_spawn: String, stream: AudioStream 
 	var tween = create_tween()
 	tween.tween_property(_rect, "color:a", 1.0, 0.3)
 	await tween.finished
-	SoundManager.arreter_bgm()
+	
+	if SoundManager.musique_actuelle != SoundManager.prochaine_musique:
+		SoundManager.arreter_bgm()
 	
 	#Lance le chargement en arriere plan
 	if ResourceLoader.load_threaded_get_status(chemin_scene) == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
 		ResourceLoader.load_threaded_request(chemin_scene)
+	
+	SoundManager.play_bgm(SoundManager.prochaine_musique)
 	
 	# Attend que la scene soit bien installee
 	var status = ResourceLoader.load_threaded_get_status(chemin_scene)
@@ -59,19 +63,26 @@ func changer_scene(chemin_scene: String, nom_spawn: String, stream: AudioStream 
 	var nouvelle_scene = ResourceLoader.load_threaded_get(chemin_scene)
 	Engine.get_main_loop().change_scene_to_packed(nouvelle_scene)
 	
+	await Engine.get_main_loop().process_frame
+	
+	print("🔄 TRANSITION : Scène changée, attente du joueur...")
 	await Engine.get_main_loop().create_timer(0.1).timeout
 	
 	var joueur_new = Engine.get_main_loop().current_scene.find_child("Joueur", true, false)
 	if joueur_new:
-		await joueur_new.spawn_termine
+		print("🚶 TRANSITION : Joueur trouvé, attente du signal spawn_termine...")
+		var timer_secu = Engine.get_main_loop().create_timer(1.0)
+		await Engine.get_main_loop().to_signal(joueur_new, "spawn_termine") if joueur_new.has_signal("spawn_termine") else timer_secu.timeout
+	else:
+		print("⚠️ TRANSITION : Joueur introuvable dans la nouvelle scène !")
 	
 	# Fondu retour
+	print("🎬 TRANSITION : Lancement du fondu de retour (noir vers transparent)...")
 	var tween2 = create_tween()
 	tween2.tween_property(TransitionManager.instance._rect, "color:a", 0.0, 0.3)
 	await tween2.finished
 	
 	_en_transition = false
-	SoundManager.play_bgm(stream)
 	
 	var joueur_new_2 = Engine.get_main_loop().current_scene.find_child("Joueur", true, false)
 	if joueur_new_2:

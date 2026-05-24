@@ -7,6 +7,7 @@
 [ext_resource type="TileSet" uid="uid://r6pv3q3cwsbw" path="res://Ressources/ecalier.tres" id="5_bw1in"]
 [ext_resource type="PackedScene" uid="uid://cemuqc6eptvte" path="res://Scenes/scene_trigger.tscn" id="6_xqwqe"]
 [ext_resource type="Script" uid="uid://u7e3y1kw2f6a" path="res://Scripts/pc.gd" id="7_d5521"]
+[ext_resource type="AudioStream" uid="uid://b3qfef1aeshtu" path="res://Audio/lyra.ogg" id="7_m28q4"]
 [ext_resource type="PackedScene" uid="uid://bys4vtjylsh5q" path="res://Scenes/joueur.tscn" id="8_qlakp"]
 [ext_resource type="PackedScene" uid="uid://bcy0s2fm75nxf" path="res://Scenes/canvas_layer.tscn" id="9_0abew"]
 [ext_resource type="PackedScene" uid="uid://b7tc2k648ws8o" path="res://Scenes/message_manager.tscn" id="10_ta183"]
@@ -1475,6 +1476,7 @@ scale = Vector2(2.5, 2.5)
 scene_cible = "res://Scenes/Maisons/interieur_maison_1.tscn"
 spawn_point_cible = "SpawnPoint2"
 direction_arrivee = "gauche"
+musique_de_la_zone = ExtResource("7_m28q4")
 
 [node name="NodePC" type="Node2D" parent="." unique_id=1878226772]
 script = ExtResource("7_d5521")

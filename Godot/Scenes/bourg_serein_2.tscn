@@ -1,11 +1,11 @@
 [gd_scene format=4 uid="uid://b43yja8rltoci"]
 
 [ext_resource type="Texture2D" uid="uid://lvr56y2naou5" path="res://Asset/p5396611.png" id="1_bj73f"]
-[ext_resource type="Texture2D" uid="uid://3l41cgx1i4fg" path="res://Asset/Tileset/basic.png" id="1_stckw"]
-[ext_resource type="Texture2D" uid="uid://emek5u2cqsio" path="res://Asset/Tileset/eau.png" id="2_u1s86"]
-[ext_resource type="Texture2D" uid="uid://cl57dwf540wlf" path="res://Asset/Tileset/tileset_johto_1_part2.png" id="3_0j1fl"]
-[ext_resource type="Texture2D" uid="uid://bhcp6vrq4uq6o" path="res://Asset/Tileset/tileset_dp_1_part1.png" id="3_k2lrx"]
-[ext_resource type="Texture2D" uid="uid://dwuql2j7jf64k" path="res://Asset/Tileset/eau2.png" id="4_4mdnj"]
+[ext_resource type="Texture2D" uid="uid://3l41cgx1i4fg" path="res://Asset/basic.png" id="1_stckw"]
+[ext_resource type="Texture2D" uid="uid://emek5u2cqsio" path="res://Asset/eau.png" id="2_u1s86"]
+[ext_resource type="Texture2D" uid="uid://cl57dwf540wlf" path="res://Asset/tileset_johto_1_part2.png" id="3_0j1fl"]
+[ext_resource type="Texture2D" uid="uid://bhcp6vrq4uq6o" path="res://Asset/tileset_dp_1_part1.png" id="3_k2lrx"]
+[ext_resource type="Texture2D" uid="uid://dwuql2j7jf64k" path="res://Asset/eau2.png" id="4_4mdnj"]
 [ext_resource type="Texture2D" uid="uid://dnp00brtbmtj3" path="res://Asset/d4ultuv-ded45491-2166-414b-ba9a-138b12565470.png" id="4_m8kce"]
 [ext_resource type="PackedScene" uid="uid://crtqb5328og32" path="res://Scenes/Arbres.tscn" id="6_m8kce"]
 [ext_resource type="PackedScene" uid="uid://dfqk1feb18s7d" path="res://Scenes/animated_fleur_1.tscn" id="7_vvxs1"]
@@ -15,21 +15,22 @@
 [ext_resource type="PackedScene" uid="uid://da73iwuujmcgq" path="res://Scenes/animated_fleur_5.tscn" id="11_ppxsl"]
 [ext_resource type="PackedScene" uid="uid://cwry54naaaqo8" path="res://Scenes/animated_fleur_6.tscn" id="12_0k1e4"]
 [ext_resource type="PackedScene" uid="uid://cxyy3jy6vw75f" path="res://Scenes/animated_fleur_7.tscn" id="13_7fsob"]
-[ext_resource type="Texture2D" uid="uid://cejglge5724i4" path="res://Asset/Tileset/tileset_dp_3_part2.png" id="16_k2lrx"]
-[ext_resource type="Texture2D" uid="uid://xextq3ek843o" path="res://Asset/Tileset/tileset_johto_2_part1.png" id="17_a4y2p"]
-[ext_resource type="Texture2D" uid="uid://bfgjp0m4ssbq3" path="res://Asset/Tileset/tileset_johto_2_part2.png" id="18_d8dry"]
-[ext_resource type="Texture2D" uid="uid://di0lxuluhin3e" path="res://Asset/Tileset/tileset_johto_3_part1.png" id="19_afnvl"]
+[ext_resource type="Texture2D" uid="uid://cejglge5724i4" path="res://Asset/tileset_dp_3_part2.png" id="16_k2lrx"]
+[ext_resource type="Texture2D" uid="uid://xextq3ek843o" path="res://Asset/tileset_johto_2_part1.png" id="17_a4y2p"]
+[ext_resource type="Texture2D" uid="uid://bfgjp0m4ssbq3" path="res://Asset/tileset_johto_2_part2.png" id="18_d8dry"]
+[ext_resource type="Texture2D" uid="uid://di0lxuluhin3e" path="res://Asset/tileset_johto_3_part1.png" id="19_afnvl"]
 [ext_resource type="PackedScene" uid="uid://cr6ao47nnpbt5" path="res://Scenes/Arbres2.tscn" id="20_bkr7m"]
 [ext_resource type="PackedScene" uid="uid://bys4vtjylsh5q" path="res://Scenes/joueur.tscn" id="22_bgyiy"]
-[ext_resource type="Texture2D" uid="uid://c66y4rb1w3a1s" path="res://Asset/Tileset/tileset_johto_1_part1.png" id="22_jm8wi"]
+[ext_resource type="Texture2D" uid="uid://c66y4rb1w3a1s" path="res://Asset/tileset_johto_1_part1.png" id="22_jm8wi"]
 [ext_resource type="PackedScene" uid="uid://bcy0s2fm75nxf" path="res://Scenes/canvas_layer.tscn" id="23_gy8kw"]
-[ext_resource type="Texture2D" uid="uid://c1gp1f017akev" path="res://Asset/Tileset/tileset_dp_2_part1.png" id="23_ysfur"]
-[ext_resource type="PackedScene" uid="uid://cb3ct3wwfyspi" path="res://Scenes/PNJ/pnj_capitaine1.tscn" id="24_xrama"]
-[ext_resource type="PackedScene" uid="uid://d14iffnoki04b" path="res://Scenes/PNJ/pnj_bloc_b_serein.tscn" id="25_0j1fl"]
+[ext_resource type="Texture2D" uid="uid://c1gp1f017akev" path="res://Asset/tileset_dp_2_part1.png" id="23_ysfur"]
+[ext_resource type="PackedScene" uid="uid://cb3ct3wwfyspi" path="res://Scenes/pnj_capitaine1.tscn" id="24_xrama"]
+[ext_resource type="PackedScene" uid="uid://d14iffnoki04b" path="res://Scenes/pnj_bloc_b_serein.tscn" id="25_0j1fl"]
 [ext_resource type="PackedScene" uid="uid://b7tc2k648ws8o" path="res://Scenes/message_manager.tscn" id="26_gy8kw"]
 [ext_resource type="PackedScene" uid="uid://cemuqc6eptvte" path="res://Scenes/scene_trigger.tscn" id="28_0j1fl"]
 [ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="29_k2lrx"]
 [ext_resource type="PackedScene" uid="uid://dqpbvmaqr8vck" path="res://Scenes/interface_pc.tscn" id="29_p11b8"]
+[ext_resource type="AudioStream" uid="uid://b3qfef1aeshtu" path="res://Audio/lyra.ogg" id="29_u0xu4"]
 [ext_resource type="Script" uid="uid://dlagk381i4bve" path="res://Scripts/precharge_scene.gd" id="30_7fdfu"]
 [ext_resource type="PackedScene" uid="uid://pc582xwmqarr" path="res://Scenes/interface_courrier.tscn" id="30_u0xu4"]
 
@@ -9734,36 +9735,42 @@ position = Vector2(1456, 1215)
 scene_cible = "res://Scenes/Maisons/interieur_maison_1.tscn"
 spawn_point_cible = "SpawnPoint1"
 direction_arrivee = "haut"
+musique_de_la_zone = ExtResource("29_u0xu4")
 
 [node name="SceneTrigger2" parent="." unique_id=1386539225 instance=ExtResource("28_0j1fl")]
 position = Vector2(2320, 1566)
 scene_cible = "res://Scenes/Maisons/interieur_maison_2.tscn"
 spawn_point_cible = "SpawnPoint1"
 direction_arrivee = "haut"
+musique_de_la_zone = ExtResource("29_u0xu4")
 
 [node name="SceneTrigger3" parent="." unique_id=2112002278 instance=ExtResource("28_0j1fl")]
 position = Vector2(1872, 991)
 scene_cible = "res://Scenes/Maisons/interieur_maison_3.tscn"
 spawn_point_cible = "SpawnPoint1"
 direction_arrivee = "haut"
+musique_de_la_zone = ExtResource("29_u0xu4")
 
 [node name="SceneTrigger4" parent="." unique_id=678288239 instance=ExtResource("28_0j1fl")]
 position = Vector2(1936, 1375)
 scene_cible = "res://Scenes/Maisons/interieur_maison_4.tscn"
 spawn_point_cible = "SpawnPoint1"
 direction_arrivee = "haut"
+musique_de_la_zone = ExtResource("29_u0xu4")
 
 [node name="SceneTrigger5" parent="." unique_id=2027030877 instance=ExtResource("28_0j1fl")]
 position = Vector2(1583, 1566)
 scene_cible = "res://Scenes/Maisons/interieur_maison_5.tscn"
 spawn_point_cible = "SpawnPoint1"
 direction_arrivee = "haut"
+musique_de_la_zone = ExtResource("29_u0xu4")
 
 [node name="SceneTrigger6" parent="." unique_id=1947169572 instance=ExtResource("28_0j1fl")]
 position = Vector2(2288, 1119)
 scene_cible = "res://Scenes/Maisons/interieur_maison_6.tscn"
 spawn_point_cible = "SpawnPoint1"
 direction_arrivee = "haut"
+musique_de_la_zone = ExtResource("29_u0xu4")
 
 [node name="InterfacePC" parent="." unique_id=1613153125 instance=ExtResource("29_p11b8")]
 

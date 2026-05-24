@@ -121,6 +121,7 @@ func _detecter_joueur():
 	if _coolldown_detection or etat_actuel != State.IDLE: return
 	if not peut_combattre: return
 	if not raycast.is_colliding(): return
+	SoundManager.pause_bgm()
 	var objet = raycast.get_collider()
 	if not objet or not objet.is_in_group("Joueur"): return
 	if MessageManagerUI.instance and MessageManagerUI.instance.dialogue_ouvert: return
@@ -153,6 +154,7 @@ func _detecter_joueur():
 	_est_a_sa_place = false
 			
 func _demarrer_dialogue_depuis_raycast(objet: Node2D):
+	SoundManager.pause_bgm()
 	est_en_dialogue = true
 	
 	etat_actuel = State.DIALOGUE
@@ -166,6 +168,7 @@ func _demarrer_dialogue_depuis_raycast(objet: Node2D):
 			
 func interagir():
 	# Appelé par joueur_logique quand le joueur appuie sur A devant un PNJ
+	SoundManager.pause_bgm()
 	if _en_attente_condition:
 		est_en_dialogue = true
 		_bloquer_joueur(true)
@@ -568,6 +571,7 @@ func quitter_dialogue():
 		categorie_actuelle = "dialogue_debut"
 	_actualiser_etape_par_index()
 	_attendre_retour_et_degagement()
+	SoundManager.reprendre_bgm()
 	
 func _attendre_retour_et_degagement():
 	# Etape 1 : attend que le PNJ soit revenu à sa position initiale

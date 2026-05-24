@@ -1,11 +1,12 @@
 [gd_scene format=4 uid="uid://b0bvnjfw3mvom"]
 
-[ext_resource type="Texture2D" uid="uid://7nke286rhl6q" path="res://Asset/Tileset/DP_Interieur_part1.png" id="1_koqj8"]
-[ext_resource type="TileSet" uid="uid://0ih8jdppl4yu" path="res://Ressources/SpriteFrames/PNJ/Tilesets/lit.tres" id="2_je3va"]
-[ext_resource type="TileSet" uid="uid://dn8keuup3a7i0" path="res://Ressources/SpriteFrames/PNJ/Tilesets/plantes_interieur_maison.tres" id="2_p8af0"]
+[ext_resource type="Texture2D" uid="uid://7nke286rhl6q" path="res://Asset/DP_Interieur_part1.png" id="1_koqj8"]
+[ext_resource type="TileSet" uid="uid://0ih8jdppl4yu" path="res://Ressources/lit.tres" id="2_je3va"]
+[ext_resource type="TileSet" uid="uid://dn8keuup3a7i0" path="res://Ressources/plantes_interieur_maison.tres" id="2_p8af0"]
 [ext_resource type="PackedScene" uid="uid://cemuqc6eptvte" path="res://Scenes/scene_trigger.tscn" id="3_je3va"]
 [ext_resource type="PackedScene" uid="uid://bys4vtjylsh5q" path="res://Scenes/joueur.tscn" id="4_83y3j"]
 [ext_resource type="PackedScene" uid="uid://bcy0s2fm75nxf" path="res://Scenes/canvas_layer.tscn" id="5_5dxlo"]
+[ext_resource type="AudioStream" uid="uid://b3qfef1aeshtu" path="res://Audio/lyra.ogg" id="5_oyu3u"]
 [ext_resource type="PackedScene" uid="uid://b7tc2k648ws8o" path="res://Scenes/message_manager.tscn" id="6_31048"]
 [ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="7_tcfe8"]
 [ext_resource type="PackedScene" uid="uid://dqpbvmaqr8vck" path="res://Scenes/interface_pc.tscn" id="8_83y3j"]
@@ -14237,6 +14238,7 @@ position = Vector2(240, 352)
 scale = Vector2(2.5, 2.5)
 scene_cible = "res://Scenes/bourg_serein_2.tscn"
 spawn_point_cible = "SpawnMaison4"
+musique_de_la_zone = ExtResource("5_oyu3u")
 
 [node name="AutresJoueurs" type="Node2D" parent="." unique_id=2139842398]
 
