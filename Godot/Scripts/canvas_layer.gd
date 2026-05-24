@@ -2,10 +2,12 @@ extends CanvasLayer
 
 @onready var panel_menu: Panel = $PanelMenu
 @onready var bouton_courrier: TouchScreenButton = $PanelMenu/Bouton_courrier
+@onready var bouton_son: TouchScreenButton = $PanelMenu/Bouton_son
 
 func _ready() -> void:
 	panel_menu.visible = false
 	bouton_courrier.pressed.connect(_on_ouvrir_courrier)
+	bouton_son.pressed.connect(_on_ouvrir_son)
 
 func _input(event):
 	if event.is_action_pressed("bouton_b"):
@@ -24,3 +26,12 @@ func _on_ouvrir_courrier():
 		interface_courrier.ouvrir()
 	else:
 		print("Erreur : InterfaceCourrier introuvable ! Vérifie le nom du nœud.")
+
+func _on_ouvrir_son():
+	if not panel_menu.visible: return
+	panel_menu.visible = false
+	var interface_son = get_tree().root.find_child("InterfaceSon", true, false)
+	if interface_son:
+		interface_son.ouvrir()
+	else:
+		print("Erreur : InterfaceSon introuvable ! Vérifie le nom du nœud.")

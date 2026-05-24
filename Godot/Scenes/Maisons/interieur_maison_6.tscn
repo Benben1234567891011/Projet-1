@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://dqpbvmaqr8vck" path="res://Scenes/interface_pc.tscn" id="8_7peti"]
 [ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="8_n8fsd"]
 [ext_resource type="PackedScene" uid="uid://pc582xwmqarr" path="res://Scenes/interface_courrier.tscn" id="9_3h5ua"]
+[ext_resource type="PackedScene" uid="uid://hoffda2xm6lq" path="res://Scenes/interface_son.tscn" id="11_0uhld"]
 [ext_resource type="Script" uid="uid://dlagk381i4bve" path="res://Scripts/precharge_scene.gd" id="11_4qn0f"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wb38y"]
@@ -14296,6 +14297,8 @@ shape = SubResource("RectangleShape2D_47ky6")
 
 [node name="InterfaceCourrier" parent="." unique_id=998541201 instance=ExtResource("9_3h5ua")]
 visible = false
+
+[node name="InterfaceSon" parent="." unique_id=65221637 instance=ExtResource("11_0uhld")]
 
 [node name="TransitionManager" parent="." unique_id=1111072276 instance=ExtResource("8_n8fsd")]
 
