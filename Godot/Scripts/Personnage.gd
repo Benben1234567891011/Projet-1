@@ -6,6 +6,8 @@ class_name Personnage
 @export var genre: String = ""
 @export var etat_jeu: Dictionary = {}
 @export var messages: Array[Message] = []
+@export var volume_sfx: float = 100.0
+@export var volume_bgm: float = 100.0
 
 func to_dict() -> Dictionary:
 	return {
@@ -13,7 +15,9 @@ func to_dict() -> Dictionary:
 		"derniere_maj": derniere_maj,
 		"genre": genre,
 		"etat_jeu": etat_jeu,
-		"messages": messages.map(func(m): return m.to_dict())
+		"messages": messages.map(func(m): return m.to_dict()),
+		"volume_sfx": volume_sfx,
+		"volume_bgm": volume_bgm
 	}
 
 static func from_dict(d: Dictionary) -> Personnage:
@@ -33,4 +37,6 @@ static func from_dict(d: Dictionary) -> Personnage:
 				var msg_obj = Message.from_dict(m_dict)
 				if msg_obj:
 					perso.messages.append(msg_obj)
+	perso.volume_sfx = d.get("volume_sfx", 100.0)
+	perso.volume_bgm = d.get("volume_bgm", 100.0)
 	return perso

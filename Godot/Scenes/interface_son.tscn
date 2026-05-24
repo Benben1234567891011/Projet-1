@@ -52,8 +52,9 @@ offset_left = 256.0
 offset_top = 256.0
 offset_right = 896.0
 offset_bottom = 320.0
-value = 50.0
-tick_count = 101
+max_value = 200.0
+value = 100.0
+tick_count = 201
 
 [node name="LabelBGM" type="Label" parent="." unique_id=1647499211]
 offset_left = 256.0
@@ -71,5 +72,6 @@ offset_left = 256.0
 offset_top = 384.0
 offset_right = 896.0
 offset_bottom = 448.0
-value = 50.0
-tick_count = 101
+max_value = 200.0
+value = 100.0
+tick_count = 201

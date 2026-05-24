@@ -10,8 +10,10 @@ var prochaine_musique: AudioStream = null
 
 var tween_volume: Tween = null
 
-var volume_actuel_sfx: float = 50.0
-var volume_actuel_bgm: float = 50.0
+var volume_actuel_sfx: float = 100.0
+var volume_actuel_bgm: float = 100.0
+
+var volume_piste_bgm: float = 100.0
 
 func _ready() -> void:
 	lecteur_bgm = AudioStreamPlayer.new()
@@ -30,6 +32,10 @@ func play_sfx(stream: AudioStream):
 	player.stream = stream
 	player.bus = "SFX"
 	
+	var volume_base_sfx = 100.0
+	
+	var volume_final_pourcent = (volume_base_sfx * volume_actuel_sfx) / 10000.0
+	player.volume_db = linear_to_db(volume_final_pourcent)
 	player.play()
 	
 	player.finished.connect(func():
@@ -49,9 +55,9 @@ func play_bgm(stream: AudioStream):
 		return
 	musique_actuelle = stream
 	lecteur_bgm.stream = stream
-	lecteur_bgm.volume_db = 0.0
+	volume_piste_bgm = 100.0
+	rafraichir_le_son_bgm()
 	lecteur_bgm.play()
-	changer_volume_bgm(volume_actuel_bgm)
 	print("play_bgm(fin)")
 
 func arreter_bgm():
@@ -61,43 +67,28 @@ func arreter_bgm():
 	print("arreter_bgm()")
 
 func pause_bgm():
-	if lecteur_bgm == null: return
-	
-	if tween_volume and tween_volume.is_valid():
-		tween_volume.kill()
-	tween_volume = create_tween()
-	tween_volume.tween_property(lecteur_bgm, "volume_db", -15.0, 0.4).set_trans(Tween.TRANS_SINE)
-	print("🔉 BGM : Volume atténué pour le dialogue.")
+	volume_piste_bgm = 20.0
+	rafraichir_le_son_bgm()
+	print("🔉 BGM : Volume de la piste baissé à 20% pour le dialogue.")
 
 func reprendre_bgm():
+	volume_piste_bgm = 100.0
+	rafraichir_le_son_bgm()
+	print("🔊 BGM : Volume de la piste remis à 100%.")
+
+func changer_volume_bgm(valeur_curseur: float):
+	volume_actuel_bgm = valeur_curseur
+	rafraichir_le_son_bgm()
+
+func rafraichir_le_son_bgm():
 	if lecteur_bgm == null: return
-	
+	var volume_final_pourcent = (volume_piste_bgm * volume_actuel_bgm) / 10000.0
+	var db_cible = linear_to_db(volume_final_pourcent)
 	if tween_volume and tween_volume.is_valid():
 		tween_volume.kill()
 	tween_volume = create_tween()
-	tween_volume.tween_property(lecteur_bgm, "volume_db", 0.0, 0.4).set_trans(Tween.TRANS_SINE)
-	print("🔊 BGM : Volume restauré.")
-
-func changer_volume_bgm(valeur_curseur: float):
-	print("changer_volume_bgm(debut) : ", valeur_curseur)
-	var bus_index = AudioServer.get_bus_index("Music")
-	if bus_index != -1:
-		var valeur_lineaire = valeur_curseur / 100.0
-		var db = linear_to_db(valeur_lineaire)
-		AudioServer.set_bus_volume_db(bus_index, db)
-		AudioServer.set_bus_mute(bus_index, valeur_curseur == 0)
-		print("🎵 Volume BGM réglé sur : ", valeur_curseur, "% (", db, " dB)")
-	else:
-		print("bus_index : ", bus_index)
-	volume_actuel_bgm = valeur_curseur
-	print("changer_volume_bgm(fin)")
+	tween_volume.tween_property(lecteur_bgm, "volume_db", db_cible, 0.3).set_trans(Tween.TRANS_SINE)
 
 func changer_volume_sfx(valeur_curseur: float):
-	var bus_index = AudioServer.get_bus_index("SFX")
-	if bus_index != -1:
-		var valeur_lineaire = valeur_curseur / 100.0
-		var db = linear_to_db(valeur_lineaire)
-		AudioServer.set_bus_volume_db(bus_index, db)
-		AudioServer.set_bus_mute(bus_index, valeur_curseur == 0)
-		print("💥 Volume SFX réglé sur : ", valeur_curseur, "% (", db, " dB)")
 	volume_actuel_sfx = valeur_curseur
+	print("💥 Volume SFX enregistré : ", volume_actuel_sfx, "%")
