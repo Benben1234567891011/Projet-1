@@ -92,7 +92,7 @@ func set_etat(cle: String, valeur):
 	SaveManager.sauvegarder()
 
 # ======================================================
-# --- METHODES MESSAGES ---
+# --- METHODES OBJETS ---
 # ======================================================
 func ajouter_objet(id_objet: String, quantite: int = 1):
 	if not personnage_actif: return
@@ -121,9 +121,12 @@ func retirer_objet(id_objet: String, quantite: int) -> bool:
 			return false
 	return false
 
-func a_l_objet(id_objet: String) -> bool:
+func get_quantite_objet(id_objet: String) -> int:
 	if not personnage_actif: return false
-	return personnage_actif.inventaire.has(id_objet.to_lower().strip_edges())
+	id_objet = id_objet.to_lower().strip_edges()
+	if personnage_actif.inventaire.has(id_objet):
+		return personnage_actif.inventaire[id_objet]
+	return 0
 
 # Cette fonction va décider quelle est la meilleure liste de personnages
 func synchroniser_les_listes(liste_cloud_json: Array):
