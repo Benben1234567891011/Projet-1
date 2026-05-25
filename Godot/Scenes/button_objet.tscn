@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://d2ktmy3x2ohft"]
+
+[ext_resource type="Script" uid="uid://dpw77npr3cefc" path="res://Scripts/button_objet.gd" id="1_xw7n5"]
+[ext_resource type="FontFile" uid="uid://cvh0raoov4slx" path="res://pokemon-emerald.ttf" id="2_8d22f"]
+
+[node name="ButtonObjet" type="Button" unique_id=714871070]
+offset_right = 368.0
+offset_bottom = 64.0
+script = ExtResource("1_xw7n5")
+
+[node name="LabelNom" type="Label" parent="." unique_id=1360928603]
+layout_mode = 0
+offset_right = 240.0
+offset_bottom = 64.0
+theme_override_fonts/font = ExtResource("2_8d22f")
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+
+[node name="TextureRectIcone" type="TextureRect" parent="." unique_id=1767009605]
+layout_mode = 0
+offset_left = 240.0
+offset_right = 304.0
+offset_bottom = 64.0
+
+[node name="LabelQuantite" type="Label" parent="." unique_id=157245716]
+layout_mode = 0
+offset_left = 304.0
+offset_right = 368.0
+offset_bottom = 64.0
+theme_override_fonts/font = ExtResource("2_8d22f")
+theme_override_font_sizes/font_size = 20

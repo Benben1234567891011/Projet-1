@@ -17,6 +17,11 @@ func _input(event):
 			panel_menu.visible = true
 		else:
 			panel_menu.visible = false
+	if event.is_action_pressed("bouton_sac"):
+		if InterfaceInventaire.instance.visible != true:
+			InterfaceInventaire.instance.ouvrir()
+		else:
+			InterfaceInventaire.instance.fermer()
 
 func _on_ouvrir_courrier():
 	if not panel_menu.visible: return

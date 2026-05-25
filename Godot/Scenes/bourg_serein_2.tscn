@@ -34,6 +34,7 @@
 [ext_resource type="Script" uid="uid://dlagk381i4bve" path="res://Scripts/precharge_scene.gd" id="30_7fdfu"]
 [ext_resource type="PackedScene" uid="uid://pc582xwmqarr" path="res://Scenes/interface_courrier.tscn" id="30_u0xu4"]
 [ext_resource type="PackedScene" uid="uid://hoffda2xm6lq" path="res://Scenes/interface_son.tscn" id="32_6b3ef"]
+[ext_resource type="PackedScene" uid="uid://cmltbq6hs2671" path="res://Scenes/interface_inventaire.tscn" id="33_gb4ee"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_m8kce"]
 texture = ExtResource("1_stckw")
@@ -9778,6 +9779,8 @@ musique_de_la_zone = ExtResource("29_u0xu4")
 [node name="InterfaceCourrier" parent="." unique_id=998541201 instance=ExtResource("30_u0xu4")]
 
 [node name="InterfaceSon" parent="." unique_id=65221637 instance=ExtResource("32_6b3ef")]
+
+[node name="InterfaceInventaire" parent="." unique_id=130228261 instance=ExtResource("33_gb4ee")]
 
 [node name="TransitionManager" parent="." unique_id=570618 instance=ExtResource("29_k2lrx")]
 

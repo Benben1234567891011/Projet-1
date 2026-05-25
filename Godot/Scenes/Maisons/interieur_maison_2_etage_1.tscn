@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="12_qhv3c"]
 [ext_resource type="Script" uid="uid://dlagk381i4bve" path="res://Scripts/precharge_scene.gd" id="13_6hs6i"]
 [ext_resource type="PackedScene" uid="uid://hoffda2xm6lq" path="res://Scenes/interface_son.tscn" id="13_41rqu"]
+[ext_resource type="PackedScene" uid="uid://cmltbq6hs2671" path="res://Scenes/interface_inventaire.tscn" id="14_avhlb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wb38y"]
 texture = ExtResource("1_4yu6h")
@@ -1503,6 +1504,8 @@ shape = SubResource("RectangleShape2D_jxq7v")
 [node name="InterfaceCourrier" parent="." unique_id=998541201 instance=ExtResource("11_i4ruq")]
 
 [node name="InterfaceSon" parent="." unique_id=65221637 instance=ExtResource("13_41rqu")]
+
+[node name="InterfaceInventaire" parent="." unique_id=130228261 instance=ExtResource("14_avhlb")]
 
 [node name="TransitionManager" parent="." unique_id=1267449581 instance=ExtResource("12_qhv3c")]
 

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://roiean608qf1" path="res://Scenes/bouton_a.tscn" id="2_37rai"]
 [ext_resource type="PackedScene" uid="uid://d21mi8hq0pimy" path="res://Scenes/bouton_b.tscn" id="3_0qrqu"]
 [ext_resource type="Texture2D" uid="uid://bb1md1rmdclny" path="res://Asset/x.png" id="5_shopd"]
+[ext_resource type="Texture2D" uid="uid://ctppnkcdv5r4q" path="res://Asset/y.png" id="6_3h87t"]
 [ext_resource type="Texture2D" uid="uid://d3imerdgvoexj" path="res://icon.svg" id="6_shopd"]
 
 [node name="TouchControl" type="CanvasLayer" unique_id=1290073742]
@@ -27,6 +28,12 @@ position = Vector2(864, 448)
 scale = Vector2(6, 6)
 texture_normal = ExtResource("5_shopd")
 action = "bouton_menu"
+
+[node name="bouton_sac" type="TouchScreenButton" parent="." unique_id=810546385]
+position = Vector2(959.99994, 384)
+scale = Vector2(5.999998, 5.9999995)
+texture_normal = ExtResource("6_3h87t")
+action = "bouton_sac"
 
 [node name="PanelMenu" type="Panel" parent="." unique_id=294160336]
 offset_left = 384.0

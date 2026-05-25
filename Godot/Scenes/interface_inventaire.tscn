@@ -1,0 +1,165 @@
+[gd_scene format=3 uid="uid://cmltbq6hs2671"]
+
+[ext_resource type="Script" uid="uid://b8fh1f2qt30gm" path="res://Scripts/interface_inventaire.gd" id="1_qkjci"]
+[ext_resource type="FontFile" uid="uid://cvh0raoov4slx" path="res://pokemon-emerald.ttf" id="1_ygpum"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qkjci"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_py7f2"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a0x7e"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_taigh"]
+bg_color = Color(0.88235295, 0.17254902, 0.011764706, 1)
+
+[node name="InterfaceInventaire" type="CanvasLayer" unique_id=130228261]
+script = ExtResource("1_qkjci")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=581991795]
+offset_left = 208.0
+offset_top = 128.0
+offset_right = 928.0
+offset_bottom = 576.0
+color = Color(0, 0, 0, 0.60784316)
+
+[node name="BoutonObjets" type="Button" parent="." unique_id=260367008]
+offset_left = 208.0
+offset_top = 128.0
+offset_right = 288.0
+offset_bottom = 192.0
+theme_override_fonts/font = ExtResource("1_ygpum")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_qkjci")
+text = "Objets"
+
+[node name="BoutonSoins" type="Button" parent="." unique_id=282988916]
+offset_left = 288.0
+offset_top = 128.0
+offset_right = 368.0
+offset_bottom = 192.0
+theme_override_fonts/font = ExtResource("1_ygpum")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_py7f2")
+text = "Soins"
+
+[node name="BoutonObjetsCombat" type="Button" parent="." unique_id=1535755790]
+offset_left = 368.0
+offset_top = 128.0
+offset_right = 464.0
+offset_bottom = 192.0
+theme_override_fonts/font = ExtResource("1_ygpum")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_a0x7e")
+text = "Objets de combat"
+
+[node name="BoutonObjetsRares" type="Button" parent="." unique_id=1084569737]
+offset_left = 464.0
+offset_top = 128.0
+offset_right = 545.0
+offset_bottom = 192.0
+theme_override_fonts/font = ExtResource("1_ygpum")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_qkjci")
+text = "Objets Rares"
+
+[node name="BoutonBalls" type="Button" parent="." unique_id=419311745]
+offset_left = 544.0
+offset_top = 128.0
+offset_right = 624.0
+offset_bottom = 192.0
+theme_override_fonts/font = ExtResource("1_ygpum")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_qkjci")
+text = "Balls"
+
+[node name="BoutonCT&CS" type="Button" parent="." unique_id=114635807]
+offset_left = 624.0
+offset_top = 128.0
+offset_right = 705.0
+offset_bottom = 192.0
+theme_override_fonts/font = ExtResource("1_ygpum")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_qkjci")
+text = "CT & CS"
+
+[node name="BoutonBaies" type="Button" parent="." unique_id=2070557941]
+offset_left = 704.0
+offset_top = 128.0
+offset_right = 784.0
+offset_bottom = 192.0
+theme_override_fonts/font = ExtResource("1_ygpum")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_qkjci")
+text = "Baies"
+
+[node name="BoutonLettres" type="Button" parent="." unique_id=254337354]
+offset_left = 784.0
+offset_top = 128.0
+offset_right = 864.0
+offset_bottom = 192.0
+theme_override_fonts/font = ExtResource("1_ygpum")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_qkjci")
+text = "Lettres"
+
+[node name="BoutonFermer" type="Button" parent="." unique_id=999327428]
+offset_left = 864.0
+offset_top = 128.0
+offset_right = 928.0
+offset_bottom = 192.0
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_taigh")
+text = "X"
+
+[node name="VSeparator" type="VSeparator" parent="." unique_id=778449255]
+offset_left = 256.0
+offset_top = 192.0
+offset_right = 896.0
+offset_bottom = 576.0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1159483004]
+offset_left = 208.0
+offset_top = 192.0
+offset_right = 576.0
+offset_bottom = 576.0
+
+[node name="ListeObjets" type="VBoxContainer" parent="ScrollContainer" unique_id=362158106]
+layout_mode = 2
+
+[node name="ZoneDescription" type="Panel" parent="." unique_id=892565031]
+offset_left = 576.0
+offset_top = 192.0
+offset_right = 912.0
+offset_bottom = 576.0
+
+[node name="LabelNom" type="Label" parent="ZoneDescription" unique_id=1739316564]
+layout_mode = 0
+offset_right = 336.0
+offset_bottom = 64.0
+theme_override_fonts/font = ExtResource("1_ygpum")
+theme_override_font_sizes/font_size = 40
+
+[node name="TextureRectIcone" type="TextureRect" parent="ZoneDescription" unique_id=465921109]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 64.0
+offset_right = 240.0
+offset_bottom = 192.0
+
+[node name="LabelQuantite" type="Label" parent="ZoneDescription" unique_id=1154966969]
+layout_mode = 0
+offset_left = 240.0
+offset_top = 144.0
+offset_right = 352.0
+offset_bottom = 192.0
+
+[node name="RichTextLabelDescription" type="RichTextLabel" parent="ZoneDescription" unique_id=1110561095]
+layout_mode = 0
+offset_top = 192.0
+offset_right = 352.0
+offset_bottom = 384.0
+theme_override_fonts/normal_font = ExtResource("1_ygpum")
+theme_override_font_sizes/normal_font_size = 40
