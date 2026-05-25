@@ -8,6 +8,7 @@ class_name Personnage
 @export var messages: Array[Message] = []
 @export var volume_sfx: float = 100.0
 @export var volume_bgm: float = 100.0
+@export var inventaire: Dictionary = {} # Format : {"id_objet": quantite}
 
 func to_dict() -> Dictionary:
 	return {
@@ -17,7 +18,8 @@ func to_dict() -> Dictionary:
 		"etat_jeu": etat_jeu,
 		"messages": messages.map(func(m): return m.to_dict()),
 		"volume_sfx": volume_sfx,
-		"volume_bgm": volume_bgm
+		"volume_bgm": volume_bgm,
+		"inventaire": inventaire
 	}
 
 static func from_dict(d: Dictionary) -> Personnage:
@@ -39,4 +41,5 @@ static func from_dict(d: Dictionary) -> Personnage:
 					perso.messages.append(msg_obj)
 	perso.volume_sfx = d.get("volume_sfx", 100.0)
 	perso.volume_bgm = d.get("volume_bgm", 100.0)
+	perso.inventaire = d.get("inventaire", {}).duplicate()
 	return perso

@@ -50,6 +50,8 @@ var volume_sfx: float:
 	get: return personnage_actif.volume_sfx if personnage_actif else 100.0
 var volume_bgm: float:
 	get: return personnage_actif.volume_bgm if personnage_actif else 100.0
+var inventaire: Dictionary:
+	get: return personnage_actif.inventaire if personnage_actif else {}
 
 func _process(delta):
 	if compte_en_ligne:
@@ -88,6 +90,40 @@ func set_etat(cle: String, valeur):
 	if not personnage_actif: return
 	personnage_actif.etat_jeu[cle] = valeur
 	SaveManager.sauvegarder()
+
+# ======================================================
+# --- METHODES MESSAGES ---
+# ======================================================
+func ajouter_objet(id_objet: String, quantite: int = 1):
+	if not personnage_actif: return
+	id_objet = id_objet.to_lower().strip_edges()
+	if personnage_actif.inventaire.has(id_objet):
+		personnage_actif.inventaire[id_objet] += quantite
+	else:
+		personnage_actif.inventaire[id_objet] = quantite
+	print("🎒 Inventaire : Ajout de ", quantite, "x ", id_objet)
+	objet_recupere.emit(id_objet)
+	SaveManager.sauvegarder()
+
+func retirer_objet(id_objet: String, quantite: int) -> bool:
+	if not personnage_actif: return false
+	id_objet = id_objet.to_lower().strip_edges()
+	if personnage_actif.inventaire.has(id_objet):
+		if personnage_actif.inventaire[id_objet] >= quantite:
+			personnage_actif.inventaire[id_objet] -= quantite
+			if personnage_actif.inventaire[id_objet] <= 0:
+				personnage_actif.inventaire.erase(id_objet)
+			print("🎒 Inventaire : Retrait de ", quantite, "x ", id_objet)
+			SaveManager.sauvegarder()
+			return true
+		else:
+			print("⚠️ Inventaire : Pas assez d'objets pour en retirer ", quantite)
+			return false
+	return false
+
+func a_l_objet(id_objet: String) -> bool:
+	if not personnage_actif: return false
+	return personnage_actif.inventaire.has(id_objet.to_lower().strip_edges())
 
 # Cette fonction va décider quelle est la meilleure liste de personnages
 func synchroniser_les_listes(liste_cloud_json: Array):
