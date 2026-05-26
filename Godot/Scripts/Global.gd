@@ -8,6 +8,12 @@ signal personnages_prets
 signal starter_recupere
 signal objet_recupere(nom_objet: String)
 signal quete_completee(nom_quete: String)
+signal declencher_evenement(nom_evenement: String)
+
+func lancer_evenement(nom_evenement: String):
+	nom_evenement = nom_evenement.strip_edges().to_lower()
+	print("📢 [Global] Événement intercepté : ", nom_evenement)
+	declencher_evenement.emit(nom_evenement)
 
 # ======================================================
 # --- COMPTE ---

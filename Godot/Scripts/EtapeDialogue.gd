@@ -6,6 +6,7 @@ class_name EtapeDialogue
 @export var choix: Array[String] = []
 @export_enum("AUCUNE", "DONNER_OBJET", "COMBAT", "QUETE", "BLOQUER_PASSAGE", "MODIFIER_ETAT", "DECLENCHER_CINEMATIQUE") var action_type: String = "AUCUNE"
 @export var valeur_action: String = ""
+@export var cle_etat_a_modifier: String
 @export var valeur_etat: bool = true
 @export var script_cinematique: ScriptCinematique
 @export var zones_blocage: Array[ZoneBlocageData] = []
@@ -15,7 +16,10 @@ class_name EtapeDialogue
 @export_enum("RESTER", "RETOUR_IMMEDIAT", "RETOUR_HORS_CHAMP") var mode_retour: String = "RESTER"
 @export var message_victoire_perso: String = "Bien joué !"
 @export var delai_recombattre_secondes: float = 60.0 #  3600 = 1 heure
+@export_enum("bas", "haut", "gauche", "droite") var direction: String = "bas"
 @export var detection_raycast: bool = false
+@export var distance_vision: int = 4
+@export var bloquer_bouton_b: bool = false
 
 @export var condition_pour_suivant: ConditionDialogue
 @export var etape_suivante: EtapeDialogue

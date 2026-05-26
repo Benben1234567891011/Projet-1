@@ -31,6 +31,7 @@ SaveManager="*uid://be2ssyuny282l"
 MultiplayerManager="*uid://dfs2byjf86ga4"
 SoundManager="*uid://cfm3f77l3tvq0"
 ItemDatabase="*uid://dgobh8iiuw6pg"
+CinematiqueManager="*uid://dakgjxahqvgm2"
 
 [display]
 
