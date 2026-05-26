@@ -1,9 +1,9 @@
 extends Node
-class_name CinematiqueManager
 
 var _en_cours: bool = false
 
 func jouer(script: ScriptCinematique):
+	print("jouer")
 	if _en_cours: return
 	if not script or script.etapes.is_empty(): return
 	_en_cours = true
@@ -30,15 +30,21 @@ func _etape_dialogue(etape: EtapeCinematique):
 	if not manager: return
 	manager.ouvrir_fenetre()
 	manager.play_text(etape.nom_personnage, ":", etape.texte)
-	await get_tree().create_timer(0.1).timeout
+	await get_tree().process_frame
+	if manager.has_method("forcer_fin_defilement") and manager.est_en_train_de_defiler:
+		while manager.est_en_train_de_defiler:
+			if Input.is_action_just_pressed("bouton_a"):
+				manager.forcer_fin_defilement()
+				Input.action_release("bouton_a")
+			await get_tree().process_frame
 	while not Input.is_action_just_pressed("bouton_a"):
 		await get_tree().process_frame
 	Input.action_release("bouton_a")
 	manager.fermer_fenetre()
 
 func _etape_deplacer(etape: EtapeCinematique, est_joueur: bool):
-	var cible: Node2D
-	var sprite: Node2D
+	var cible: CharacterBody2D
+	var sprite: AnimatedSprite2D
 	var prefixe_milieu: String
 	if est_joueur:
 		cible = get_tree().get_first_node_in_group("Joueur")
@@ -46,39 +52,46 @@ func _etape_deplacer(etape: EtapeCinematique, est_joueur: bool):
 		if sprite:
 			prefixe_milieu = " "
 	else:
-		cible = get_tree().current_scene.find_child(etape.nom_noeud_cible, true, false)
-		sprite = cible.get_node_or_null("Sprite")
+		cible = get_tree().root.find_child(etape.nom_noeud_cible, true, false)
+		if not cible:
+			cible = get_tree().current_scene.find_child(etape.nom_noeud_cible, true, false)
+		if cible:
+			sprite = cible.get_node_or_null("Sprite")
 		if sprite:
 			prefixe_milieu = "_"
-	if not cible: return
-	
-	var destination = Vector2(
-		round(etape.position_cible.x) * 32.0,
-		round(etape.position_cible.y) * 32.0
-	)
-	var diff = destination - cible.global_position
-	var distance = cible.global_position.distance_to(destination)
-	var duree = distance / etape.vitesse
-	
-	if sprite:
-		var dir_str = "bas"
-		if abs(diff.x) > abs(diff.y):
-			dir_str = "droite" if diff.x > 0 else "gauche"
-		else:
-			dir_str = "bas" if diff.y > 0 else "haut"
-		sprite.play("marche" + prefixe_milieu + dir_str)
-	
-	var tween = create_tween()
-	tween.tween_property(cible, "global_position", destination, duree)
-	await tween.finished
-	
-	if sprite:
-		var dir_str = "bas"
-		if abs(diff.x) > abs(diff.y):
-			dir_str = "droite" if diff.x > 0 else "gauche"
-		else:
-			dir_str = "bas" if diff.y > 0 else "haut"
-		sprite.play("idle" + prefixe_milieu + dir_str)
+	if not cible:
+		print("ERREUR : Impossible de trouver la cible nommée : ", etape.nom_noeud_cible)
+		return
+	var destination = etape.position_cible
+	if not est_joueur and cible.has_method("marcher_vers"):
+		await cible.marcher_vers(destination)
+		cible.position_initiale = cible.global_position
+	else:
+		var diff = destination - cible.global_position.distance_to(destination)
+		var distance = cible.global_position.distance_to(destination)
+		var duree = distance / etape.vitesse
+		
+		if sprite:
+			var dir_str = "bas"
+			if abs(diff.x) > abs(diff.y):
+				dir_str = "droite" if diff.x > 0 else "gauche"
+			else:
+				dir_str = "bas" if diff.y > 0 else "haut"
+			sprite.play("marche" + prefixe_milieu + dir_str)
+		
+		var tween = create_tween()
+		tween.tween_property(cible, "global_position", destination, duree)
+		await tween.finished
+		
+		if sprite:
+			var dir_str = "bas"
+			if abs(diff.x) > abs(diff.y):
+				dir_str = "droite" if diff.x > 0 else "gauche"
+			else:
+				dir_str = "bas" if diff.y > 0 else "haut"
+			sprite.play("idle" + prefixe_milieu + dir_str)
+		if not est_joueur and "position_initiale" in cible:
+			cible.position_initiale = destination
 
 func _etape_modifier_etat(etape: EtapeCinematique):
 	if etape.cle_etat == "": return

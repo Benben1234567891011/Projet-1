@@ -18,7 +18,7 @@ var quete_completee: bool = false
 var est_en_dialogue: bool = false
 var est_en_train_de_marcher : bool = false
 var cible_marche : Vector2 = Vector2.ZERO
-var position_intiale: Vector2        # Position de départ snappée à la grille
+var position_initiale: Vector2        # Position de départ snappée à la grille
 var direction_initiale: String
 var peut_combattre: bool = true
 var timers_actifs: Dictionary = {}
@@ -41,7 +41,7 @@ var _zones_blocage_actives: Array[Area2D] = []
 func _ready():
 	manager_ui = get_tree().root.find_child("MessageManager", true, false)
 	
-	position_intiale = Vector2(
+	position_initiale = Vector2(
 		round(global_position.x / 32.0) * 32.0,
 		round(global_position.y / 32.0) * 32.0
 	)
@@ -87,6 +87,9 @@ func _actualiser_etape_par_index():
 			break
 	etape_actuelle = etape_temp
 	_mettre_a_jour_zones_blocage()
+	if etape_actuelle:
+		raycast.enabled = etape_actuelle.detection_raycast
+		configurer_vision(etape_actuelle.direction)
 	
 		
 # ======================================================
@@ -104,11 +107,12 @@ func _process(_delta):
 		Input.action_release("bouton_a")
 	elif Input.is_action_just_pressed("bouton_b"):
 		# B interdit si COMBAT ou si l'etape a des zones de blocage
-		if etape_actuelle and etape_actuelle.action_type != "COMBAT" \
-		and etape_actuelle.zones_blocage.is_empty():
-			quitter_dialogue()
-			Input.action_release("bouton_b")
-		
+		if not etape_actuelle.bloquer_bouton_b:
+			if etape_actuelle and etape_actuelle.action_type != "COMBAT" \
+			and etape_actuelle.zones_blocage.is_empty():
+				quitter_dialogue()
+				Input.action_release("bouton_b")
+
 func _physics_process(_delta):
 	if etat_actuel == State.IDLE and etape_actuelle and etape_actuelle.detection_raycast:
 		_detecter_joueur()
@@ -156,6 +160,8 @@ func _detecter_joueur():
 func _demarrer_dialogue_depuis_raycast(objet: Node2D):
 	SoundManager.pause_bgm()
 	est_en_dialogue = true
+	
+	_bloquer_joueur(true)
 	
 	etat_actuel = State.DIALOGUE
 	raycast.enabled = false
@@ -347,7 +353,13 @@ func marcher_vers(destination: Vector2):
 	tween.tween_property(self, "global_position", cible_marche, duree).set_trans(Tween.TRANS_LINEAR)
 	await tween.finished
 	
-	s_arreter()
+	if CinematiqueManager and CinematiqueManager._en_cours:
+		est_en_train_de_marcher = false
+		etat_actuel = State.IDLE
+		position_initiale = global_position
+		_maj_animation("idle")
+	else:
+		s_arreter()
 	
 func s_arreter():
 	est_en_train_de_marcher = false
@@ -355,7 +367,7 @@ func s_arreter():
 	velocity = Vector2.ZERO
 	cible_marche = Vector2(-9999, -9999)
 	
-	if global_position.distance_to(position_intiale) < 5:
+	if global_position.distance_to(position_initiale) < 5:
 		# Le PNJ est revenu a sa place initiale
 		_est_a_sa_place = true 
 		_orienter_vers_string(direction_initiale)
@@ -537,6 +549,7 @@ func terminer_combat(victoire: bool):
 # ======================================================
 
 func quitter_dialogue():
+	_bloquer_joueur(false)
 	est_en_dialogue = false
 	etat_actuel = State.IDLE
 	_coolldown_detection = true
@@ -551,8 +564,8 @@ func quitter_dialogue():
 		
 	# Gère le retour à la position initiale selon le mode configuré
 	if etape_actuelle and etape_actuelle.mode_retour == "RETOUR_IMMEDIAT":
-		if global_position.distance_to(position_intiale) > 5:
-			marcher_vers(position_intiale)
+		if global_position.distance_to(position_initiale) > 5:
+			marcher_vers(position_initiale)
 			_orienter_vers_string(direction_initiale)
 			_est_a_sa_place = false
 		else:
@@ -562,7 +575,7 @@ func quitter_dialogue():
 		etat_actuel = State.RETURNING
 		while get_viewport().get_visible_rect().has_point(get_global_transform_with_canvas().origin):
 			await get_tree().create_timer(1.0).timeout
-		marcher_vers(position_intiale)
+		marcher_vers(position_initiale)
 		_orienter_vers_string(direction_initiale)
 		
 	# Si dernière étape sans condition -> repart e l'étape 0 à la prochaine interaction
@@ -596,6 +609,8 @@ func _attendre_retour_et_degagement():
 
 func configurer_vision(direction):
 	# Oriente le RayCast selon la direction du pnj
+	if etape_actuelle:
+		distance_vision = etape_actuelle.distance_vision
 	match direction:
 		"bas": raycast.target_position = Vector2(0, distance_vision * 32)
 		"haut": raycast.target_position = Vector2(0, -distance_vision * 32)

@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cemuqc6eptvte" path="res://Scenes/scene_trigger.tscn" id="4_vxpjo"]
 [ext_resource type="AudioStream" uid="uid://b3qfef1aeshtu" path="res://Audio/lyra.ogg" id="5_2q6t3"]
 [ext_resource type="PackedScene" uid="uid://bys4vtjylsh5q" path="res://Scenes/joueur.tscn" id="5_e7kbt"]
+[ext_resource type="PackedScene" uid="uid://8pgbs3yrloqt" path="res://Scenes/PNJ/pnj_mère.tscn" id="6_e7kbt"]
 [ext_resource type="PackedScene" uid="uid://bcy0s2fm75nxf" path="res://Scenes/canvas_layer.tscn" id="6_mq4vi"]
 [ext_resource type="PackedScene" uid="uid://b7tc2k648ws8o" path="res://Scenes/message_manager.tscn" id="7_0jbbv"]
 [ext_resource type="PackedScene" uid="uid://dqpbvmaqr8vck" path="res://Scenes/interface_pc.tscn" id="8_jp5fj"]
@@ -14191,6 +14192,8 @@ size = Vector2(160, 32)
 size = Vector2(103.905, 25)
 
 [node name="InterieurMaison1" type="Node2D" unique_id=386407741]
+y_sort_enabled = true
+position = Vector2(0, 2)
 
 [node name="Tiles" type="Node2D" parent="." unique_id=701810458]
 
@@ -14256,7 +14259,12 @@ musique_de_la_zone = ExtResource("5_2q6t3")
 
 [node name="AutresJoueurs" type="Node2D" parent="." unique_id=2099671261]
 
+[node name="PNJMère" parent="." unique_id=844560525 instance=ExtResource("6_e7kbt")]
+y_sort_enabled = true
+position = Vector2(320, 64)
+
 [node name="Joueur" parent="." unique_id=1239228250 instance=ExtResource("5_e7kbt")]
+y_sort_enabled = true
 position = Vector2(288, 160)
 
 [node name="TouchControl" parent="." unique_id=819152339 instance=ExtResource("6_mq4vi")]
@@ -14306,10 +14314,12 @@ shape = SubResource("RectangleShape2D_47ky6")
 [node name="InterfacePC" parent="." unique_id=1613153125 instance=ExtResource("8_jp5fj")]
 
 [node name="InterfaceCourrier" parent="." unique_id=998541201 instance=ExtResource("9_al82n")]
+visible = false
 
 [node name="InterfaceSon" parent="." unique_id=65221637 instance=ExtResource("11_c6e8b")]
 
 [node name="InterfaceInventaire" parent="." unique_id=130228261 instance=ExtResource("12_vxpjo")]
+visible = false
 
 [node name="TransitionManager" parent="." unique_id=1111072276 instance=ExtResource("10_n5as2")]
 
