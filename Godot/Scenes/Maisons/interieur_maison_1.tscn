@@ -14265,7 +14265,7 @@ position = Vector2(320, 64)
 
 [node name="Joueur" parent="." unique_id=1239228250 instance=ExtResource("5_e7kbt")]
 y_sort_enabled = true
-position = Vector2(288, 160)
+position = Vector2(352, 62)
 
 [node name="TouchControl" parent="." unique_id=819152339 instance=ExtResource("6_mq4vi")]
 

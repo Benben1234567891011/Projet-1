@@ -16,6 +16,7 @@ metadata/_custom_type_script = "uid://cuo22fo622glf"
 
 [sub_resource type="Resource" id="Resource_jxy2f"]
 script = ExtResource("3_ey16d")
+direction = "gauche"
 condition_pour_suivant = SubResource("Resource_fpr5i")
 metadata/_custom_type_script = "uid://dcnov32ibxenn"
 
@@ -25,68 +26,6 @@ type_condition = "INTERACTION"
 destination_type = "DIALOGUE_APRES_QUETE"
 metadata/_custom_type_script = "uid://cuo22fo622glf"
 
-[sub_resource type="Resource" id="Resource_u6b4d"]
-script = ExtResource("5_xoumt")
-type = "JOUER_ANIMATION"
-nom_animation = "idle_bas"
-metadata/_custom_type_script = "uid://bjlqtlbtaidbm"
-
-[sub_resource type="Resource" id="Resource_7i7s8"]
-script = ExtResource("6_e57tu")
-etapes = Array[ExtResource("5_xoumt")]([SubResource("Resource_u6b4d")])
-metadata/_custom_type_script = "uid://6tpncorbt5by"
-
-[sub_resource type="Resource" id="Resource_d61mu"]
-script = ExtResource("3_ey16d")
-texte = ""
-action_type = "DECLENCHER_CINEMATIQUE"
-script_cinematique = SubResource("Resource_7i7s8")
-direction = "gauche"
-condition_pour_suivant = SubResource("Resource_1wwtd")
-metadata/_custom_type_script = "uid://dcnov32ibxenn"
-
-[sub_resource type="Resource" id="Resource_s8s76"]
-script = ExtResource("5_xoumt")
-type = "DEPLACER_PNJ"
-nom_noeud_cible = "PNJMère"
-position_cible = Vector2(224, 160)
-metadata/_custom_type_script = "uid://bjlqtlbtaidbm"
-
-[sub_resource type="Resource" id="Resource_of27q"]
-script = ExtResource("6_e57tu")
-etapes = Array[ExtResource("5_xoumt")]([SubResource("Resource_s8s76")])
-metadata/_custom_type_script = "uid://6tpncorbt5by"
-
-[sub_resource type="Resource" id="Resource_wskji"]
-script = ExtResource("3_ey16d")
-texte = ""
-action_type = "DECLENCHER_CINEMATIQUE"
-script_cinematique = SubResource("Resource_of27q")
-direction = "gauche"
-bloquer_bouton_b = true
-etape_suivante = SubResource("Resource_d61mu")
-metadata/_custom_type_script = "uid://dcnov32ibxenn"
-
-[sub_resource type="Resource" id="Resource_xmcke"]
-script = ExtResource("5_xoumt")
-type = "ATTENDRE"
-metadata/_custom_type_script = "uid://bjlqtlbtaidbm"
-
-[sub_resource type="Resource" id="Resource_t8j76"]
-script = ExtResource("6_e57tu")
-etapes = Array[ExtResource("5_xoumt")]([SubResource("Resource_xmcke")])
-metadata/_custom_type_script = "uid://6tpncorbt5by"
-
-[sub_resource type="Resource" id="Resource_oik5j"]
-script = ExtResource("3_ey16d")
-texte = ""
-action_type = "DECLENCHER_CINEMATIQUE"
-script_cinematique = SubResource("Resource_t8j76")
-direction = "gauche"
-bloquer_bouton_b = true
-etape_suivante = SubResource("Resource_wskji")
-metadata/_custom_type_script = "uid://dcnov32ibxenn"
-
 [sub_resource type="Resource" id="Resource_ydwmb"]
 script = ExtResource("5_xoumt")
 type = "DEPLACER_PNJ"
@@ -94,9 +33,28 @@ nom_noeud_cible = "PNJMère"
 position_cible = Vector2(320, 160)
 metadata/_custom_type_script = "uid://bjlqtlbtaidbm"
 
+[sub_resource type="Resource" id="Resource_nn7f0"]
+script = ExtResource("5_xoumt")
+type = "ATTENDRE"
+duree_secondes = 0.5
+metadata/_custom_type_script = "uid://bjlqtlbtaidbm"
+
+[sub_resource type="Resource" id="Resource_anb8q"]
+script = ExtResource("5_xoumt")
+type = "DEPLACER_PNJ"
+nom_noeud_cible = "PNJMère"
+position_cible = Vector2(224, 160)
+metadata/_custom_type_script = "uid://bjlqtlbtaidbm"
+
+[sub_resource type="Resource" id="Resource_ey16d"]
+script = ExtResource("5_xoumt")
+type = "JOUER_ANIMATION"
+nom_animation = "idle_gauche"
+metadata/_custom_type_script = "uid://bjlqtlbtaidbm"
+
 [sub_resource type="Resource" id="Resource_e77od"]
 script = ExtResource("6_e57tu")
-etapes = Array[ExtResource("5_xoumt")]([SubResource("Resource_ydwmb")])
+etapes = Array[ExtResource("5_xoumt")]([SubResource("Resource_ydwmb"), SubResource("Resource_nn7f0"), SubResource("Resource_anb8q"), SubResource("Resource_ey16d")])
 metadata/_custom_type_script = "uid://6tpncorbt5by"
 
 [sub_resource type="Resource" id="Resource_2ls2w"]
@@ -105,7 +63,7 @@ texte = ""
 action_type = "DECLENCHER_CINEMATIQUE"
 script_cinematique = SubResource("Resource_e77od")
 bloquer_bouton_b = true
-etape_suivante = SubResource("Resource_oik5j")
+condition_pour_suivant = SubResource("Resource_1wwtd")
 metadata/_custom_type_script = "uid://dcnov32ibxenn"
 
 [sub_resource type="Resource" id="Resource_sgtwx"]

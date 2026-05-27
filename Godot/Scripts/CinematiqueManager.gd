@@ -9,6 +9,7 @@ func jouer(script: ScriptCinematique):
 	_en_cours = true
 	_bloquer_joueur(true)
 	await _executer_script(script)
+	print("await termine")
 	_bloquer_joueur(false)
 	_en_cours = false
 
@@ -43,55 +44,52 @@ func _etape_dialogue(etape: EtapeCinematique):
 	manager.fermer_fenetre()
 
 func _etape_deplacer(etape: EtapeCinematique, est_joueur: bool):
+	print("_etape_deplacer debut")
 	var cible: CharacterBody2D
-	var sprite: AnimatedSprite2D
-	var prefixe_milieu: String
+	var composant_mouvement: Node
 	if est_joueur:
 		cible = get_tree().get_first_node_in_group("Joueur")
-		sprite = cible.get_node_or_null("AnimatedSprite2D")
-		if sprite:
-			prefixe_milieu = " "
+		if cible:
+			composant_mouvement = cible.get_node_or_null("Mouvement")
 	else:
 		cible = get_tree().root.find_child(etape.nom_noeud_cible, true, false)
 		if not cible:
 			cible = get_tree().current_scene.find_child(etape.nom_noeud_cible, true, false)
 		if cible:
-			sprite = cible.get_node_or_null("Sprite")
-		if sprite:
-			prefixe_milieu = "_"
-	if not cible:
+			composant_mouvement = cible.get_node_or_null("MouvementPNJ")
+	if not cible or not composant_mouvement:
 		print("ERREUR : Impossible de trouver la cible nommée : ", etape.nom_noeud_cible)
 		return
-	var destination = etape.position_cible
-	if not est_joueur and cible.has_method("marcher_vers"):
-		await cible.marcher_vers(destination)
-		cible.position_initiale = cible.global_position
-	else:
-		var diff = destination - cible.global_position.distance_to(destination)
-		var distance = cible.global_position.distance_to(destination)
-		var duree = distance / etape.vitesse
-		
-		if sprite:
-			var dir_str = "bas"
-			if abs(diff.x) > abs(diff.y):
-				dir_str = "droite" if diff.x > 0 else "gauche"
-			else:
-				dir_str = "bas" if diff.y > 0 else "haut"
-			sprite.play("marche" + prefixe_milieu + dir_str)
-		
-		var tween = create_tween()
-		tween.tween_property(cible, "global_position", destination, duree)
-		await tween.finished
-		
-		if sprite:
-			var dir_str = "bas"
-			if abs(diff.x) > abs(diff.y):
-				dir_str = "droite" if diff.x > 0 else "gauche"
-			else:
-				dir_str = "bas" if diff.y > 0 else "haut"
-			sprite.play("idle" + prefixe_milieu + dir_str)
-		if not est_joueur and "position_initiale" in cible:
-			cible.position_initiale = destination
+	if not est_joueur and "etat_actuel" in cible:
+		cible.etat_actuel = 1
+	if not est_joueur and "est_en_train_de_marcher" in cible:
+		cible.est_en_train_de_marcher = true
+	var destination_finale = etape.position_cible
+	
+	while cible.global_position.distance_to(destination_finale) > 1.0:
+		if composant_mouvement.est_en_marche:
+			await get_tree().process_frame
+			continue
+		var diff = destination_finale - cible.global_position
+		var input_vector = Vector2.ZERO
+		if abs(diff.x) > abs(diff.y):
+			input_vector = Vector2(sign(diff.x), 0)
+		else:
+			input_vector = Vector2(0, sign(diff.y))
+		if input_vector != Vector2.ZERO:
+			await composant_mouvement.ecouter_input_continu(input_vector)
+		else:
+			break
+	composant_mouvement.est_en_marche = false
+	composant_mouvement.est_a_l_arret()
+	if not est_joueur:
+		if "position_initiale" in cible:
+			cible.position_initiale = destination_finale
+		if "etat_actuel" in cible:
+			cible.etat_actuel = 0
+		if "est_en_train_de_marcher" in cible:
+			cible.est_en_train_de_marcher = false
+	print("_etape_deplacer fin")
 
 func _etape_modifier_etat(etape: EtapeCinematique):
 	if etape.cle_etat == "": return

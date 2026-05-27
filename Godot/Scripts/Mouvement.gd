@@ -112,6 +112,7 @@ func marcher(vecteur):
 	
 	await tween.finished
 	est_en_marche = false
+
 func est_a_l_arret():
 	if est_en_marche : return
 	if derniere_direction.y < 0: anim.play("idle haut")

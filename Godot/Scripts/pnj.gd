@@ -217,9 +217,12 @@ func afficher_etape_actuelle():
 	if not etape_actuelle or not manager_ui:
 		quitter_dialogue()
 		return
-	manager_ui.ouvrir_fenetre()
-	manager_ui.play_text(str(fiche.nom), " : ", str(etape_actuelle.texte).replace("{nom}", Global.joueur_nom))
-	
+	if etape_actuelle.texte.strip_edges() == "":
+		manager_ui.visible = false
+	else:
+		manager_ui.ouvrir_fenetre()
+		manager_ui.play_text(str(fiche.nom), " : ", str(etape_actuelle.texte).replace("{nom}", Global.joueur_nom))
+
 func valider_ou_continuer():
 	if not manager_ui: return
 	# Si le texte defile encore, on le finit instantanement
@@ -525,7 +528,6 @@ func _action_declancher_cinematique():
 	if not etape_actuelle.script_cinematique: return
 	var cinema = get_tree().root.find_child("CinematiqueManager", true, false)
 	if not cinema: return
-	quitter_dialogue()
 	cinema.jouer(etape_actuelle.script_cinematique)
 
 # ======================================================
@@ -551,6 +553,7 @@ func terminer_combat(victoire: bool):
 func quitter_dialogue():
 	_bloquer_joueur(false)
 	est_en_dialogue = false
+	_maj_animation("idle")
 	etat_actuel = State.IDLE
 	_coolldown_detection = true
 	
@@ -618,5 +621,5 @@ func configurer_vision(direction):
 		"droite": raycast.target_position = Vector2(distance_vision * 32, 0)
 		
 func _maj_animation(prefixe: String):
-	sprite.play(prefixe + "_" + fiche.direction_depart)
+	sprite.play(prefixe + "_" + etape_actuelle.direction if etape_actuelle else direction_initiale)
 		

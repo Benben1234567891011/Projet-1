@@ -3,11 +3,15 @@
 [ext_resource type="PackedScene" uid="uid://cunejkpcysm0o" path="res://Scenes/pnj.tscn" id="1_muiiw"]
 [ext_resource type="Resource" uid="uid://duva8vdw7747f" path="res://Ressources/pnj_bloc_b_serein.tres" id="2_6p1j6"]
 [ext_resource type="SpriteFrames" uid="uid://b33xoe8e06du" path="res://Ressources/pnj_sprite_frames (pnj_bloc_b_serein).tres" id="2_muiiw"]
+[ext_resource type="Script" uid="uid://c607bepbctn2j" path="res://Scripts/MouvementPNJ.gd" id="3_48pk8"]
 
 [node name="PNJ_bloc_b_serein" unique_id=1518045287 instance=ExtResource("1_muiiw")]
 fiche = ExtResource("2_6p1j6")
 
-[node name="Sprite" parent="." index="2"]
+[node name="MouvementPNJ" type="Node" parent="." index="2" unique_id=961694322]
+script = ExtResource("3_48pk8")
+
+[node name="Sprite" parent="." index="3"]
 position = Vector2(16, 4)
 scale = Vector2(2, 2)
 sprite_frames = ExtResource("2_muiiw")
