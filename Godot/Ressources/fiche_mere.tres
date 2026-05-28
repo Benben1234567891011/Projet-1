@@ -121,6 +121,7 @@ metadata/_custom_type_script = "uid://dcnov32ibxenn"
 
 [resource]
 script = ExtResource("7_oek4p")
+sauvegarde_active = false
 nom = "Maman"
 direction_depart = "droite"
 dialogue_debut = SubResource("Resource_wjyri")

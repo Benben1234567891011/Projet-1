@@ -46,10 +46,13 @@ func _ready():
 		round(global_position.y / 32.0) * 32.0
 	)
 	if fiche:
-		_actualiser_etape_par_index()
-		direction_initiale = fiche.direction_depart
-		configurer_vision(direction_initiale)
-		_maj_animation("idle")
+		if fiche.sauvegarde_active and Global.personnage_actif and Global.save_pnjs.has(get_tree().current_scene.name) and Global.save_pnjs[get_tree().current_scene.name].has(fiche.nom):
+			charger_etat_pnj()
+		else:
+			_actualiser_etape_par_index()
+			direction_initiale = fiche.direction_depart
+			configurer_vision(direction_initiale)
+			_maj_animation("idle")
 	_verifier_condition_presence()
 
 func _verifier_condition_presence():
@@ -317,6 +320,7 @@ func _appliquer_saut_etape():
 			"DIALOGUE_APRES_QUETE": categorie_actuelle = "dialogue_apres_quete"
 		index_actuel = cond.index_etape
 	_actualiser_etape_par_index()
+	sauvegarder_etat_pnj()
 	if not etape_actuelle:
 		quitter_dialogue()
 		
@@ -374,6 +378,7 @@ func s_arreter():
 		# Le PNJ est revenu a sa place initiale
 		_est_a_sa_place = true 
 		_orienter_vers_string(direction_initiale)
+		sauvegarder_etat_pnj()
 		return
 			
 	# Le PNJ vient d'arriver devant le joueur -> démarre le dialogue
@@ -622,4 +627,55 @@ func configurer_vision(direction):
 		
 func _maj_animation(prefixe: String):
 	sprite.play(prefixe + "_" + etape_actuelle.direction if etape_actuelle else direction_initiale)
-		
+
+func sauvegarder_etat_pnj():
+	if not fiche.sauvegarde_active: return
+	if not Global.personnage_actif or not fiche: return
+	var nom_map = get_tree().current_scene.name
+	var nom_unique_pnj = fiche.nom
+	if not Global.save_pnjs.has(nom_map):
+		Global.save_pnjs[nom_map] = {}
+	var dir_str = etape_actuelle.direction
+	if sprite and sprite.animation:
+		if "gauche" in sprite.animation: dir_str = "gauche"
+		elif "droite" in sprite.animation: dir_str = "droite"
+		elif "haut" in sprite.animation: dir_str = "haut"
+		elif "bas" in sprite.animation: dir_str = "bas"
+	var donnees_pnj = {
+		"pos_x": global_position.x,
+		"pos_y": global_position.y,
+		"pos_init_x": position_initiale.x,
+		"pos_init_y": position_initiale.y,
+		"index_actuel": index_actuel,
+		"categorie_actuelle": categorie_actuelle,
+		"direction": dir_str,
+		"_est_a_sa_place": _est_a_sa_place,
+		"peut_combattre": peut_combattre
+	}
+	Global.save_pnjs[nom_map][nom_unique_pnj] = donnees_pnj
+	SaveManager.sauvegarder()
+	print("💾 [Save] État de ", nom_unique_pnj, " sauvegardé localement et synchronisé.")
+
+func charger_etat_pnj():
+	if not fiche.sauvegarde_active: return
+	if not Global.personnage_actif or not fiche: return
+	
+	var nom_map = get_tree().current_scene.name
+	var nom_unique_pnj = fiche.nom
+	
+	if Global.save_pnjs.has(nom_map) and Global.save_pnjs[nom_map].has(nom_unique_pnj):
+		var data = Global.save_pnjs[nom_map][nom_unique_pnj]
+		global_position = Vector2(data["pos_x"], data["pos_y"])
+		position_initiale = Vector2(data["pos_init_x"], data["pos_init_y"])
+		index_actuel = data["index_actuel"]
+		categorie_actuelle = data["categorie_actuelle"]
+		_actualiser_etape_par_index()
+		_est_a_sa_place = data["_est_a_sa_place"]
+		peut_combattre = data["peut_combattre"]
+		var dir_str = data["direction"]
+		_orienter_vers_string(dir_str)
+		if raycast:
+			var dir_map = {"haut": Vector2(0,-1), "bas": Vector2(0,1), "gauche": Vector2(-1,0), "droite": Vector2(1,0)}
+			if dir_str in dir_map:
+				raycast.target_position = dir_map[dir_str] * (distance_vision * 32.0)
+		print("🔄 [Load] État de ", nom_unique_pnj, " restauré avec succès dans le noir.")

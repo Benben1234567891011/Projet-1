@@ -1,10 +1,13 @@
 extends CharacterBody2D
 
 var joueur_bloque: bool = false
+var actions_deplacement = ["ui_left", "ui_right", "ui_up", "ui_down"]
 
 signal spawn_termine
 
 func _ready():
+	joueur_bloque = true
+	_bloquer_joueur(true)
 	var global = get_tree().root.get_node_or_null("Global")
 	if global:
 		var anim = get_node("AnimatedSprite2D")
@@ -42,8 +45,13 @@ func _ready():
 		var tween = create_tween()
 		tween.tween_property(TransitionManager.instance._rect, "color:a", 0.0, 0.3)
 		await tween.finished
-		joueur_bloque = false
-		_bloquer_joueur(false)
+		if MessageManagerUI and MessageManagerUI.instance and MessageManagerUI.instance.dialogue_ouvert:
+			joueur_bloque = true
+			_bloquer_joueur(true)
+		else:
+			joueur_bloque = false
+			_bloquer_joueur(false)
+			print("bloquer false depuis _ready de joueur_logique")
 
 func _input(event):
 	if not event.is_action_pressed("bouton_a"): return
@@ -81,8 +89,22 @@ func _input(event):
 func _on_dialogue_ferme():
 	joueur_bloque = false
 	_bloquer_joueur(false)
+	print("bloquer false depuis  _on_dialogue_ferme() de joueur_logique")
 	
 func _bloquer_joueur(bloquer: bool):
-	get_node("Input").set_process(not bloquer)
-	get_node("Mouvement").set_process(not bloquer)
-	get_node("Mouvement").set_physics_process(not bloquer)
+	print("bloquer debut")
+	var script_input = get_node_or_null("Input")
+	if script_input:
+		print("script input: bon")
+		print("bloquer : ", bloquer)
+		if bloquer == true:
+			print("bloquer")
+			script_input.set_process(false)
+			script_input.set_process_unhandled_input(false)
+			var mouvement_node = get_node_or_null("Mouvement")
+			if mouvement_node:
+				mouvement_node.est_a_l_arret()
+		else:
+			script_input.set_process(true)
+			script_input.set_process_unhandled_input(true)
+	print("bloquer fin")

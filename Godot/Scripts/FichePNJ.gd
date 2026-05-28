@@ -3,6 +3,8 @@ class_name FichePNJ
 
 enum TypeAction { RIEN, DONNER_OBJET, LANCER_COMBAT, DEMARRER_QUETE,CHANGER_SCENE }
 
+@export var sauvegarde_active: bool = true
+
 @export var condition_presence: ConditionPresence
 
 @export_group("Identité")
