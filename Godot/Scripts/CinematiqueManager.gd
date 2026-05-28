@@ -89,6 +89,9 @@ func _etape_deplacer(etape: EtapeCinematique, est_joueur: bool):
 			cible.etat_actuel = 0
 		if "est_en_train_de_marcher" in cible:
 			cible.est_en_train_de_marcher = false
+	if not est_joueur and cible.has_method("sauvegarder_etat_pnj"):
+		cible.sauvegarder_etat_pnj()
+		print("sauvegarder_etat_pnj dpuis CinematiqueManager.etape_deplacer")
 	print("_etape_deplacer fin")
 
 func _etape_modifier_etat(etape: EtapeCinematique):

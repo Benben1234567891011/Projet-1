@@ -38,6 +38,7 @@ func changer_scene(chemin_scene: String, nom_spawn: String):
 	if joueur:
 		joueur.joueur_bloque = true
 		joueur._bloquer_joueur(true)
+		print("_bloquer_joueur appelle depuis le changer scene de transitionmanager")
 	
 	# Fondu au noir
 	var tween = create_tween()
@@ -70,9 +71,14 @@ func changer_scene(chemin_scene: String, nom_spawn: String):
 	
 	var joueur_new = Engine.get_main_loop().current_scene.find_child("Joueur", true, false)
 	if joueur_new:
+		joueur_new.joueur_bloque = true
+		joueur_new._bloquer_joueur(true)
 		print("🚶 TRANSITION : Joueur trouvé, attente du signal spawn_termine...")
 		var timer_secu = Engine.get_main_loop().create_timer(1.0)
-		await Engine.get_main_loop().to_signal(joueur_new, "spawn_termine") if joueur_new.has_signal("spawn_termine") else timer_secu.timeout
+		if joueur_new.has_signal("spawn_termine"):
+			await joueur_new.spawn_termine
+		else:
+			await timer_secu.timeout
 	else:
 		print("⚠️ TRANSITION : Joueur introuvable dans la nouvelle scène !")
 	
@@ -86,5 +92,9 @@ func changer_scene(chemin_scene: String, nom_spawn: String):
 	
 	var joueur_new_2 = Engine.get_main_loop().current_scene.find_child("Joueur", true, false)
 	if joueur_new_2:
-		joueur_new_2.joueur_bloque = false
-		joueur_new_2._bloquer_joueur(false)
+		if MessageManagerUI and MessageManagerUI.instance and MessageManagerUI.instance.dialogue_ouvert:
+			joueur_new_2.joueur_bloque = true
+			joueur_new_2._bloquer_joueur(true)
+		else:
+			joueur_new_2.joueur_bloque = false
+			joueur_new_2._bloquer_joueur(false)

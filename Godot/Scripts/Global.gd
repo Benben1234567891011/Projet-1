@@ -58,6 +58,8 @@ var volume_bgm: float:
 	get: return personnage_actif.volume_bgm if personnage_actif else 100.0
 var inventaire: Dictionary:
 	get: return personnage_actif.inventaire if personnage_actif else {}
+var save_pnjs: Dictionary:
+	get: return personnage_actif.save_pnjs if personnage_actif else {}
 
 func _process(delta):
 	if compte_en_ligne:
