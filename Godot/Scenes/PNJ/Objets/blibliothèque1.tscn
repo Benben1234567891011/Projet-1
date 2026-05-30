@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://uvbyfa1jtt5l"]
+
+[ext_resource type="PackedScene" uid="uid://cunejkpcysm0o" path="res://Scenes/pnj.tscn" id="1_0w4td"]
+[ext_resource type="Resource" uid="uid://c3tewgi84iy2h" path="res://Ressources/Fiches PNJ/fiche_bibliotheque1.tres" id="2_1pobt"]
+[ext_resource type="Script" uid="uid://c607bepbctn2j" path="res://Scripts/MouvementPNJ.gd" id="3_0w4td"]
+[ext_resource type="SpriteFrames" uid="uid://c70lfc1pwuq8i" path="res://Ressources/SpriteFrames/PNJ/pnj_sprite_frames (bibliotheque1).tres" id="4_kcy3q"]
+
+[node name="Blibliothèque1" unique_id=844560525 instance=ExtResource("1_0w4td")]
+fiche = ExtResource("2_1pobt")
+
+[node name="MouvementPNJ" type="Node" parent="." index="2" unique_id=247115557]
+script = ExtResource("3_0w4td")
+
+[node name="Sprite" parent="." index="3"]
+sprite_frames = ExtResource("4_kcy3q")

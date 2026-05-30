@@ -7,6 +7,8 @@ extends CharacterBody2D
 @export var distance_vision: int = 4
 @export var vitesse_marche : float = 64.0
 
+const TAILLE_CASE: float = 32.0
+
 # ======================================================
 # --- VARIABLES D'ETAT ---
 # ======================================================
@@ -30,6 +32,9 @@ var _en_attente_condition: bool = false
 var _coolldown_detection: bool = false       # Empêche la redétection pendant le retour
 var _est_a_sa_place: bool = true
 var _zones_blocage_actives: Array[Area2D] = []
+var _zones_declenchement_actives: Array[Area2D] = []
+
+var _bouton_a_relache: bool = false
 
 @onready var sprite = $Sprite
 @onready var raycast = $RayCast2D
@@ -46,10 +51,11 @@ func _ready():
 		round(global_position.y / 32.0) * 32.0
 	)
 	if fiche:
-		if fiche.sauvegarde_active and Global.personnage_actif and Global.save_pnjs.has(get_tree().current_scene.name) and Global.save_pnjs[get_tree().current_scene.name].has(fiche.nom):
+		if fiche.sauvegarde_active and Global.personnage_actif and Global.save_pnjs.has(get_tree().current_scene.name) and Global.save_pnjs[get_tree().current_scene.name].has(name):
 			charger_etat_pnj()
 		else:
 			_actualiser_etape_par_index()
+			print("_actualiser_etape_par_index() appele depuis _rteady de pnj")
 			direction_initiale = fiche.direction_depart
 			configurer_vision(direction_initiale)
 			_maj_animation("idle")
@@ -90,6 +96,7 @@ func _actualiser_etape_par_index():
 			break
 	etape_actuelle = etape_temp
 	_mettre_a_jour_zones_blocage()
+	_mettre_a_jour_zones_declenchement()
 	if etape_actuelle:
 		raycast.enabled = etape_actuelle.detection_raycast
 		configurer_vision(etape_actuelle.direction)
@@ -105,6 +112,10 @@ func _process(_delta):
 	if est_en_train_de_marcher: return
 	if not MessageManagerUI.instance.dialogue_ouvert: return
 	
+	if not _bouton_a_relache:
+		if Input.is_action_just_released("bouton_a") or not Input.is_action_just_pressed("bouton_a"):
+			_bouton_a_relache = true
+		return
 	if Input.is_action_just_pressed("bouton_a"):
 		valider_ou_continuer()
 		Input.action_release("bouton_a")
@@ -202,6 +213,8 @@ func interagir():
 		return
 
 	if est_en_dialogue: return
+	
+	Input.action_release("bouton_a")
 
 	est_en_dialogue = true
 	_bloquer_joueur(true)
@@ -210,6 +223,7 @@ func interagir():
 		_orienter_vers(joueur.global_position)
 		_orienter_joueur_vers_nous(joueur)
 	_actualiser_etape_par_index()
+	_bouton_a_relache = false
 	afficher_etape_actuelle()
 	
 # ======================================================
@@ -516,6 +530,45 @@ func _action_bloquer_passage():
 	mouvement.est_en_marche = false
 
 # ======================================================
+# --- GESTION DE LA DETCETION PAR ZONES ---
+# ======================================================
+
+func _mettre_a_jour_zones_declenchement():
+	for zone in _zones_declenchement_actives:
+		zone.queue_free()
+	_zones_declenchement_actives.clear()
+	
+	if not etape_actuelle or etape_actuelle.zones_declenchement.is_empty(): return
+	
+	for data in etape_actuelle.zones_declenchement:
+		var area = Area2D.new()
+		var shape = CollisionShape2D.new()
+		var rect = RectangleShape2D.new()
+		var taille_en_pixels = data.taille_cases * TAILLE_CASE
+		rect.size = taille_en_pixels
+		shape.shape = rect
+		shape.position = taille_en_pixels / 2.0
+		area.add_child(shape)
+		# Position depuis le coin supérieur gauche + demi-taille pour centrer
+		area.position = data.position_pixels
+		area.name = "trigger_Etape"
+		area.collision_layer = 0
+		area.collision_mask = 1
+		area.body_entered.connect(_on_joueur_marche_sur_zone)
+		add_child(area)
+		_zones_declenchement_actives.append(area)
+		print("area.transform : ", area.transform)
+
+func _on_joueur_marche_sur_zone(body: Node2D):
+	if not body.is_in_group("Joueur"): return
+	if est_en_dialogue: return
+	var mouvement = body.get_node_or_null("Mouvement")
+	if mouvement and "est_en_marche" in mouvement:
+		if mouvement.est_en_marche and mouvement.has_signal("tween_termine"):
+			await mouvement.tween_termine
+	interagir()
+
+# ======================================================
 # --- MODIFICATION D'ÉTAT ---
 # ======================================================
 
@@ -561,6 +614,7 @@ func quitter_dialogue():
 	_maj_animation("idle")
 	etat_actuel = State.IDLE
 	_coolldown_detection = true
+	_bouton_a_relache = false
 	
 	# Garde _en_attente_condition si la condition est INTERACTION
 	var cond = etape_actuelle.condition_pour_suivant if etape_actuelle else null
@@ -591,6 +645,7 @@ func quitter_dialogue():
 		index_actuel = -1
 		categorie_actuelle = "dialogue_debut"
 	_actualiser_etape_par_index()
+	_mettre_a_jour_zones_declenchement()
 	_attendre_retour_et_degagement()
 	SoundManager.reprendre_bgm()
 	
@@ -632,7 +687,7 @@ func sauvegarder_etat_pnj():
 	if not fiche.sauvegarde_active: return
 	if not Global.personnage_actif or not fiche: return
 	var nom_map = get_tree().current_scene.name
-	var nom_unique_pnj = fiche.nom
+	var nom_unique_pnj = name
 	if not Global.save_pnjs.has(nom_map):
 		Global.save_pnjs[nom_map] = {}
 	var dir_str = etape_actuelle.direction
@@ -661,7 +716,7 @@ func charger_etat_pnj():
 	if not Global.personnage_actif or not fiche: return
 	
 	var nom_map = get_tree().current_scene.name
-	var nom_unique_pnj = fiche.nom
+	var nom_unique_pnj = name
 	
 	if Global.save_pnjs.has(nom_map) and Global.save_pnjs[nom_map].has(nom_unique_pnj):
 		var data = Global.save_pnjs[nom_map][nom_unique_pnj]

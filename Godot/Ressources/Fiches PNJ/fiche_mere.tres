@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="FichePNJ" format=3 uid="uid://km5xhtkug5m2"]
+
+[ext_resource type="Script" uid="uid://cr4elqmq5fvgh" path="res://Scripts/Message.gd" id="2_2olep"]
+[ext_resource type="Script" uid="uid://dcnov32ibxenn" path="res://Scripts/EtapeDialogue.gd" id="3_6rr0p"]
+[ext_resource type="Script" uid="uid://i3cfl86itm6" path="res://Scripts/ZoneBlocageData.gd" id="4_qxlrs"]
+[ext_resource type="Script" uid="uid://bkc6nb1t70qcg" path="res://Scripts/ZoneDeclenchementData.gd" id="5_rlkrs"]
+[ext_resource type="Script" uid="uid://bjlqtlbtaidbm" path="res://Scripts/EtapeCinematique.gd" id="6_em1v8"]
+[ext_resource type="Script" uid="uid://6tpncorbt5by" path="res://Scripts/ScriptCinematique.gd" id="7_pdto2"]
+[ext_resource type="Script" uid="uid://cv246dg0b4fte" path="res://Scripts/FichePNJ.gd" id="8_ed8u8"]
+
+[sub_resource type="Resource" id="Resource_vle12"]
+script = ExtResource("3_6rr0p")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_h7h1x"]
+script = ExtResource("6_em1v8")
+type = "DEPLACER_PNJ"
+nom_noeud_cible = "PNJMère"
+position_cible = Vector2(320, 160)
+metadata/_custom_type_script = "uid://bjlqtlbtaidbm"
+
+[sub_resource type="Resource" id="Resource_2olep"]
+script = ExtResource("6_em1v8")
+type = "DEPLACER_PNJ"
+nom_noeud_cible = "PNJMère"
+position_cible = Vector2(320, 64)
+metadata/_custom_type_script = "uid://bjlqtlbtaidbm"
+
+[sub_resource type="Resource" id="Resource_6rr0p"]
+script = ExtResource("7_pdto2")
+etapes = Array[ExtResource("6_em1v8")]([SubResource("Resource_h7h1x"), SubResource("Resource_2olep")])
+metadata/_custom_type_script = "uid://6tpncorbt5by"
+
+[sub_resource type="Resource" id="Resource_ltx18"]
+script = ExtResource("5_rlkrs")
+position_pixels = Vector2(352, 64)
+metadata/_custom_type_script = "uid://bkc6nb1t70qcg"
+
+[sub_resource type="Resource" id="Resource_wjyri"]
+script = ExtResource("3_6rr0p")
+texte = ""
+action_type = "DECLENCHER_CINEMATIQUE"
+script_cinematique = SubResource("Resource_6rr0p")
+direction = "droite"
+distance_vision = 1
+zones_declenchement = Array[ExtResource("5_rlkrs")]([SubResource("Resource_ltx18")])
+bloquer_bouton_b = true
+etape_suivante = SubResource("Resource_vle12")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[resource]
+script = ExtResource("8_ed8u8")
+sauvegarde_active = false
+nom = "Maman"
+direction_depart = "droite"
+dialogue_debut = SubResource("Resource_wjyri")
+metadata/_custom_type_script = "uid://cv246dg0b4fte"

@@ -10,6 +10,7 @@
 [ext_resource type="AudioStream" uid="uid://b3qfef1aeshtu" path="res://Audio/lyra.ogg" id="7_m28q4"]
 [ext_resource type="PackedScene" uid="uid://bys4vtjylsh5q" path="res://Scenes/joueur.tscn" id="8_qlakp"]
 [ext_resource type="PackedScene" uid="uid://bcy0s2fm75nxf" path="res://Scenes/canvas_layer.tscn" id="9_0abew"]
+[ext_resource type="PackedScene" uid="uid://b8odvekqqdm3u" path="res://Scenes/PNJ/Objets/télé_1.tscn" id="9_bw1in"]
 [ext_resource type="PackedScene" uid="uid://b7tc2k648ws8o" path="res://Scenes/message_manager.tscn" id="10_ta183"]
 [ext_resource type="PackedScene" uid="uid://dqpbvmaqr8vck" path="res://Scenes/interface_pc.tscn" id="11_5d1i4"]
 [ext_resource type="PackedScene" uid="uid://pc582xwmqarr" path="res://Scenes/interface_courrier.tscn" id="12_x8tw6"]
@@ -1493,6 +1494,15 @@ priority = 3
 shape = SubResource("RectangleShape2D_amjpu")
 
 [node name="AutresJoueurs" type="Node2D" parent="." unique_id=34668111]
+
+[node name="Télé1" parent="." unique_id=844560525 instance=ExtResource("9_bw1in")]
+position = Vector2(128, 64)
+
+[node name="Télé2" parent="." unique_id=1463738690 instance=ExtResource("9_bw1in")]
+position = Vector2(160, 64)
+
+[node name="Télé3" parent="." unique_id=1162716887 instance=ExtResource("9_bw1in")]
+position = Vector2(192, 64)
 
 [node name="Joueur" parent="." unique_id=783764784 instance=ExtResource("8_qlakp")]
 y_sort_enabled = true
