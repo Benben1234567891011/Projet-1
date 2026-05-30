@@ -19,6 +19,7 @@ class_name EtapeDialogue
 @export_enum("bas", "haut", "gauche", "droite") var direction: String = "bas"
 @export var detection_raycast: bool = false
 @export var distance_vision: int = 4
+@export var zones_declenchement: Array[ZoneDeclenchementData] = []
 @export var bloquer_bouton_b: bool = false
 
 @export var condition_pour_suivant: ConditionDialogue

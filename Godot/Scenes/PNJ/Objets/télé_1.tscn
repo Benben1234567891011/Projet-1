@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b8odvekqqdm3u"]
+
+[ext_resource type="PackedScene" uid="uid://cunejkpcysm0o" path="res://Scenes/pnj.tscn" id="1_k8pxu"]
+[ext_resource type="Resource" uid="uid://dlyj8pav4a3km" path="res://Ressources/Fiches PNJ/fiche_tele1.tres" id="2_sgx5f"]
+[ext_resource type="Script" uid="uid://c607bepbctn2j" path="res://Scripts/MouvementPNJ.gd" id="4_d6x4x"]
+
+[node name="Télé1" unique_id=844560525 instance=ExtResource("1_k8pxu")]
+fiche = ExtResource("2_sgx5f")
+
+[node name="MouvementPNJ" type="Node" parent="." index="2" unique_id=48438264]
+script = ExtResource("4_d6x4x")

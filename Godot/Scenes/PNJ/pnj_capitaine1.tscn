@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cb3ct3wwfyspi"]
 
 [ext_resource type="PackedScene" uid="uid://cunejkpcysm0o" path="res://Scenes/pnj.tscn" id="1_ir6dd"]
-[ext_resource type="Resource" uid="uid://b8awd57ud2f7r" path="res://Ressources/pnj_capitaine1.tres" id="2_880io"]
+[ext_resource type="Resource" uid="uid://b8awd57ud2f7r" path="res://Ressources/Fiches PNJ/pnj_capitaine1.tres" id="2_880io"]
 [ext_resource type="SpriteFrames" uid="uid://b7ieihae0llxq" path="res://Ressources/pnj_sprite_frames(pnj_capitaine).tres" id="3_6mbix"]
 [ext_resource type="Script" uid="uid://c607bepbctn2j" path="res://Scripts/MouvementPNJ.gd" id="3_il1ib"]
 

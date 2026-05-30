@@ -1,0 +1,64 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://c70lfc1pwuq8i"]
+
+[resource]
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"idle_bas",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"idle_droite",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"idle_gauche",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"idle_haut",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"marche_bas",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"marche_droite",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"marche_gauche",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"marche_haut",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": false,
+"name": &"turn_bas",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": false,
+"name": &"turn_droite",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": false,
+"name": &"turn_gauche",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": false,
+"name": &"turn_haut",
+"speed": 5.0
+}]

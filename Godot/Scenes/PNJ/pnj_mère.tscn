@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cunejkpcysm0o" path="res://Scenes/pnj.tscn" id="1_k4xjy"]
 [ext_resource type="SpriteFrames" uid="uid://bnlqup3kn1hjo" path="res://Ressources/SpriteFrames/PNJ/pnj_sprite_frames (mère).tres" id="2_4nfbt"]
-[ext_resource type="Resource" uid="uid://km5xhtkug5m2" path="res://Ressources/fiche_mere.tres" id="2_gkpj7"]
+[ext_resource type="Resource" uid="uid://km5xhtkug5m2" path="res://Ressources/Fiches PNJ/fiche_mere.tres" id="2_gkpj7"]
 [ext_resource type="Script" uid="uid://c607bepbctn2j" path="res://Scripts/MouvementPNJ.gd" id="3_3v0x6"]
 
 [node name="PNJMère" unique_id=844560525 instance=ExtResource("1_k4xjy")]
@@ -15,4 +15,4 @@ script = ExtResource("3_3v0x6")
 position = Vector2(16, 4)
 scale = Vector2(2, 2)
 sprite_frames = ExtResource("2_4nfbt")
-animation = &"marche_gauche"
+animation = &"idle_gauche"

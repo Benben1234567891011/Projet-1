@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cemuqc6eptvte" path="res://Scenes/scene_trigger.tscn" id="4_vxpjo"]
 [ext_resource type="AudioStream" uid="uid://b3qfef1aeshtu" path="res://Audio/lyra.ogg" id="5_2q6t3"]
 [ext_resource type="PackedScene" uid="uid://bys4vtjylsh5q" path="res://Scenes/joueur.tscn" id="5_e7kbt"]
+[ext_resource type="PackedScene" uid="uid://uvbyfa1jtt5l" path="res://Scenes/PNJ/Objets/blibliothèque1.tscn" id="6_0jbbv"]
 [ext_resource type="PackedScene" uid="uid://8pgbs3yrloqt" path="res://Scenes/PNJ/pnj_mère.tscn" id="6_e7kbt"]
 [ext_resource type="PackedScene" uid="uid://bcy0s2fm75nxf" path="res://Scenes/canvas_layer.tscn" id="6_mq4vi"]
 [ext_resource type="PackedScene" uid="uid://b7tc2k648ws8o" path="res://Scenes/message_manager.tscn" id="7_0jbbv"]
@@ -14171,22 +14172,19 @@ sources/1 = SubResource("TileSetAtlasSource_47ky6")
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_3urrs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wb38y"]
-size = Vector2(192, 32)
+size = Vector2(192, 64)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_otdiu"]
-size = Vector2(160, 32)
+size = Vector2(224, 64)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aukmp"]
-size = Vector2(32, 352)
+size = Vector2(64, 384)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jxq7v"]
-size = Vector2(384, 32)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_3urrs"]
-size = Vector2(32, 32)
+size = Vector2(384, 64)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0q4ij"]
-size = Vector2(160, 32)
+size = Vector2(160, 64)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_47ky6"]
 size = Vector2(103.905, 25)
@@ -14196,6 +14194,7 @@ y_sort_enabled = true
 position = Vector2(0, 2)
 
 [node name="Tiles" type="Node2D" parent="." unique_id=701810458]
+position = Vector2(0, -2)
 
 [node name="Sol" type="TileMapLayer" parent="Tiles" unique_id=1302010468]
 tile_map_data = PackedByteArray("AAAAAAIAAQAGAAIAAAAAAAMAAQAHAAIAAAAAAAQAAQAHAAIAAAAAAAUAAQAHAAIAAAAAAAYAAQAHAAIAAAAAAAcAAQAHAAIAAAABAAIAAQAGAAIAAAABAAMAAQAGAAMAAAABAAQAAQAGAAMAAAABAAUAAQAGAAMAAAABAAYAAQAGAAMAAAABAAcAAQAGAAMAAAACAAIAAQAGAAIAAAACAAMAAQAGAAMAAAACAAQAAQAGAAMAAAACAAUAAQAGAAMAAAACAAYAAQAGAAMAAAACAAcAAQAGAAMAAAADAAIAAQAGAAIAAAADAAMAAQAGAAMAAAADAAQAAQAGAAMAAAADAAUAAQAGAAMAAAADAAYAAQAGAAMAAAADAAcAAQAGAAMAAAAEAAIAAQAGAAIAAAAEAAMAAQAGAAMAAAAEAAQAAQAGAAMAAAAEAAUAAQAGAAMAAAAEAAYAAQAGAAMAAAAEAAcAAQAGAAMAAAAFAAIAAQAGAAIAAAAFAAMAAQAGAAMAAAAFAAQAAQAGAAMAAAAFAAUAAQAGAAMAAAAFAAYAAQAGAAMAAAAFAAcAAQAGAAMAAAAGAAIAAQAGAAIAAAAGAAMAAQAGAAMAAAAGAAQAAQAGAAMAAAAGAAUAAQAGAAMAAAAGAAYAAQAGAAMAAAAGAAcAAQAGAAMAAAAHAAIAAQAGAAIAAAAHAAMAAQAGAAMAAAAHAAQAAQAGAAMAAAAHAAUAAQAGAAMAAAAHAAYAAQAGAAMAAAAHAAcAAQAGAAMAAAAIAAIAAQAGAAIAAAAIAAMAAQAGAAMAAAAIAAQAAQAGAAMAAAAIAAUAAQAGAAMAAAAIAAYAAQAGAAMAAAAIAAcAAQAGAAMAAAAJAAIAAQAGAAIAAAAJAAMAAQAGAAMAAAAJAAQAAQAGAAMAAAAJAAUAAQAGAAMAAAAJAAYAAQAGAAMAAAAJAAcAAQAGAAMAAAAKAAIAAQAGAAIAAAAKAAMAAQAGAAMAAAAKAAQAAQAGAAMAAAAKAAUAAQAGAAMAAAAKAAYAAQAGAAMAAAAKAAcAAQAGAAMAAAALAAIAAQAGAAIAAAALAAMAAQAGAAMAAAALAAQAAQAGAAMAAAALAAUAAQAGAAMAAAALAAYAAQAGAAMAAAALAAcAAQAGAAMAAAAMAAIAAQAGAAIAAAAMAAMAAQAGAAMAAAAMAAQAAQAGAAMAAAAMAAUAAQAGAAMAAAAMAAYAAQAGAAMAAAAMAAcAAQAGAAMAAAANAAIAAQAGAAIAAAANAAMAAQAGAAMAAAANAAQAAQAGAAMAAAANAAUAAQAGAAMAAAANAAYAAQAGAAMAAAANAAcAAQAGAAMAAAAAAAgAAQAHAAIAAAAAAAkAAQAHAAIAAAABAAgAAQAGAAMAAAABAAkAAQAGAAMAAAACAAgAAQAGAAMAAAACAAkAAQAGAAMAAAADAAgAAQAGAAMAAAADAAkAAQAGAAMAAAAEAAgAAQAGAAMAAAAEAAkAAQAGAAMAAAAFAAgAAQAGAAMAAAAFAAkAAQAGAAMAAAAGAAgAAQAGAAMAAAAGAAkAAQAGAAMAAAAHAAgAAQAGAAMAAAAHAAkAAQAGAAMAAAAIAAgAAQAGAAMAAAAIAAkAAQAGAAMAAAAJAAgAAQAGAAMAAAAJAAkAAQAGAAMAAAAKAAgAAQAGAAMAAAAKAAkAAQAGAAMAAAALAAgAAQAGAAMAAAALAAkAAQAGAAMAAAAMAAgAAQAGAAMAAAAMAAkAAQAGAAMAAAANAAgAAQAGAAMAAAANAAkAAQAGAAMAAAAAAAAAAQABAAQAAAAAAAEAAQABAAUAAAABAAAAAQACAAQAAAABAAEAAQACAAUAAAACAAAAAQACAAQAAAACAAEAAQACAAUAAAADAAAAAQACAAQAAAADAAEAAQACAAUAAAAEAAAAAQACAAQAAAAEAAEAAQACAAUAAAAFAAAAAQACAAQAAAAFAAEAAQACAAUAAAAGAAAAAQACAAQAAAAGAAEAAQACAAUAAAAHAAAAAQACAAQAAAAHAAEAAQACAAUAAAAIAAAAAQACAAQAAAAIAAEAAQACAAUAAAAJAAAAAQACAAQAAAAJAAEAAQACAAUAAAAKAAAAAQACAAQAAAAKAAEAAQACAAUAAAALAAAAAQACAAQAAAALAAEAAQACAAUAAAAMAAAAAQACAAQAAAAMAAEAAQACAAUAAAANAAAAAQADAAQAAAANAAEAAQADAAUAAAA=")
@@ -14240,7 +14239,7 @@ tile_set = SubResource("TileSet_otdiu")
 position = Vector2(224, 288)
 
 [node name="SpawnPoint2" type="Marker2D" parent="." unique_id=1311864637]
-position = Vector2(352, 64)
+position = Vector2(352, 62)
 
 [node name="SceneTrigger" parent="." unique_id=1653135851 instance=ExtResource("4_vxpjo")]
 position = Vector2(240, 352)
@@ -14259,13 +14258,16 @@ musique_de_la_zone = ExtResource("5_2q6t3")
 
 [node name="AutresJoueurs" type="Node2D" parent="." unique_id=2099671261]
 
-[node name="PNJMère" parent="." unique_id=844560525 instance=ExtResource("6_e7kbt")]
+[node name="Blibliothèque" parent="." unique_id=844560525 instance=ExtResource("6_0jbbv")]
+position = Vector2(256, 62)
+
+[node name="PNJMère" parent="." unique_id=413865610 instance=ExtResource("6_e7kbt")]
 y_sort_enabled = true
-position = Vector2(320, 64)
+position = Vector2(224, 158)
 
 [node name="Joueur" parent="." unique_id=1239228250 instance=ExtResource("5_e7kbt")]
 y_sort_enabled = true
-position = Vector2(352, 62)
+position = Vector2(320, 94)
 
 [node name="TouchControl" parent="." unique_id=819152339 instance=ExtResource("6_mq4vi")]
 
@@ -14273,35 +14275,27 @@ position = Vector2(352, 62)
 physics_material_override = SubResource("PhysicsMaterial_3urrs")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Collisions" unique_id=1617151675]
-position = Vector2(96, 336)
+position = Vector2(96, 350)
 shape = SubResource("RectangleShape2D_wb38y")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Collisions" unique_id=1759459862]
-position = Vector2(368, 336)
+position = Vector2(400, 350)
 shape = SubResource("RectangleShape2D_otdiu")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="Collisions" unique_id=841464160]
-position = Vector2(-16, 176)
+position = Vector2(-32, 190)
 shape = SubResource("RectangleShape2D_aukmp")
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="Collisions" unique_id=643590756]
-position = Vector2(464, 176)
+position = Vector2(480, 190)
 shape = SubResource("RectangleShape2D_aukmp")
 
 [node name="CollisionShape2D5" type="CollisionShape2D" parent="Collisions" unique_id=1526177514]
-position = Vector2(192, 48)
+position = Vector2(192, 30)
 shape = SubResource("RectangleShape2D_jxq7v")
 
-[node name="CollisionShape2D6" type="CollisionShape2D" parent="Collisions" unique_id=7629662]
-position = Vector2(176, 368)
-shape = SubResource("RectangleShape2D_3urrs")
-
-[node name="CollisionShape2D7" type="CollisionShape2D" parent="Collisions" unique_id=2139640106]
-position = Vector2(304, 368)
-shape = SubResource("RectangleShape2D_3urrs")
-
 [node name="CollisionShape2D8" type="CollisionShape2D" parent="Collisions" unique_id=441693249]
-position = Vector2(240, 368)
+position = Vector2(240, 382)
 shape = SubResource("RectangleShape2D_0q4ij")
 
 [node name="CollisionShape2D9" type="CollisionShape2D" parent="Collisions" unique_id=605139512]

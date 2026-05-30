@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://cemuqc6eptvte" path="res://Scenes/scene_trigger.tscn" id="6_26dnk"]
 [ext_resource type="AudioStream" uid="uid://b3qfef1aeshtu" path="res://Audio/lyra.ogg" id="7_byhud"]
 [ext_resource type="PackedScene" uid="uid://bys4vtjylsh5q" path="res://Scenes/joueur.tscn" id="7_mtsio"]
+[ext_resource type="PackedScene" uid="uid://kqxfoo7fc681" path="res://Scenes/PNJ/Objets/pc_1.tscn" id="8_1uryu"]
 [ext_resource type="PackedScene" uid="uid://bcy0s2fm75nxf" path="res://Scenes/canvas_layer.tscn" id="8_52r81"]
 [ext_resource type="PackedScene" uid="uid://b7tc2k648ws8o" path="res://Scenes/message_manager.tscn" id="9_yhlrb"]
 [ext_resource type="PackedScene" uid="uid://dqpbvmaqr8vck" path="res://Scenes/interface_pc.tscn" id="10_pmokk"]
@@ -1471,6 +1472,9 @@ direction_arrivee = "droite"
 musique_de_la_zone = ExtResource("7_byhud")
 
 [node name="AutresJoueurs" type="Node2D" parent="." unique_id=444769316]
+
+[node name="PC1" parent="." unique_id=844560525 instance=ExtResource("8_1uryu")]
+position = Vector2(352, 64)
 
 [node name="Joueur" parent="." unique_id=403183130 instance=ExtResource("7_mtsio")]
 y_sort_enabled = true

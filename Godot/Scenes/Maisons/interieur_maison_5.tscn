@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://hoffda2xm6lq" path="res://Scenes/interface_son.tscn" id="11_d0rsp"]
 [ext_resource type="Script" uid="uid://dlagk381i4bve" path="res://Scripts/precharge_scene.gd" id="11_qutjb"]
 [ext_resource type="PackedScene" uid="uid://cmltbq6hs2671" path="res://Scenes/interface_inventaire.tscn" id="12_uougg"]
+[ext_resource type="PackedScene" uid="uid://kqxfoo7fc681" path="res://Scenes/PNJ/Objets/pc_1.tscn" id="15_yvdr7"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wb38y"]
 texture = ExtResource("1_wfyfm")
@@ -14303,3 +14304,6 @@ shape = SubResource("RectangleShape2D_47ky6")
 
 [node name="PrechargeScene" type="Node" parent="." unique_id=1907432220]
 script = ExtResource("11_qutjb")
+
+[node name="PC1" parent="." unique_id=844560525 instance=ExtResource("15_yvdr7")]
+position = Vector2(192, 128)

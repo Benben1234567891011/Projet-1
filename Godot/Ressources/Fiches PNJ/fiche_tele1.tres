@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="FichePNJ" format=3 uid="uid://dlyj8pav4a3km"]
+
+[ext_resource type="Script" uid="uid://cr4elqmq5fvgh" path="res://Scripts/Message.gd" id="1_qru63"]
+[ext_resource type="Script" uid="uid://cuo22fo622glf" path="res://Scripts/ConditionDialogue.gd" id="2_x0ytf"]
+[ext_resource type="Script" uid="uid://dcnov32ibxenn" path="res://Scripts/EtapeDialogue.gd" id="3_5a3my"]
+[ext_resource type="Script" uid="uid://i3cfl86itm6" path="res://Scripts/ZoneBlocageData.gd" id="4_d4eeb"]
+[ext_resource type="Script" uid="uid://cv246dg0b4fte" path="res://Scripts/FichePNJ.gd" id="5_x0ytf"]
+
+[sub_resource type="Resource" id="Resource_xxcdt"]
+script = ExtResource("2_x0ytf")
+type_condition = "INTERACTION"
+destination_type = "DIALOGUE_DEBUT"
+metadata/_custom_type_script = "uid://cuo22fo622glf"
+
+[sub_resource type="Resource" id="Resource_cqtjy"]
+script = ExtResource("3_5a3my")
+texte = "Mieux vaut ne pas se déconcentrer maintenant."
+condition_pour_suivant = SubResource("Resource_xxcdt")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_pf8ec"]
+script = ExtResource("3_5a3my")
+texte = "Une partie est en pause..."
+etape_suivante = SubResource("Resource_cqtjy")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_5a3my"]
+script = ExtResource("3_5a3my")
+texte = "Une console de salon branchée sur la télé."
+etape_suivante = SubResource("Resource_pf8ec")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[resource]
+script = ExtResource("5_x0ytf")
+sauvegarde_active = false
+nom = "Télévision"
+dialogue_debut = SubResource("Resource_5a3my")
+metadata/_custom_type_script = "uid://cv246dg0b4fte"

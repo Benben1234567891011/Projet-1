@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://bcy0s2fm75nxf" path="res://Scenes/canvas_layer.tscn" id="5_5dxlo"]
 [ext_resource type="AudioStream" uid="uid://b3qfef1aeshtu" path="res://Audio/lyra.ogg" id="5_oyu3u"]
 [ext_resource type="PackedScene" uid="uid://b7tc2k648ws8o" path="res://Scenes/message_manager.tscn" id="6_31048"]
+[ext_resource type="PackedScene" uid="uid://kqxfoo7fc681" path="res://Scenes/PNJ/Objets/pc_1.tscn" id="6_g8cmo"]
 [ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="7_tcfe8"]
 [ext_resource type="PackedScene" uid="uid://dqpbvmaqr8vck" path="res://Scenes/interface_pc.tscn" id="8_83y3j"]
 [ext_resource type="PackedScene" uid="uid://pc582xwmqarr" path="res://Scenes/interface_courrier.tscn" id="9_5dxlo"]
@@ -14243,6 +14244,9 @@ spawn_point_cible = "SpawnMaison4"
 musique_de_la_zone = ExtResource("5_oyu3u")
 
 [node name="AutresJoueurs" type="Node2D" parent="." unique_id=2139842398]
+
+[node name="PC1" parent="." unique_id=844560525 instance=ExtResource("6_g8cmo")]
+position = Vector2(288, 128)
 
 [node name="Joueur" parent="." unique_id=1239228250 instance=ExtResource("4_83y3j")]
 position = Vector2(288, 160)

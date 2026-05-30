@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://kqxfoo7fc681"]
+
+[ext_resource type="PackedScene" uid="uid://cunejkpcysm0o" path="res://Scenes/pnj.tscn" id="1_ngsxm"]
+[ext_resource type="Resource" uid="uid://b4q2bqjkb7rdb" path="res://Ressources/Fiches PNJ/fiche_pc1.tres" id="2_lqm2q"]
+[ext_resource type="Script" uid="uid://c607bepbctn2j" path="res://Scripts/MouvementPNJ.gd" id="7_dr0ra"]
+
+[node name="PC1" unique_id=844560525 instance=ExtResource("1_ngsxm")]
+fiche = ExtResource("2_lqm2q")
+
+[node name="MouvementPNJ" type="Node" parent="." index="2" unique_id=825815308]
+script = ExtResource("7_dr0ra")

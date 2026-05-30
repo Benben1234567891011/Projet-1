@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="FichePNJ" format=3 uid="uid://b4q2bqjkb7rdb"]
+
+[ext_resource type="Script" uid="uid://cr4elqmq5fvgh" path="res://Scripts/Message.gd" id="1_uvhb4"]
+[ext_resource type="Script" uid="uid://cuo22fo622glf" path="res://Scripts/ConditionDialogue.gd" id="2_xv87j"]
+[ext_resource type="Script" uid="uid://dcnov32ibxenn" path="res://Scripts/EtapeDialogue.gd" id="3_0dc6p"]
+[ext_resource type="Script" uid="uid://i3cfl86itm6" path="res://Scripts/ZoneBlocageData.gd" id="4_hso66"]
+[ext_resource type="Script" uid="uid://cv246dg0b4fte" path="res://Scripts/FichePNJ.gd" id="5_opbec"]
+
+[sub_resource type="Resource" id="Resource_cx6ma"]
+script = ExtResource("2_xv87j")
+type_condition = "INTERACTION"
+destination_type = "DIALOGUE_DEBUT"
+metadata/_custom_type_script = "uid://cuo22fo622glf"
+
+[sub_resource type="Resource" id="Resource_5qnmq"]
+script = ExtResource("3_0dc6p")
+texte = "Oh, attends, c'est un autre jeu !"
+condition_pour_suivant = SubResource("Resource_cx6ma")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_fl114"]
+script = ExtResource("3_0dc6p")
+texte = "L'écran affiche l'interface de Godot Engine..."
+etape_suivante = SubResource("Resource_5qnmq")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[resource]
+script = ExtResource("5_opbec")
+nom = "PC"
+dialogue_debut = SubResource("Resource_fl114")
+metadata/_custom_type_script = "uid://cv246dg0b4fte"
