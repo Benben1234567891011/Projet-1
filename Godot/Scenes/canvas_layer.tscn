@@ -49,3 +49,7 @@ texture_normal = ExtResource("6_shopd")
 [node name="Bouton_son" type="TouchScreenButton" parent="PanelMenu" unique_id=347051951]
 position = Vector2(128, 0)
 texture_normal = ExtResource("6_shopd")
+
+[node name="Bouton_sac" type="TouchScreenButton" parent="PanelMenu" unique_id=1980779065]
+position = Vector2(256, 0)
+texture_normal = ExtResource("6_shopd")

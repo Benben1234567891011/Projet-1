@@ -3,7 +3,7 @@ extends Control
 @onready var conteneur_liste: VBoxContainer = $ScrollContainer/VBoxContainer
 @onready var nouveau: Button = $ButtonNouveau
 @onready var deco: Button = $ButtonDeconnexion
-var musique_depart = preload("res://Audio/lyra.ogg")
+var musique_depart = preload("res://Audio/bgm/lyra.ogg")
 
 func _ready():
 	ResourceLoader.load_threaded_request("res://Scenes/SelectionPersonnage.tscn")
@@ -65,6 +65,7 @@ func _lancer_partie(perso_objet: Personnage):
 	Global.personnage_actif = perso_objet
 	MultiplayerManager.demarrer_mmo()
 	SoundManager.prochaine_musique = musique_depart
+	Global.set_etat("mere_a_donne_sac", false)
 	TransitionManager.instance.changer_scene("res://Scenes/Maisons/interieur_maison_1_etage_1.tscn", "SpawnDepart")
 
 func _on_nouveau_perso():

@@ -127,10 +127,10 @@ func jouer_animation_marche(v):
 	elif v.x > 0: anim.play("marche_droite")
 
 func jouer_animation_turn(v):
-	if v.y < 0: anim.play("marche_haut")
-	elif v.y > 0: anim.play("marche_bas")
-	elif v.x < 0: anim.play("marche_gauche")
-	elif v.x > 0: anim.play("marche_droite")
+	if v.y < 0: anim.play("turn_haut")
+	elif v.y > 0: anim.play("turn_bas")
+	elif v.x < 0: anim.play("turn_gauche")
+	elif v.x > 0: anim.play("turn_droite")
 
 func _calculer_direction_string(direction: Vector2) -> String:
 	if direction.y < 0: return "haut"
@@ -138,3 +138,8 @@ func _calculer_direction_string(direction: Vector2) -> String:
 	elif direction.x < 0: return "gauche"
 	elif direction.x > 0: return "droite"
 	return "bas" # Direction par défaut
+
+func joueur_animation_cinematique(etape: EtapeCinematique):
+	print("🎬 Lancement de l'animation : ", etape.nom_animation)
+	anim.play(etape.nom_animation)
+	print("✅ Animation terminée !")

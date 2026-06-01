@@ -14,7 +14,7 @@ const TAILLE_CASE: float = 32.0
 # ======================================================
 var etape_actuelle: EtapeDialogue    # L'étape de dialogue en cours 
 var categorie_actuelle: String = "dialogue_debut"
-var index_actuel: int = 0
+var chemin_arbre: String = "0"
 
 var quete_completee: bool = false
 var est_en_dialogue: bool = false
@@ -88,20 +88,28 @@ func _actualiser_etape_par_index():
 	var point_entree = fiche.get(categorie_actuelle)
 	if not point_entree: return
 	var etape_temp = point_entree
-	for i in range(index_actuel):
-		if etape_temp and etape_temp.etape_suivante:
-			etape_temp = etape_temp.etape_suivante
+	var segments = chemin_arbre.split(".")
+	for i in range(segments.size()):
+		var valeur = segments[i].to_int()
+		if i % 2 == 0:
+			for step in range(valeur):
+				if etape_temp and etape_temp.etape_suivante:
+					etape_temp = etape_temp.etape_suivante
+				else:
+					break
 		else:
-			index_actuel = i
-			break
+			if etape_temp and valeur < etape_temp.etapes_choix.size() and etape_temp.etapes_choix[valeur] != null:
+				etape_temp = etape_temp.etapes_choix[valeur]
+			else:
+				break
 	etape_actuelle = etape_temp
 	_mettre_a_jour_zones_blocage()
 	_mettre_a_jour_zones_declenchement()
 	if etape_actuelle:
 		raycast.enabled = etape_actuelle.detection_raycast
 		configurer_vision(etape_actuelle.direction)
-	
-		
+	sauvegarder_etat_pnj()
+
 # ======================================================
 # --- BOUCLES PRINCIPALES ---
 # ======================================================
@@ -128,6 +136,7 @@ func _process(_delta):
 				Input.action_release("bouton_b")
 
 func _physics_process(_delta):
+	if CinematiqueManager and CinematiqueManager._en_cours: return
 	if etat_actuel == State.IDLE and etape_actuelle and etape_actuelle.detection_raycast:
 		_detecter_joueur()
 		
@@ -235,10 +244,15 @@ func afficher_etape_actuelle():
 		quitter_dialogue()
 		return
 	if etape_actuelle.texte.strip_edges() == "":
+		await manager_ui.ouvrir_fenetre()
 		manager_ui.visible = false
 	else:
 		manager_ui.ouvrir_fenetre()
-		manager_ui.play_text(str(fiche.nom), " : ", str(etape_actuelle.texte).replace("{nom}", Global.joueur_nom))
+		manager_ui.play_text(str(fiche.nom), " : ", str(etape_actuelle.texte).replace("{nom}", Global.personnage_actif.nom if Global.personnage_actif else "mon enfant"))
+	if etape_actuelle.choix.size() > 0:
+		manager_ui.afficher_les_choix(etape_actuelle.choix, etape_actuelle.idx_negatif, self)
+	if etape_actuelle.me != null:
+		await SoundManager.play_me(etape_actuelle.me)
 
 func valider_ou_continuer():
 	if not manager_ui: return
@@ -246,7 +260,8 @@ func valider_ou_continuer():
 	if manager_ui.est_en_train_de_defiler:
 		manager_ui.forcer_fin_defilement()
 		return
-	
+	if etape_actuelle.choix.size() > 0 and manager_ui.visible:
+		return
 	if etape_actuelle.courrier.size() > 0:
 		for msg in etape_actuelle.courrier:
 			var deja_envoye = Global.messages.any(func(m): return m.id == msg.id)
@@ -256,7 +271,6 @@ func valider_ou_continuer():
 			msg_copie.contenu = msg_copie.contenu.replace("{nom}", Global.joueur_nom)
 			msg_copie.destinataire = Global.joueur_nom
 			Global.ajouter_message(msg_copie)
-	
 	await _executer_action()
 	
 	if not est_en_dialogue: return
@@ -285,6 +299,26 @@ func valider_ou_continuer():
 			lancer_timer_custom("CONDITION_STEP", cond.temps_secondes, cond.mode_declenchement == "POP_UP_AUTO")
 		"OBJET": pass # A relier plus tard au futur systeme d'inventaire
 
+func traiter_reponse_choix(index_choisi: int):
+	print("🎯 Choix reçu par le PNJ : index ", index_choisi)
+	_bouton_a_relache = false
+	await _executer_action()
+	if index_choisi < etape_actuelle.etapes_choix.size() and etape_actuelle.etapes_choix[index_choisi] != null:
+		print("➡️ Embranchement vers l'étape de choix dédiée")
+		chemin_arbre += "." + str(index_choisi) + ".0"
+		print("📍 Nouveau chemin dialogue appliqué : ", chemin_arbre)
+		_actualiser_etape_par_index()
+		sauvegarder_etat_pnj()
+		if est_en_dialogue:
+			print("afficher atepe actuelle pares choix")
+			afficher_etape_actuelle()
+	else:
+		print("➡️ Aucun embranchement spécifique, saut à l'étape suivante globale")
+		_appliquer_saut_etape()
+		if etape_actuelle and est_en_dialogue:
+			afficher_etape_actuelle()
+	Input.action_release("bouton_a")
+
 func _executer_action():
 	# Dispatcher central des actions selon le type de l'etape actuelle
 	if not etape_actuelle: return
@@ -296,7 +330,7 @@ func _executer_action():
 		"COMBAT": pass # Géré ailleurs
 		"QUETE": pass # A implementer
 		"MODIFIER_ETAT": _action_modifier_etat()
-		"DECLENCHER_CINEMATIQUE": _action_declancher_cinematique()
+		"DECLENCHER_CINEMATIQUE": await _action_declancher_cinematique()
 		
 # ======================================================
 # --- VERIFICATION DES CONDITIONS --- (chaîne recursive)
@@ -326,13 +360,17 @@ func _appliquer_saut_etape():
 	# Saute à la bonne etape selon la première condition remplie
 	var cond = _trouver_condition_remplie(etape_actuelle.condition_pour_suivant)
 	if not cond or cond.destination_type == "ETAPE_SUIVANTE":
-		index_actuel += 1
+		var segments = chemin_arbre.split(".")
+		var dernier_idx = segments.size() - 1
+		var nouvelle_valeur = segments[dernier_idx].to_int() + 1
+		segments[dernier_idx] = str(nouvelle_valeur)
+		chemin_arbre = ".".join(segments)
 	else:
 		match cond.destination_type:
 			"DIALOGUE_DEBUT": categorie_actuelle = "dialogue_debut"
 			"DIALOGUE_QUETE_EN_COURS": categorie_actuelle = "dialogue_quete_en_cours"
 			"DIALOGUE_APRES_QUETE": categorie_actuelle = "dialogue_apres_quete"
-		index_actuel = cond.index_etape
+		chemin_arbre = str(cond.index_etape)
 	_actualiser_etape_par_index()
 	sauvegarder_etat_pnj()
 	if not etape_actuelle:
@@ -535,12 +573,14 @@ func _action_bloquer_passage():
 
 func _mettre_a_jour_zones_declenchement():
 	for zone in _zones_declenchement_actives:
-		zone.queue_free()
+		if is_instance_valid(zone):
+			zone.queue_free()
 	_zones_declenchement_actives.clear()
 	
 	if not etape_actuelle or etape_actuelle.zones_declenchement.is_empty(): return
 	
 	for data in etape_actuelle.zones_declenchement:
+		if not data: continue
 		var area = Area2D.new()
 		var shape = CollisionShape2D.new()
 		var rect = RectangleShape2D.new()
@@ -551,21 +591,27 @@ func _mettre_a_jour_zones_declenchement():
 		area.add_child(shape)
 		# Position depuis le coin supérieur gauche + demi-taille pour centrer
 		area.position = data.position_pixels
-		area.name = "trigger_Etape"
 		area.collision_layer = 0
 		area.collision_mask = 1
 		area.body_entered.connect(_on_joueur_marche_sur_zone)
 		add_child(area)
+		area.global_position = data.position_pixels
 		_zones_declenchement_actives.append(area)
 		print("area.transform : ", area.transform)
+		await get_tree().process_frame
+		if is_instance_valid(area):
+			print("📍 [DEBUG TRIGGER] Objet : ", name, " | Position relative : ", area.position, " | Position GLOBALE finale : ", area.global_position)
 
 func _on_joueur_marche_sur_zone(body: Node2D):
+	print("👣 [TRIGGER] Contact détecté avec le nœud : ", body.name, " (Groupes : ", body.get_groups(), ")")
 	if not body.is_in_group("Joueur"): return
 	if est_en_dialogue: return
+	_bloquer_joueur(true)
 	var mouvement = body.get_node_or_null("Mouvement")
 	if mouvement and "est_en_marche" in mouvement:
 		if mouvement.est_en_marche and mouvement.has_signal("tween_termine"):
 			await mouvement.tween_termine
+	print("🚀 [TRIGGER] Lancement de l'interaction !")
 	interagir()
 
 # ======================================================
@@ -586,7 +632,7 @@ func _action_declancher_cinematique():
 	if not etape_actuelle.script_cinematique: return
 	var cinema = get_tree().root.find_child("CinematiqueManager", true, false)
 	if not cinema: return
-	cinema.jouer(etape_actuelle.script_cinematique)
+	await cinema.jouer(etape_actuelle.script_cinematique)
 
 # ======================================================
 # --- COMBAT ---
@@ -639,16 +685,18 @@ func quitter_dialogue():
 			await get_tree().create_timer(1.0).timeout
 		marcher_vers(position_initiale)
 		_orienter_vers_string(direction_initiale)
-		
+	print(chemin_arbre)
 	# Si dernière étape sans condition -> repart e l'étape 0 à la prochaine interaction
 	if etape_actuelle and not etape_actuelle.etape_suivante and not cond:
-		index_actuel = -1
+		chemin_arbre = "0"
 		categorie_actuelle = "dialogue_debut"
 	_actualiser_etape_par_index()
 	_mettre_a_jour_zones_declenchement()
 	_attendre_retour_et_degagement()
+	sauvegarder_etat_pnj()
 	SoundManager.reprendre_bgm()
-	
+	print(chemin_arbre)
+
 func _attendre_retour_et_degagement():
 	# Etape 1 : attend que le PNJ soit revenu à sa position initiale
 	if not _est_a_sa_place:
@@ -701,7 +749,7 @@ func sauvegarder_etat_pnj():
 		"pos_y": global_position.y,
 		"pos_init_x": position_initiale.x,
 		"pos_init_y": position_initiale.y,
-		"index_actuel": index_actuel,
+		"chemin_arbre": chemin_arbre,
 		"categorie_actuelle": categorie_actuelle,
 		"direction": dir_str,
 		"_est_a_sa_place": _est_a_sa_place,
@@ -722,8 +770,11 @@ func charger_etat_pnj():
 		var data = Global.save_pnjs[nom_map][nom_unique_pnj]
 		global_position = Vector2(data["pos_x"], data["pos_y"])
 		position_initiale = Vector2(data["pos_init_x"], data["pos_init_y"])
-		index_actuel = data["index_actuel"]
 		categorie_actuelle = data["categorie_actuelle"]
+		if data.has("chemin_arbre"):
+			chemin_arbre = data["chemin_arbre"]
+		elif data.has("index_actuel"):
+			chemin_arbre = str(int(data["index_actuel"]))
 		_actualiser_etape_par_index()
 		_est_a_sa_place = data["_est_a_sa_place"]
 		peut_combattre = data["peut_combattre"]

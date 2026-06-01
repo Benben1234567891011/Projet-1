@@ -3,28 +3,32 @@ extends Node
 var _en_cours: bool = false
 
 func jouer(script: ScriptCinematique):
-	print("jouer")
+	print("jouer debut, _en_cours : ", _en_cours)
 	if _en_cours: return
 	if not script or script.etapes.is_empty(): return
 	_en_cours = true
-	_bloquer_joueur(true)
 	await _executer_script(script)
 	print("await termine")
-	_bloquer_joueur(false)
 	_en_cours = false
+	print("jouer fin")
 
 func _executer_script(script: ScriptCinematique):
+	print("_executer_script debut")
 	for etape in script.etapes:
 		await _executer_etape(etape)
+	print("_executer_script fin")
 
 func _executer_etape(etape: EtapeCinematique):
+	print("_executer_etape debut")
 	match etape.type:
 		"DIALOGUE": await _etape_dialogue(etape)
 		"DEPLACER_PNJ": await _etape_deplacer(etape, false)
 		"DEPLACER_JOUEUR": await _etape_deplacer(etape, true)
 		"ATTENDRE": await get_tree().create_timer(etape.duree_secondes).timeout
 		"MODIFIER_ETAT": await _etape_modifier_etat(etape)
-		"JOUER_ANIMATION": await _etape_jouer_animation(etape)
+		"JOUER_ANIMATION_PNJ": await _etape_jouer_animation(etape, false)
+		"JOUER_ANIMATION_JOUEUR": await _etape_jouer_animation(etape, true)
+	print("_executer_etape fin")
 
 func _etape_dialogue(etape: EtapeCinematique):
 	var manager = get_tree().root.find_child("MessageManager", true, false)
@@ -77,7 +81,12 @@ func _etape_deplacer(etape: EtapeCinematique, est_joueur: bool):
 		else:
 			input_vector = Vector2(0, sign(diff.y))
 		if input_vector != Vector2.ZERO:
+			var position_avant_mouvement = cible.global_position
 			await composant_mouvement.ecouter_input_continu(input_vector)
+			await get_tree().process_frame
+			if cible.global_position == position_avant_mouvement and not composant_mouvement.est_en_marche:
+				print("⚠️ [Cinematique] Le personnage est bloqué par une collision ! Fin forcée du déplacement.")
+				break
 		else:
 			break
 	composant_mouvement.est_en_marche = false
@@ -100,13 +109,24 @@ func _etape_modifier_etat(etape: EtapeCinematique):
 	if global:
 		global.set_etat(etape.cle_etat, etape.valeur_etat)
 		
-func _etape_jouer_animation(etape: EtapeCinematique):
-	var noeud = get_tree().current_scene.find_child(etape.nom_noeud_cible, true, false)
-	if not noeud: return
-	var sprite = noeud.get_node_or_null("Sprite")
-	if sprite:
-		sprite.play(etape.nom_animation)
-		
+func _etape_jouer_animation(etape: EtapeCinematique, est_joueur: bool):
+	var cible: CharacterBody2D
+	var composant_mouvement: Node
+	if est_joueur:
+		cible = get_tree().get_first_node_in_group("Joueur")
+		if cible:
+			composant_mouvement = cible.get_node_or_null("Mouvement")
+	else:
+		cible = get_tree().root.find_child(etape.nom_noeud_cible, true, false)
+		if not cible:
+			cible = get_tree().current_scene.find_child(etape.nom_noeud_cible, true, false)
+		if cible:
+			composant_mouvement = cible.get_node_or_null("MouvementPNJ")
+	if not cible or not composant_mouvement:
+		print("ERREUR : Impossible de trouver la cible nommée : ", etape.nom_noeud_cible)
+		return
+	await composant_mouvement.joueur_animation_cinematique(etape)
+
 func _bloquer_joueur(bloquer: bool):
 	for joueur in get_tree().get_nodes_in_group("Joueur"):
 		joueur.joueur_bloque = bloquer

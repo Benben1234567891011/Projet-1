@@ -7,9 +7,11 @@ class_name EtapeCinematique
 	"DEPLACER_JOUEUR",
 	"ATTENDRE",
 	"MODIFIER_ETAT",
-	"JOUER_ANIMATION"
+	"JOUER_ANIMATION_PNJ",
+	"JOUER_ANIMATION_JOUEUR"
 ) var type: String = "DIALOGUE"
 
+@export var nom_noeud_cible: String = ""
 # --- DIALOGUE ---
 @export_group("Dialogue")
 @export var nom_personnage: String = ""
@@ -17,7 +19,6 @@ class_name EtapeCinematique
 
 # --- DEPLACER PNJ / JOUEUR ---
 @export_group("Déplacement")
-@export var nom_noeud_cible: String = ""
 @export var position_cible: Vector2 = Vector2.ZERO
 @export var vitesse: float = 64.0
 
@@ -33,6 +34,7 @@ class_name EtapeCinematique
 # --- JOUER ANIMATION ---
 @export_group("Animation")
 @export var nom_animation: String = ""
+@export var nombre_boucles: int = 1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

@@ -6,7 +6,7 @@
 [ext_resource type="TileSet" uid="uid://dn8keuup3a7i0" path="res://Ressources/plantes_interieur_maison.tres" id="4_avhlb"]
 [ext_resource type="TileSet" uid="uid://r6pv3q3cwsbw" path="res://Ressources/ecalier.tres" id="5_1uryu"]
 [ext_resource type="PackedScene" uid="uid://cemuqc6eptvte" path="res://Scenes/scene_trigger.tscn" id="6_26dnk"]
-[ext_resource type="AudioStream" uid="uid://b3qfef1aeshtu" path="res://Audio/lyra.ogg" id="7_byhud"]
+[ext_resource type="AudioStream" uid="uid://b3qfef1aeshtu" path="res://Audio/bgm/lyra.ogg" id="7_1uryu"]
 [ext_resource type="PackedScene" uid="uid://bys4vtjylsh5q" path="res://Scenes/joueur.tscn" id="7_mtsio"]
 [ext_resource type="PackedScene" uid="uid://kqxfoo7fc681" path="res://Scenes/PNJ/Objets/pc_1.tscn" id="8_1uryu"]
 [ext_resource type="PackedScene" uid="uid://bcy0s2fm75nxf" path="res://Scenes/canvas_layer.tscn" id="8_52r81"]
@@ -1469,7 +1469,7 @@ scale = Vector2(2.5, 2.5)
 scene_cible = "res://Scenes/Maisons/interieur_maison_2.tscn"
 spawn_point_cible = "SpawnPoint2"
 direction_arrivee = "droite"
-musique_de_la_zone = ExtResource("7_byhud")
+musique_de_la_zone = ExtResource("7_1uryu")
 
 [node name="AutresJoueurs" type="Node2D" parent="." unique_id=444769316]
 

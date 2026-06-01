@@ -3,11 +3,27 @@ extends CanvasLayer
 @onready var panel_menu: Panel = $PanelMenu
 @onready var bouton_courrier: TouchScreenButton = $PanelMenu/Bouton_courrier
 @onready var bouton_son: TouchScreenButton = $PanelMenu/Bouton_son
+@onready var bouton_menu_sac: TouchScreenButton = $PanelMenu/Bouton_sac
+@onready var bouton_sac: TouchScreenButton = $bouton_sac
 
 func _ready() -> void:
 	panel_menu.visible = false
+	bouton_sac.visible = false
+	bouton_menu_sac.visible = false
 	bouton_courrier.pressed.connect(_on_ouvrir_courrier)
 	bouton_son.pressed.connect(_on_ouvrir_son)
+
+func _process(delta: float) -> void:
+	if Global.personnage_actif and Global.personnage_actif.etat_jeu.has("mere_a_donne_sac"):
+		if Global.personnage_actif.etat_jeu["mere_a_donne_sac"] == true:
+			bouton_sac.visible = true
+			bouton_menu_sac.visible = true
+		else:
+			bouton_sac.visible = false
+			bouton_menu_sac.visible = false
+	else:
+		bouton_sac.visible = false
+		bouton_menu_sac.visible = false
 
 func _input(event):
 	if event.is_action_pressed("bouton_b"):
