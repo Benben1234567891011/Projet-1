@@ -6,7 +6,7 @@ extends Control
 @onready var color_rect_fille: ColorRect = $ColorRectFille
 @onready var line_edit: LineEdit = $LineEdit
 @onready var bouton_valider: Button = $ButtonValider
-var musique_depart = preload("res://Audio/lyra.ogg")
+var musique_depart = preload("res://Audio/bgm/lyra.ogg")
 
 var genre_choisi: String = ""
 

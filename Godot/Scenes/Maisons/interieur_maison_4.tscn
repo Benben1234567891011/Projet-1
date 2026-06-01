@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cemuqc6eptvte" path="res://Scenes/scene_trigger.tscn" id="3_je3va"]
 [ext_resource type="PackedScene" uid="uid://bys4vtjylsh5q" path="res://Scenes/joueur.tscn" id="4_83y3j"]
 [ext_resource type="PackedScene" uid="uid://bcy0s2fm75nxf" path="res://Scenes/canvas_layer.tscn" id="5_5dxlo"]
-[ext_resource type="AudioStream" uid="uid://b3qfef1aeshtu" path="res://Audio/lyra.ogg" id="5_oyu3u"]
+[ext_resource type="AudioStream" uid="uid://b3qfef1aeshtu" path="res://Audio/bgm/lyra.ogg" id="5_g8cmo"]
 [ext_resource type="PackedScene" uid="uid://b7tc2k648ws8o" path="res://Scenes/message_manager.tscn" id="6_31048"]
 [ext_resource type="PackedScene" uid="uid://kqxfoo7fc681" path="res://Scenes/PNJ/Objets/pc_1.tscn" id="6_g8cmo"]
 [ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="7_tcfe8"]
@@ -14241,7 +14241,7 @@ position = Vector2(240, 352)
 scale = Vector2(2.5, 2.5)
 scene_cible = "res://Scenes/bourg_serein_2.tscn"
 spawn_point_cible = "SpawnMaison4"
-musique_de_la_zone = ExtResource("5_oyu3u")
+musique_de_la_zone = ExtResource("5_g8cmo")
 
 [node name="AutresJoueurs" type="Node2D" parent="." unique_id=2139842398]
 

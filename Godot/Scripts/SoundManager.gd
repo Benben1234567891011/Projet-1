@@ -1,7 +1,8 @@
 extends Node
 
 var son_en_ecoute: bool = false
-var bump = preload("res://Audio/bump.mp3")
+var bump = preload("res://Audio/se/bump.wav")
+var obtained_a_key_item = preload("res://Audio/me/obtained a key item!.ogg")
 
 var lecteur_bgm: AudioStreamPlayer = null
 var musique_actuelle: AudioStream = null
@@ -59,6 +60,23 @@ func play_bgm(stream: AudioStream):
 	rafraichir_le_son_bgm()
 	lecteur_bgm.play()
 	print("play_bgm(fin)")
+
+func play_me(me_stream: AudioStream) -> void:
+	if not me_stream: return
+	pause_bgm()
+	var player = AudioStreamPlayer.new()
+	add_child(player)
+	player.stream = me_stream
+	player.bus = "SFX"
+	
+	var volume_base_sfx = 100.0
+	
+	var volume_final_pourcent = (volume_base_sfx * volume_actuel_sfx) / 10000.0
+	player.volume_db = linear_to_db(volume_final_pourcent)
+	player.play()
+	await player.finished
+	player.queue_free()
+	reprendre_bgm()
 
 func arreter_bgm():
 	if lecteur_bgm:

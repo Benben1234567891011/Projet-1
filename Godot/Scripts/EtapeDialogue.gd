@@ -4,6 +4,7 @@ class_name EtapeDialogue
 
 @export_multiline var texte: String = "Bonjour !"
 @export var choix: Array[String] = []
+@export var idx_negatif: int = 0
 @export_enum("AUCUNE", "DONNER_OBJET", "COMBAT", "QUETE", "BLOQUER_PASSAGE", "MODIFIER_ETAT", "DECLENCHER_CINEMATIQUE") var action_type: String = "AUCUNE"
 @export var valeur_action: String = ""
 @export var cle_etat_a_modifier: String
@@ -11,6 +12,7 @@ class_name EtapeDialogue
 @export var script_cinematique: ScriptCinematique
 @export var zones_blocage: Array[ZoneBlocageData] = []
 @export var courrier: Array[Message]
+@export var me: AudioStream = null
 @export var argent_recompense: int = 100
 
 @export_enum("RESTER", "RETOUR_IMMEDIAT", "RETOUR_HORS_CHAMP") var mode_retour: String = "RESTER"

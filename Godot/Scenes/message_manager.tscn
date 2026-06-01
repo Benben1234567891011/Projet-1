@@ -1,13 +1,13 @@
-[gd_scene load_steps=4 format=3 uid="uid://b7tc2k648ws8o"]
+[gd_scene format=3 uid="uid://b7tc2k648ws8o"]
 
 [ext_resource type="Script" uid="uid://dsjpldi5u1hc6" path="res://Scripts/MessageManager.gd" id="1_addth"]
 [ext_resource type="Texture2D" uid="uid://3o3p5tcvkk2o" path="res://message_box.png" id="1_de0kn"]
 [ext_resource type="FontFile" uid="uid://cvh0raoov4slx" path="res://pokemon-emerald.ttf" id="2_5umrd"]
 
-[node name="MessageManager" type="CanvasLayer"]
+[node name="MessageManager" type="CanvasLayer" unique_id=825615373]
 script = ExtResource("1_addth")
 
-[node name="Control" type="Control" parent="."]
+[node name="Control" type="Control" parent="." unique_id=609054219]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -15,7 +15,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="NinePatchRect" type="NinePatchRect" parent="Control"]
+[node name="NinePatchRect" type="NinePatchRect" parent="Control" unique_id=400448938]
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
@@ -30,7 +30,7 @@ grow_vertical = 2
 texture = ExtResource("1_de0kn")
 region_rect = Rect2(0, 0, 232, 80)
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Control/NinePatchRect"]
+[node name="RichTextLabel" type="RichTextLabel" parent="Control/NinePatchRect" unique_id=1765630352]
 layout_mode = 0
 offset_left = 32.0
 offset_top = 24.0
@@ -38,14 +38,29 @@ offset_right = 552.0
 offset_bottom = 136.0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_colors/font_shadow_color = Color(0.427451, 0.498039, 0.466667, 1)
-theme_override_constants/shadow_offset_y = 2
-theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_outline_size = 3
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
 theme_override_fonts/normal_font = ExtResource("2_5umrd")
 theme_override_font_sizes/normal_font_size = 40
 text = "Test"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Control/NinePatchRect"]
+[node name="NinePatchRectChoix" type="NinePatchRect" parent="Control" unique_id=347474003]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 736.0
+offset_top = 384.0
+offset_right = -288.0
+offset_bottom = -168.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_de0kn")
+region_rect = Rect2(0, 0, 232, 80)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/NinePatchRectChoix" unique_id=1099185442]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
