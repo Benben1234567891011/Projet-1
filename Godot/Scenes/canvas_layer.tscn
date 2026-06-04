@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bb1md1rmdclny" path="res://Asset/x.png" id="5_shopd"]
 [ext_resource type="Texture2D" uid="uid://ctppnkcdv5r4q" path="res://Asset/y.png" id="6_3h87t"]
 [ext_resource type="Texture2D" uid="uid://d3imerdgvoexj" path="res://icon.svg" id="6_shopd"]
+[ext_resource type="FontFile" uid="uid://cvh0raoov4slx" path="res://pokemon-emerald.ttf" id="7_rfa7q"]
 
 [node name="TouchControl" type="CanvasLayer" unique_id=1290073742]
 script = ExtResource("1_o6y36")
@@ -34,6 +35,13 @@ position = Vector2(959.99994, 384)
 scale = Vector2(5.999998, 5.9999995)
 texture_normal = ExtResource("6_3h87t")
 action = "bouton_sac"
+
+[node name="LabelArgent" type="Label" parent="." unique_id=221684897]
+offset_right = 256.0
+offset_bottom = 64.0
+theme_override_fonts/font = ExtResource("7_rfa7q")
+theme_override_font_sizes/font_size = 30
+vertical_alignment = 1
 
 [node name="PanelMenu" type="Panel" parent="." unique_id=294160336]
 offset_left = 384.0

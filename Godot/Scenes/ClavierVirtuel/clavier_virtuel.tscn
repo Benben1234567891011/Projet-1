@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bd05v5h1ubm85"]
+
+[ext_resource type="Script" uid="uid://q43gg8f4g5bg" path="res://Scripts/clavier_virtuel.gd" id="1_gqhui"]
+[ext_resource type="Texture2D" uid="uid://dhc2k5boxystm" path="res://Asset/Interface/key_short.png" id="1_xk5n1"]
+
+[node name="ClavierVirtuel" type="CanvasLayer" unique_id=1557898276]
+script = ExtResource("1_gqhui")
+
+[node name="KeyShort" type="TextureRect" parent="." unique_id=2120252864]
+offset_left = 256.0
+offset_top = 320.0
+offset_right = 896.0
+offset_bottom = 640.0
+mouse_filter = 0
+texture = ExtResource("1_xk5n1")

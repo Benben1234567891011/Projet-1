@@ -7,7 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://bys4vtjylsh5q" path="res://Scenes/joueur.tscn" id="5_qutjb"]
 [ext_resource type="AudioStream" uid="uid://b3qfef1aeshtu" path="res://Audio/bgm/lyra.ogg" id="5_yvdr7"]
 [ext_resource type="PackedScene" uid="uid://bcy0s2fm75nxf" path="res://Scenes/canvas_layer.tscn" id="6_bbkjr"]
+[ext_resource type="PackedScene" uid="uid://uvbyfa1jtt5l" path="res://Scenes/PNJ/Objets/blibliothèque1.tscn" id="6_idwvp"]
 [ext_resource type="PackedScene" uid="uid://b7tc2k648ws8o" path="res://Scenes/message_manager.tscn" id="7_0psxy"]
+[ext_resource type="PackedScene" uid="uid://b8odvekqqdm3u" path="res://Scenes/PNJ/Objets/télé_1.tscn" id="7_devkt"]
 [ext_resource type="PackedScene" uid="uid://dqpbvmaqr8vck" path="res://Scenes/interface_pc.tscn" id="8_007wt"]
 [ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="8_o0c0f"]
 [ext_resource type="PackedScene" uid="uid://pc582xwmqarr" path="res://Scenes/interface_courrier.tscn" id="9_nu52l"]
@@ -15,6 +17,7 @@
 [ext_resource type="Script" uid="uid://dlagk381i4bve" path="res://Scripts/precharge_scene.gd" id="11_qutjb"]
 [ext_resource type="PackedScene" uid="uid://cmltbq6hs2671" path="res://Scenes/interface_inventaire.tscn" id="12_uougg"]
 [ext_resource type="PackedScene" uid="uid://kqxfoo7fc681" path="res://Scenes/PNJ/Objets/pc_1.tscn" id="15_yvdr7"]
+[ext_resource type="PackedScene" uid="uid://cp8rc4xmu4tju" path="res://Scenes/ClavierVirtuel/saisie_clavier_virtuel.tscn" id="16_devkt"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wb38y"]
 texture = ExtResource("1_wfyfm")
@@ -14245,6 +14248,18 @@ musique_de_la_zone = ExtResource("5_yvdr7")
 
 [node name="AutresJoueurs" type="Node2D" parent="." unique_id=342122911]
 
+[node name="Blibliothèque" parent="." unique_id=844560525 instance=ExtResource("6_idwvp")]
+position = Vector2(320, 128)
+
+[node name="PC1" parent="." unique_id=1910771686 instance=ExtResource("15_yvdr7")]
+position = Vector2(192, 128)
+
+[node name="Télé1" parent="." unique_id=1155392597 instance=ExtResource("7_devkt")]
+position = Vector2(256, 128)
+
+[node name="Télé2" parent="." unique_id=1579258004 instance=ExtResource("7_devkt")]
+position = Vector2(288, 128)
+
 [node name="Joueur" parent="." unique_id=1239228250 instance=ExtResource("5_qutjb")]
 position = Vector2(288, 160)
 
@@ -14300,10 +14315,9 @@ shape = SubResource("RectangleShape2D_47ky6")
 
 [node name="InterfaceInventaire" parent="." unique_id=130228261 instance=ExtResource("12_uougg")]
 
+[node name="SaisieClavierVirtuel" parent="." unique_id=377527435 instance=ExtResource("16_devkt")]
+
 [node name="TransitionManager" parent="." unique_id=1111072276 instance=ExtResource("8_o0c0f")]
 
 [node name="PrechargeScene" type="Node" parent="." unique_id=1907432220]
 script = ExtResource("11_qutjb")
-
-[node name="PC1" parent="." unique_id=844560525 instance=ExtResource("15_yvdr7")]
-position = Vector2(192, 128)

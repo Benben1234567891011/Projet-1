@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="FichePNJ" format=3 uid="uid://b8awd57ud2f7r"]
 
+[ext_resource type="Script" uid="uid://gpu3cnh17r54" path="res://ConditionEvenement.gd" id="1_6i35q"]
 [ext_resource type="Script" uid="uid://cv246dg0b4fte" path="res://Scripts/FichePNJ.gd" id="1_jm2td"]
 [ext_resource type="Script" uid="uid://cr4elqmq5fvgh" path="res://Scripts/Message.gd" id="1_mhuvv"]
 [ext_resource type="Script" uid="uid://cuo22fo622glf" path="res://Scripts/ConditionDialogue.gd" id="1_y5w4y"]
@@ -25,6 +26,7 @@ metadata/_custom_type_script = "uid://cuo22fo622glf"
 [sub_resource type="Resource" id="Resource_ji6uo"]
 script = ExtResource("2_cllf6")
 texte = "Un jour, tu prendras la mer, toi aussi !"
+valeur_etat = null
 mode_retour = "RETOUR_HORS_CHAMP"
 condition_pour_suivant = SubResource("Resource_cllf6")
 metadata/_custom_type_script = "uid://dcnov32ibxenn"
@@ -32,6 +34,7 @@ metadata/_custom_type_script = "uid://dcnov32ibxenn"
 [sub_resource type="Resource" id="Resource_um6qk"]
 script = ExtResource("2_cllf6")
 texte = "J'en suis très fier !"
+valeur_etat = null
 mode_retour = "RETOUR_HORS_CHAMP"
 etape_suivante = SubResource("Resource_ji6uo")
 metadata/_custom_type_script = "uid://dcnov32ibxenn"
@@ -39,6 +42,7 @@ metadata/_custom_type_script = "uid://dcnov32ibxenn"
 [sub_resource type="Resource" id="Resource_yf5wt"]
 script = ExtResource("2_cllf6")
 texte = "C'est moi le capitaine de ce bateau !"
+valeur_etat = null
 mode_retour = "RETOUR_HORS_CHAMP"
 etape_suivante = SubResource("Resource_um6qk")
 metadata/_custom_type_script = "uid://dcnov32ibxenn"
@@ -46,6 +50,7 @@ metadata/_custom_type_script = "uid://dcnov32ibxenn"
 [sub_resource type="Resource" id="Resource_v7de8"]
 script = ExtResource("2_cllf6")
 texte = "Bonjour, {nom}  !"
+valeur_etat = null
 courrier = Array[ExtResource("1_mhuvv")]([SubResource("Resource_qx04w")])
 mode_retour = "RETOUR_HORS_CHAMP"
 etape_suivante = SubResource("Resource_yf5wt")

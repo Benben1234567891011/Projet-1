@@ -10,12 +10,14 @@
 [ext_resource type="PackedScene" uid="uid://8pgbs3yrloqt" path="res://Scenes/PNJ/pnj_mère.tscn" id="6_e7kbt"]
 [ext_resource type="PackedScene" uid="uid://bcy0s2fm75nxf" path="res://Scenes/canvas_layer.tscn" id="6_mq4vi"]
 [ext_resource type="PackedScene" uid="uid://b7tc2k648ws8o" path="res://Scenes/message_manager.tscn" id="7_0jbbv"]
+[ext_resource type="PackedScene" uid="uid://b8odvekqqdm3u" path="res://Scenes/PNJ/Objets/télé_1.tscn" id="7_jp5fj"]
 [ext_resource type="PackedScene" uid="uid://dqpbvmaqr8vck" path="res://Scenes/interface_pc.tscn" id="8_jp5fj"]
 [ext_resource type="PackedScene" uid="uid://pc582xwmqarr" path="res://Scenes/interface_courrier.tscn" id="9_al82n"]
 [ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="10_n5as2"]
 [ext_resource type="PackedScene" uid="uid://hoffda2xm6lq" path="res://Scenes/interface_son.tscn" id="11_c6e8b"]
 [ext_resource type="Script" uid="uid://dlagk381i4bve" path="res://Scripts/precharge_scene.gd" id="11_pd7i7"]
 [ext_resource type="PackedScene" uid="uid://cmltbq6hs2671" path="res://Scenes/interface_inventaire.tscn" id="12_vxpjo"]
+[ext_resource type="PackedScene" uid="uid://cp8rc4xmu4tju" path="res://Scenes/ClavierVirtuel/saisie_clavier_virtuel.tscn" id="16_jp5fj"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wb38y"]
 texture = ExtResource("1_pd7i7")
@@ -14261,6 +14263,18 @@ musique_de_la_zone = ExtResource("5_mq4vi")
 [node name="Blibliothèque" parent="." unique_id=844560525 instance=ExtResource("6_0jbbv")]
 position = Vector2(256, 62)
 
+[node name="Blibliothèque2" parent="." unique_id=266552210 instance=ExtResource("6_0jbbv")]
+position = Vector2(224, 62)
+
+[node name="Blibliothèque3" parent="." unique_id=771842695 instance=ExtResource("6_0jbbv")]
+position = Vector2(192, 62)
+
+[node name="Télé1" parent="." unique_id=796687775 instance=ExtResource("7_jp5fj")]
+position = Vector2(128, 64)
+
+[node name="Télé2" parent="." unique_id=951248569 instance=ExtResource("7_jp5fj")]
+position = Vector2(160, 62)
+
 [node name="PNJMère" parent="." unique_id=413865610 instance=ExtResource("6_e7kbt")]
 y_sort_enabled = true
 position = Vector2(224, 158)
@@ -14312,6 +14326,8 @@ shape = SubResource("RectangleShape2D_47ky6")
 [node name="InterfaceSon" parent="." unique_id=65221637 instance=ExtResource("11_c6e8b")]
 
 [node name="InterfaceInventaire" parent="." unique_id=130228261 instance=ExtResource("12_vxpjo")]
+
+[node name="SaisieClavierVirtuel" parent="." unique_id=377527435 instance=ExtResource("16_jp5fj")]
 
 [node name="TransitionManager" parent="." unique_id=1111072276 instance=ExtResource("10_n5as2")]
 

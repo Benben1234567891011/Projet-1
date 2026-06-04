@@ -60,6 +60,12 @@ var inventaire: Dictionary:
 	get: return personnage_actif.inventaire if personnage_actif else {}
 var save_pnjs: Dictionary:
 	get: return personnage_actif.save_pnjs if personnage_actif else {}
+var argent: int:
+	get: return personnage_actif.argent if personnage_actif else 0
+var rival_nom: String:
+	get: return personnage_actif.rival_nom if personnage_actif else ""
+var rival_genre: String:
+	get: return personnage_actif.rival_genre if personnage_actif else ""
 
 func _process(delta):
 	if compte_en_ligne:
@@ -135,6 +141,30 @@ func get_quantite_objet(id_objet: String) -> int:
 	if personnage_actif.inventaire.has(id_objet):
 		return personnage_actif.inventaire[id_objet]
 	return 0
+
+# ======================================================
+# --- METHODES OBJETS ---
+# ======================================================
+func ajouter_argent(montant: int) -> void:
+	if personnage_actif:
+		personnage_actif.argent += montant
+		SaveManager.sauvegarder()
+		print("💰 Argent ajouté : +", montant, " | Total : ", personnage_actif.argent, " P$")
+
+func retirer_argent(montant: int) -> bool:
+	if personnage_actif:
+		if personnage_actif.argent >= montant:
+			personnage_actif.argent -= montant
+			SaveManager.sauvegarder()
+			print("💸 Argent retiré : -", montant, " | Total : ", personnage_actif.argent, " P$")
+		else:
+			print("❌ Pas assez d'argent ! (Requis: ", montant, " P$ | Possédé: ", personnage_actif.argent, " P$)")
+			return false
+	return false
+
+func get_quantite_argent() -> int:
+	if not personnage_actif: return false
+	return personnage_actif.argent
 
 # Cette fonction va décider quelle est la meilleure liste de personnages
 func synchroniser_les_listes(liste_cloud_json: Array):

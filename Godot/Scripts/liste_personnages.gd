@@ -66,6 +66,10 @@ func _lancer_partie(perso_objet: Personnage):
 	MultiplayerManager.demarrer_mmo()
 	SoundManager.prochaine_musique = musique_depart
 	Global.set_etat("mere_a_donne_sac", false)
+	Global.personnage_actif.argent = 0
+	if "aller_chercher_rival" in Global.personnage_actif.etat_jeu:
+		Global.set_etat("aller_chercher_rival", "")
+	Global.personnage_actif.rival_nom = ""
 	TransitionManager.instance.changer_scene("res://Scenes/Maisons/interieur_maison_1_etage_1.tscn", "SpawnDepart")
 
 func _on_nouveau_perso():
