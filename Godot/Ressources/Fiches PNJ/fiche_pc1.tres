@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="FichePNJ" format=3 uid="uid://b4q2bqjkb7rdb"]
 
+[ext_resource type="Script" uid="uid://gpu3cnh17r54" path="res://ConditionEvenement.gd" id="1_0dc6p"]
 [ext_resource type="Script" uid="uid://cr4elqmq5fvgh" path="res://Scripts/Message.gd" id="1_uvhb4"]
 [ext_resource type="Script" uid="uid://cuo22fo622glf" path="res://Scripts/ConditionDialogue.gd" id="2_xv87j"]
 [ext_resource type="Script" uid="uid://dcnov32ibxenn" path="res://Scripts/EtapeDialogue.gd" id="3_0dc6p"]
@@ -16,12 +17,14 @@ metadata/_custom_type_script = "uid://cuo22fo622glf"
 [sub_resource type="Resource" id="Resource_5qnmq"]
 script = ExtResource("3_0dc6p")
 texte = "Oh, attends, c'est un autre jeu !"
+valeur_etat = null
 condition_pour_suivant = SubResource("Resource_cx6ma")
 metadata/_custom_type_script = "uid://dcnov32ibxenn"
 
 [sub_resource type="Resource" id="Resource_fl114"]
 script = ExtResource("3_0dc6p")
 texte = "L'écran affiche l'interface de Godot Engine..."
+valeur_etat = null
 etape_suivante = SubResource("Resource_5qnmq")
 metadata/_custom_type_script = "uid://dcnov32ibxenn"
 

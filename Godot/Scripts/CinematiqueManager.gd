@@ -28,6 +28,7 @@ func _executer_etape(etape: EtapeCinematique):
 		"MODIFIER_ETAT": await _etape_modifier_etat(etape)
 		"JOUER_ANIMATION_PNJ": await _etape_jouer_animation(etape, false)
 		"JOUER_ANIMATION_JOUEUR": await _etape_jouer_animation(etape, true)
+		"JOUER_ME": await _etape_jouer_me(etape)
 	print("_executer_etape fin")
 
 func _etape_dialogue(etape: EtapeCinematique):
@@ -125,18 +126,15 @@ func _etape_jouer_animation(etape: EtapeCinematique, est_joueur: bool):
 	if not cible or not composant_mouvement:
 		print("ERREUR : Impossible de trouver la cible nommée : ", etape.nom_noeud_cible)
 		return
-	await composant_mouvement.joueur_animation_cinematique(etape)
+	await composant_mouvement.jouer_animation_cinematique(etape)
 
 func _bloquer_joueur(bloquer: bool):
 	for joueur in get_tree().get_nodes_in_group("Joueur"):
 		joueur.joueur_bloque = bloquer
 		joueur._bloquer_joueur(bloquer)
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _etape_jouer_me(etape: EtapeCinematique):
+	print("_etape_jouer_me debut")
+	if etape.me_stream == null: return
+	await SoundManager.play_me(etape.me_stream)
+	print("_etape_jouer_me fin")

@@ -139,7 +139,7 @@ func _calculer_direction_string(direction: Vector2) -> String:
 	elif direction.x > 0: return "droite"
 	return "bas" # Direction par défaut
 
-func joueur_animation_cinematique(etape: EtapeCinematique):
+func jouer_animation_cinematique(etape: EtapeCinematique):
 	print("🎬 Lancement de l'animation : ", etape.nom_animation)
 	anim.play(etape.nom_animation)
 	print("✅ Animation terminée !")

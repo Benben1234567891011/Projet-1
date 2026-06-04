@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FichePNJ" format=3 uid="uid://cim80nmrbyrs"]
+
+[ext_resource type="Script" uid="uid://cuo22fo622glf" path="res://Scripts/ConditionDialogue.gd" id="1_2733t"]
+[ext_resource type="Script" uid="uid://gpu3cnh17r54" path="res://ConditionEvenement.gd" id="2_qvf6c"]
+[ext_resource type="Script" uid="uid://cr4elqmq5fvgh" path="res://Scripts/Message.gd" id="3_o8akd"]
+[ext_resource type="Script" uid="uid://dcnov32ibxenn" path="res://Scripts/EtapeDialogue.gd" id="4_70c0f"]
+[ext_resource type="Script" uid="uid://i3cfl86itm6" path="res://Scripts/ZoneBlocageData.gd" id="7_81q7u"]
+[ext_resource type="Script" uid="uid://bkc6nb1t70qcg" path="res://Scripts/ZoneDeclenchementData.gd" id="8_4jpjg"]
+[ext_resource type="Script" uid="uid://cv246dg0b4fte" path="res://Scripts/FichePNJ.gd" id="9_tvwlk"]
+
+[sub_resource type="Resource" id="Resource_xjaa4"]
+script = ExtResource("1_2733t")
+type_condition = "INTERACTION"
+metadata/_custom_type_script = "uid://cuo22fo622glf"
+
+[sub_resource type="Resource" id="Resource_4wjuc"]
+script = ExtResource("2_qvf6c")
+nom_variable = "aller_chercher_rival"
+valeur_cible = "debutee"
+metadata/_custom_type_script = "uid://gpu3cnh17r54"
+
+[sub_resource type="Resource" id="Resource_8ww87"]
+script = ExtResource("4_70c0f")
+texte = "C'est ouvert !"
+action_type = "DISPARAITRE"
+valeur_etat = null
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_mq40e"]
+script = ExtResource("4_70c0f")
+texte = "C'est fermé !"
+conditions_evenements = Array[ExtResource("2_qvf6c")]([SubResource("Resource_4wjuc")])
+valeur_etat = null
+bloquer_bouton_b = true
+condition_pour_suivant = SubResource("Resource_xjaa4")
+etapes_conditions_evenements = Array[ExtResource("4_70c0f")]([SubResource("Resource_8ww87")])
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[resource]
+script = ExtResource("9_tvwlk")
+sauvegarde_active = false
+nom = "Porte"
+dialogue_debut = SubResource("Resource_mq40e")
+metadata/_custom_type_script = "uid://cv246dg0b4fte"

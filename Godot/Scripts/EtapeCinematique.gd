@@ -8,7 +8,8 @@ class_name EtapeCinematique
 	"ATTENDRE",
 	"MODIFIER_ETAT",
 	"JOUER_ANIMATION_PNJ",
-	"JOUER_ANIMATION_JOUEUR"
+	"JOUER_ANIMATION_JOUEUR",
+	"JOUER_ME"
 ) var type: String = "DIALOGUE"
 
 @export var nom_noeud_cible: String = ""
@@ -35,6 +36,10 @@ class_name EtapeCinematique
 @export_group("Animation")
 @export var nom_animation: String = ""
 @export var nombre_boucles: int = 1
+
+# --- JOUER ME ---
+@export_group("Son")
+@export var me_stream: AudioStream = null
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

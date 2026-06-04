@@ -1,0 +1,155 @@
+[gd_resource type="Resource" script_class="FichePNJ" format=3 uid="uid://be1kfptq6jg2d"]
+
+[ext_resource type="Script" uid="uid://gpu3cnh17r54" path="res://ConditionEvenement.gd" id="1_u3f53"]
+[ext_resource type="Script" uid="uid://cr4elqmq5fvgh" path="res://Scripts/Message.gd" id="2_48dym"]
+[ext_resource type="Script" uid="uid://dcnov32ibxenn" path="res://Scripts/EtapeDialogue.gd" id="3_71f5f"]
+[ext_resource type="Script" uid="uid://cuo22fo622glf" path="res://Scripts/ConditionDialogue.gd" id="3_ojbhf"]
+[ext_resource type="Script" uid="uid://dpquadampj62f" path="res://EtapeSaisieTexte.gd" id="4_lsege"]
+[ext_resource type="Script" uid="uid://i3cfl86itm6" path="res://Scripts/ZoneBlocageData.gd" id="4_ojbhf"]
+[ext_resource type="Script" uid="uid://bkc6nb1t70qcg" path="res://Scripts/ZoneDeclenchementData.gd" id="5_lsege"]
+[ext_resource type="Script" uid="uid://cv246dg0b4fte" path="res://Scripts/FichePNJ.gd" id="6_toj0w"]
+[ext_resource type="Script" uid="uid://bjlqtlbtaidbm" path="res://Scripts/EtapeCinematique.gd" id="7_lsege"]
+[ext_resource type="Script" uid="uid://6tpncorbt5by" path="res://Scripts/ScriptCinematique.gd" id="8_toj0w"]
+[ext_resource type="SpriteFrames" uid="uid://buc5hlaixv2jy" path="res://Ressources/SpriteFrames/PNJ/pnj_sprite_frames (professeur_oak).tres" id="10_lsege"]
+
+[sub_resource type="Resource" id="Resource_bye0t"]
+script = ExtResource("3_ojbhf")
+type_condition = "INTERACTION"
+destination_type = "DIALOGUE_DEBUT"
+index_etape = "6"
+metadata/_custom_type_script = "uid://cuo22fo622glf"
+
+[sub_resource type="Resource" id="Resource_b3wqm"]
+script = ExtResource("3_71f5f")
+texte = "Les trois Pokémon s'impatientent sur la table !"
+action_type = "MODIFIER_ETAT"
+cle_etat_a_modifier = "aller_chercher_rival"
+valeur_etat = "debutee"
+bloquer_bouton_b = true
+condition_pour_suivant = SubResource("Resource_bye0t")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_p83of"]
+script = ExtResource("3_71f5f")
+texte = "Tu veux bien faire un saut jusqu'à sa maison juste à côté pour aller le/la chercher ?"
+valeur_etat = null
+bloquer_bouton_b = true
+etape_suivante = SubResource("Resource_b3wqm")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_4meu1"]
+script = ExtResource("3_71f5f")
+texte = "Ah, mais oui, {nom_rival} ! Quel étourdi..."
+valeur_etat = null
+bloquer_bouton_b = true
+etape_suivante = SubResource("Resource_p83of")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_ki3cu"]
+script = ExtResource("4_lsege")
+emplacement = "fiche_personnage"
+nom_variable = "rival_nom"
+metadata/_custom_type_script = "uid://dpquadampj62f"
+
+[sub_resource type="Resource" id="Resource_ojbhf"]
+script = ExtResource("3_71f5f")
+texte = "Rappelle-moi son nom déjà ? Ma mémoire me joue des tours ces derniers temps..."
+action_type = "SAISIE_TEXTE"
+valeur_etat = null
+variable_a_modifier = SubResource("Resource_ki3cu")
+bloquer_bouton_b = true
+etape_suivante = SubResource("Resource_4meu1")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_lsege"]
+script = ExtResource("3_71f5f")
+texte = "Je lui avais pourtant dit de venir à la même heure..."
+valeur_etat = null
+bloquer_bouton_b = true
+etape_suivante = SubResource("Resource_ojbhf")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_toj0w"]
+script = ExtResource("3_71f5f")
+texte = "Mais dis-moi... Où est donc ton ami(e) ?"
+valeur_etat = null
+bloquer_bouton_b = true
+etape_suivante = SubResource("Resource_lsege")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_n44my"]
+script = ExtResource("3_71f5f")
+texte = "Ah, {nom} ! Te voilà. C'est parfait."
+valeur_etat = null
+bloquer_bouton_b = true
+etape_suivante = SubResource("Resource_toj0w")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_i78gc"]
+script = ExtResource("7_lsege")
+type = "DEPLACER_JOUEUR"
+position_cible = Vector2(256, 224)
+metadata/_custom_type_script = "uid://bjlqtlbtaidbm"
+
+[sub_resource type="Resource" id="Resource_rp6wq"]
+script = ExtResource("7_lsege")
+type = "DEPLACER_JOUEUR"
+position_cible = Vector2(256, 128)
+metadata/_custom_type_script = "uid://bjlqtlbtaidbm"
+
+[sub_resource type="Resource" id="Resource_xkkv1"]
+script = ExtResource("7_lsege")
+type = "DEPLACER_JOUEUR"
+position_cible = Vector2(288, 128)
+metadata/_custom_type_script = "uid://bjlqtlbtaidbm"
+
+[sub_resource type="Resource" id="Resource_xfxot"]
+script = ExtResource("7_lsege")
+type = "JOUER_ANIMATION_JOUEUR"
+nom_animation = "turn haut"
+metadata/_custom_type_script = "uid://bjlqtlbtaidbm"
+
+[sub_resource type="Resource" id="Resource_yre73"]
+script = ExtResource("7_lsege")
+type = "JOUER_ANIMATION_JOUEUR"
+nom_animation = "idle haut"
+metadata/_custom_type_script = "uid://bjlqtlbtaidbm"
+
+[sub_resource type="Resource" id="Resource_kn3cn"]
+script = ExtResource("8_toj0w")
+etapes = Array[ExtResource("7_lsege")]([SubResource("Resource_i78gc"), SubResource("Resource_rp6wq"), SubResource("Resource_xkkv1"), SubResource("Resource_xfxot"), SubResource("Resource_yre73")])
+metadata/_custom_type_script = "uid://6tpncorbt5by"
+
+[sub_resource type="Resource" id="Resource_dau7v"]
+script = ExtResource("5_lsege")
+position_pixels = Vector2(192, 224)
+metadata/_custom_type_script = "uid://bkc6nb1t70qcg"
+
+[sub_resource type="Resource" id="Resource_oae5b"]
+script = ExtResource("5_lsege")
+position_pixels = Vector2(224, 224)
+metadata/_custom_type_script = "uid://bkc6nb1t70qcg"
+
+[sub_resource type="Resource" id="Resource_bwci3"]
+script = ExtResource("5_lsege")
+position_pixels = Vector2(256, 224)
+metadata/_custom_type_script = "uid://bkc6nb1t70qcg"
+
+[sub_resource type="Resource" id="Resource_2ai5p"]
+script = ExtResource("3_71f5f")
+texte = ""
+action_type = "DECLENCHER_CINEMATIQUE"
+valeur_etat = null
+script_cinematique = SubResource("Resource_kn3cn")
+zones_declenchement = Array[ExtResource("5_lsege")]([SubResource("Resource_dau7v"), SubResource("Resource_oae5b"), SubResource("Resource_bwci3")])
+bloquer_bouton_b = true
+etape_suivante = SubResource("Resource_n44my")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[resource]
+script = ExtResource("6_toj0w")
+sauvegarde_active = false
+nom = "Professeur Chen"
+sprite_sheet = ExtResource("10_lsege")
+dialogue_debut = SubResource("Resource_2ai5p")
+metadata/_custom_type_script = "uid://cv246dg0b4fte"

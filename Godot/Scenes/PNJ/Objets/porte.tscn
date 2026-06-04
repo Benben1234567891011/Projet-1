@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dfxadp8w4ssqi"]
+
+[ext_resource type="Script" uid="uid://csdh1pb5nq83a" path="res://Scripts/pnj.gd" id="1_5v6j4"]
+[ext_resource type="Resource" uid="uid://cim80nmrbyrs" path="res://Ressources/Fiches PNJ/porte.tres" id="2_v2qs7"]
+[ext_resource type="Script" uid="uid://c607bepbctn2j" path="res://Scripts/MouvementPNJ.gd" id="3_u7v6q"]
+[ext_resource type="SpriteFrames" uid="uid://crp1mny1jtoke" path="res://Ressources/pnj_sprite_frames (modele).tres" id="4_qomm7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pcvj2"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jv68x"]
+size = Vector2(32, 32)
+
+[node name="Porte" type="CharacterBody2D" unique_id=844560525 groups=["PNJ"]]
+texture_filter = 1
+script = ExtResource("1_5v6j4")
+fiche = ExtResource("2_v2qs7")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1131109502]
+position = Vector2(16, 16)
+shape = SubResource("RectangleShape2D_pcvj2")
+
+[node name="ZoneInteraction" type="Area2D" parent="." unique_id=1299109803]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZoneInteraction" unique_id=219074699]
+position = Vector2(16, 16)
+shape = SubResource("RectangleShape2D_jv68x")
+
+[node name="MouvementPNJ" type="Node" parent="." unique_id=978773584]
+script = ExtResource("3_u7v6q")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=485697178]
+position = Vector2(16, 4)
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("4_qomm7")
+animation = &"idle_bas"
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1406675285]
+position = Vector2(16, 16)
+target_position = Vector2(0, 96)

@@ -5,6 +5,7 @@ extends CanvasLayer
 @onready var bouton_son: TouchScreenButton = $PanelMenu/Bouton_son
 @onready var bouton_menu_sac: TouchScreenButton = $PanelMenu/Bouton_sac
 @onready var bouton_sac: TouchScreenButton = $bouton_sac
+@onready var label_argent: Label = $LabelArgent
 
 func _ready() -> void:
 	panel_menu.visible = false
@@ -24,6 +25,7 @@ func _process(delta: float) -> void:
 	else:
 		bouton_sac.visible = false
 		bouton_menu_sac.visible = false
+	_mettre_a_jour_argent()
 
 func _input(event):
 	if event.is_action_pressed("bouton_b"):
@@ -56,3 +58,11 @@ func _on_ouvrir_son():
 		interface_son.ouvrir()
 	else:
 		print("Erreur : InterfaceSon introuvable ! Vérifie le nom du nœud.")
+
+func _mettre_a_jour_argent():
+	if not Global.personnage_actif: return
+	if Global.personnage_actif.argent:
+		var montant_actuel = Global.personnage_actif.argent
+		label_argent.text = str(montant_actuel) + " ₽"
+	else:
+		label_argent.text = "0 ₽"

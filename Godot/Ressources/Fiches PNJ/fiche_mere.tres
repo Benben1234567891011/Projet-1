@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="FichePNJ" format=3 uid="uid://km5xhtkug5m2"]
 
+[ext_resource type="Script" uid="uid://gpu3cnh17r54" path="res://ConditionEvenement.gd" id="1_6rr0p"]
 [ext_resource type="Script" uid="uid://cr4elqmq5fvgh" path="res://Scripts/Message.gd" id="2_2olep"]
 [ext_resource type="Script" uid="uid://dcnov32ibxenn" path="res://Scripts/EtapeDialogue.gd" id="3_6rr0p"]
 [ext_resource type="Script" uid="uid://i3cfl86itm6" path="res://Scripts/ZoneBlocageData.gd" id="4_qxlrs"]
@@ -21,6 +22,7 @@ script = ExtResource("3_6rr0p")
 texte = "Si tu as besoin de récupérer tes économies, ou si tu veux que j'arrête, viens me voir, je serai toujours ici !"
 action_type = "MODIFIER_ETAT"
 cle_etat_a_modifier = "epargne_active"
+valeur_etat = null
 direction = "gauche"
 bloquer_bouton_b = true
 condition_pour_suivant = SubResource("Resource_vmawu")
@@ -29,6 +31,7 @@ metadata/_custom_type_script = "uid://dcnov32ibxenn"
 [sub_resource type="Resource" id="Resource_rjysp"]
 script = ExtResource("3_6rr0p")
 texte = "C'est une excellente décision ! Je savais que je pouvais te faire confiance pour être économe. Je retiendrai un quart (25%) de l'argent que tu gagneras en combat pour le mettre sur ton compte d'épargne."
+valeur_etat = null
 detection_raycast = true
 etape_suivante = SubResource("Resource_oaq4i")
 metadata/_custom_type_script = "uid://dcnov32ibxenn"
@@ -52,6 +55,7 @@ metadata/_custom_type_script = "uid://dcnov32ibxenn"
 [sub_resource type="Resource" id="Resource_60btv"]
 script = ExtResource("3_6rr0p")
 texte = "Oh, je comprends ! Tu préfères gérer ton budget toi-même comme un(e) grand(e). Pas de problème, mais promets-moi de ne pas tout dépenser en Potions d'un coup !"
+valeur_etat = null
 bloquer_bouton_b = true
 etape_suivante = SubResource("Resource_i4w7n")
 metadata/_custom_type_script = "uid://dcnov32ibxenn"
@@ -61,91 +65,131 @@ script = ExtResource("3_6rr0p")
 texte = "As tu envie d'epargner ?"
 choix = Array[String](["Oui", "Non"])
 idx_negatif = 1
+valeur_etat = null
 etapes_choix = Array[ExtResource("3_6rr0p")]([SubResource("Resource_rjysp"), SubResource("Resource_60btv")])
 metadata/_custom_type_script = "uid://dcnov32ibxenn"
 
 [sub_resource type="Resource" id="Resource_gtvxi"]
 script = ExtResource("3_6rr0p")
 texte = "Bonjour {nom} !"
+valeur_etat = null
 direction = "gauche"
 etape_suivante = SubResource("Resource_qxfv6")
 metadata/_custom_type_script = "uid://dcnov32ibxenn"
 
-[sub_resource type="Resource" id="Resource_nw1oy"]
+[sub_resource type="Resource" id="Resource_em1v8"]
 script = ExtResource("5_h7h1x")
 type_condition = "INTERACTION"
 destination_type = "DIALOGUE_APRES_QUETE"
 metadata/_custom_type_script = "uid://cuo22fo622glf"
 
-[sub_resource type="Resource" id="Resource_0c2jn"]
+[sub_resource type="Resource" id="Resource_dwjl5"]
 script = ExtResource("6_em1v8")
 type = "DEPLACER_PNJ"
 nom_noeud_cible = "PNJMère"
 position_cible = Vector2(320, 160)
 metadata/_custom_type_script = "uid://bjlqtlbtaidbm"
 
-[sub_resource type="Resource" id="Resource_te6jc"]
+[sub_resource type="Resource" id="Resource_w3h23"]
 script = ExtResource("6_em1v8")
 type = "DEPLACER_PNJ"
 nom_noeud_cible = "PNJMère"
 position_cible = Vector2(224, 160)
 metadata/_custom_type_script = "uid://bjlqtlbtaidbm"
 
-[sub_resource type="Resource" id="Resource_wtwfg"]
-script = ExtResource("6_em1v8")
-type = "JOUER_ANIMATION_PNJ"
-nom_noeud_cible = "PNJMère"
-nom_animation = "idle_gauche"
-metadata/_custom_type_script = "uid://bjlqtlbtaidbm"
-
-[sub_resource type="Resource" id="Resource_cpauc"]
+[sub_resource type="Resource" id="Resource_68asb"]
 script = ExtResource("7_pdto2")
-etapes = Array[ExtResource("6_em1v8")]([SubResource("Resource_0c2jn"), SubResource("Resource_te6jc"), SubResource("Resource_wtwfg")])
+etapes = Array[ExtResource("6_em1v8")]([SubResource("Resource_dwjl5"), SubResource("Resource_w3h23")])
 metadata/_custom_type_script = "uid://6tpncorbt5by"
 
-[sub_resource type="Resource" id="Resource_1xdin"]
+[sub_resource type="Resource" id="Resource_limj7"]
 script = ExtResource("3_6rr0p")
 texte = ""
 action_type = "DECLENCHER_CINEMATIQUE"
-script_cinematique = SubResource("Resource_cpauc")
+valeur_etat = null
+script_cinematique = SubResource("Resource_68asb")
 direction = "gauche"
+condition_pour_suivant = SubResource("Resource_em1v8")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_wtwfg"]
+script = ExtResource("3_6rr0p")
+texte = "Allez, file ! Le Professeur n'attend plus que toi. Prends bien soin de toi et de ton futur compagnon !"
+valeur_etat = null
 bloquer_bouton_b = true
-condition_pour_suivant = SubResource("Resource_nw1oy")
+etape_suivante = SubResource("Resource_limj7")
 metadata/_custom_type_script = "uid://dcnov32ibxenn"
 
 [sub_resource type="Resource" id="Resource_0fbye"]
 script = ExtResource("3_6rr0p")
-texte = "Allez, file ! Le Professeur n'attend plus que toi. Prends bien soin de toi et de ton futur compagnon !"
+texte = "Si tu as besoin de récupérer tes économies, ou si tu veux que j'arrête, viens me voir, je serai toujours ici !"
+valeur_etat = null
+direction = "droite"
 bloquer_bouton_b = true
-etape_suivante = SubResource("Resource_1xdin")
+etape_suivante = SubResource("Resource_wtwfg")
 metadata/_custom_type_script = "uid://dcnov32ibxenn"
 
 [sub_resource type="Resource" id="Resource_4cw30"]
 script = ExtResource("3_6rr0p")
-texte = "Si tu as besoin de récupérer tes économies, ou si tu veux que j'arrête, viens me voir, je serai toujours ici !"
+texte = "Je retiendrai un quart (25%) de l'argent que tu gagneras en combat pour le mettre sur ton compte d'épargne."
 action_type = "MODIFIER_ETAT"
 cle_etat_a_modifier = "epargne_active"
+valeur_etat = null
+direction = "droite"
 bloquer_bouton_b = true
 etape_suivante = SubResource("Resource_0fbye")
 metadata/_custom_type_script = "uid://dcnov32ibxenn"
 
 [sub_resource type="Resource" id="Resource_xeqe1"]
 script = ExtResource("3_6rr0p")
-texte = "Je retiendrai un quart (25%) de l'argent que tu gagneras en combat pour le mettre sur ton compte d'épargne."
+texte = "Je savais que je pouvais te faire confiance pour être économe."
+valeur_etat = null
+direction = "droite"
 bloquer_bouton_b = true
 etape_suivante = SubResource("Resource_4cw30")
 metadata/_custom_type_script = "uid://dcnov32ibxenn"
 
 [sub_resource type="Resource" id="Resource_js1yn"]
 script = ExtResource("3_6rr0p")
-texte = "C'est une excellente décision ! Je savais que je pouvais te faire confiance pour être économe."
+texte = "C'est une excellente décision !"
+valeur_etat = null
+direction = "droite"
 bloquer_bouton_b = true
 etape_suivante = SubResource("Resource_xeqe1")
 metadata/_custom_type_script = "uid://dcnov32ibxenn"
 
-[sub_resource type="Resource" id="Resource_qx0k8"]
+[sub_resource type="Resource" id="Resource_5wdu0"]
+script = ExtResource("3_6rr0p")
+texte = ""
+action_type = "DECLENCHER_CINEMATIQUE"
+valeur_etat = null
+script_cinematique = SubResource("Resource_68asb")
+direction = "gauche"
+condition_pour_suivant = SubResource("Resource_em1v8")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_cpauc"]
 script = ExtResource("3_6rr0p")
 texte = "Allez, file ! Le Professeur n'attend plus que toi. Prends bien soin de toi et de ton futur compagnon !"
+valeur_etat = null
+direction = "droite"
+bloquer_bouton_b = true
+etape_suivante = SubResource("Resource_5wdu0")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_1xdin"]
+script = ExtResource("3_6rr0p")
+texte = "Sache que si tu changes d'avis, tu pourra toujours revenir me voir."
+valeur_etat = null
+direction = "droite"
+bloquer_bouton_b = true
+etape_suivante = SubResource("Resource_cpauc")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_qx0k8"]
+script = ExtResource("3_6rr0p")
+texte = "Pas de problème, mais promets-moi de ne pas tout dépenser en Potions d'un coup !"
+valeur_etat = null
 direction = "droite"
 bloquer_bouton_b = true
 etape_suivante = SubResource("Resource_1xdin")
@@ -153,63 +197,94 @@ metadata/_custom_type_script = "uid://dcnov32ibxenn"
 
 [sub_resource type="Resource" id="Resource_6dyx7"]
 script = ExtResource("3_6rr0p")
-texte = "Tu peux toujours revenir vers moi si tu as change d'avis."
-action_type = "MODIFIER_ETAT"
-cle_etat_a_modifier = "epargne_active"
-valeur_etat = false
+texte = "Oh, je comprends ! Tu préfères gérer ton budget toi-même comme un(e) grand(e)."
+valeur_etat = null
 direction = "droite"
 bloquer_bouton_b = true
 etape_suivante = SubResource("Resource_qx0k8")
 metadata/_custom_type_script = "uid://dcnov32ibxenn"
 
-[sub_resource type="Resource" id="Resource_dwjl5"]
-script = ExtResource("3_6rr0p")
-texte = "Pas de problème, mais promets-moi de ne pas tout dépenser en Potions d'un coup !"
-direction = "droite"
-bloquer_bouton_b = true
-etape_suivante = SubResource("Resource_6dyx7")
-metadata/_custom_type_script = "uid://dcnov32ibxenn"
-
-[sub_resource type="Resource" id="Resource_w3h23"]
-script = ExtResource("3_6rr0p")
-texte = "Oh, je comprends ! Tu préfères gérer ton budget toi-même comme un(e) grand(e)."
-direction = "droite"
-bloquer_bouton_b = true
-etape_suivante = SubResource("Resource_dwjl5")
-metadata/_custom_type_script = "uid://dcnov32ibxenn"
-
-[sub_resource type="Resource" id="Resource_rlkrs"]
+[sub_resource type="Resource" id="Resource_nw1oy"]
 script = ExtResource("3_6rr0p")
 texte = "Si tu veux, je peux garder une partie de tes gains ici, à la maison, pour t'aider à économiser ?"
 choix = Array[String](["Oui", "Non"])
 idx_negatif = 1
+valeur_etat = null
 direction = "droite"
 bloquer_bouton_b = true
-etapes_choix = Array[ExtResource("3_6rr0p")]([SubResource("Resource_js1yn"), SubResource("Resource_w3h23")])
+etapes_choix = Array[ExtResource("3_6rr0p")]([SubResource("Resource_js1yn"), SubResource("Resource_6dyx7")])
 metadata/_custom_type_script = "uid://dcnov32ibxenn"
 
-[sub_resource type="Resource" id="Resource_em1v8"]
+[sub_resource type="Resource" id="Resource_0c2jn"]
 script = ExtResource("3_6rr0p")
 texte = "Tu vas voyager à travers toute la région d'Aovena, et tu vas sûrement gagner beaucoup d'argent en battant d'autres dresseurs en chemin."
+valeur_etat = null
+direction = "droite"
+bloquer_bouton_b = true
+etape_suivante = SubResource("Resource_nw1oy")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_te6jc"]
+script = ExtResource("3_6rr0p")
+texte = "Dis-moi, mon enfant..."
+valeur_etat = null
+direction = "droite"
+bloquer_bouton_b = true
+etape_suivante = SubResource("Resource_0c2jn")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_pmm1m"]
+script = ExtResource("6_em1v8")
+type = "JOUER_ANIMATION_JOUEUR"
+nom_animation = "item bas"
+metadata/_custom_type_script = "uid://bjlqtlbtaidbm"
+
+[sub_resource type="Resource" id="Resource_gpg1f"]
+script = ExtResource("6_em1v8")
+type = "JOUER_ME"
+me_stream = ExtResource("8_2olep")
+metadata/_custom_type_script = "uid://bjlqtlbtaidbm"
+
+[sub_resource type="Resource" id="Resource_5bbqk"]
+script = ExtResource("6_em1v8")
+type = "JOUER_ANIMATION_JOUEUR"
+nom_animation = "idle gauche"
+metadata/_custom_type_script = "uid://bjlqtlbtaidbm"
+
+[sub_resource type="Resource" id="Resource_x2u1q"]
+script = ExtResource("7_pdto2")
+etapes = Array[ExtResource("6_em1v8")]([SubResource("Resource_pmm1m"), SubResource("Resource_gpg1f"), SubResource("Resource_5bbqk")])
+metadata/_custom_type_script = "uid://6tpncorbt5by"
+
+[sub_resource type="Resource" id="Resource_rlkrs"]
+script = ExtResource("3_6rr0p")
+texte = "{nom} reçoit 3 000 ₽ !"
+action_type = "DECLENCHER_CINEMATIQUE"
+valeur_etat = null
+script_cinematique = SubResource("Resource_x2u1q")
+argent_donne = 3000
+direction = "droite"
+bloquer_bouton_b = true
+etape_suivante = SubResource("Resource_te6jc")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_pdto2"]
+script = ExtResource("3_6rr0p")
+texte = "J'ai glissé un petit quelque chose à l'intérieur pour t'aider à démarrer en ville."
+action_type = "MODIFIER_ETAT"
+cle_etat_a_modifier = "mere_a_donne_sac"
+valeur_etat = true
 direction = "droite"
 bloquer_bouton_b = true
 etape_suivante = SubResource("Resource_rlkrs")
 metadata/_custom_type_script = "uid://dcnov32ibxenn"
 
-[sub_resource type="Resource" id="Resource_pdto2"]
-script = ExtResource("3_6rr0p")
-texte = "Dis-moi, mon enfant...."
-direction = "droite"
-bloquer_bouton_b = true
-etape_suivante = SubResource("Resource_em1v8")
-metadata/_custom_type_script = "uid://dcnov32ibxenn"
-
 [sub_resource type="Resource" id="Resource_ed8u8"]
 script = ExtResource("3_6rr0p")
 texte = "{nom} reçoit le Sac de la part de Maman !"
-action_type = "MODIFIER_ETAT"
-cle_etat_a_modifier = "mere_a_donne_sac"
-me = ExtResource("8_2olep")
+action_type = "DECLENCHER_CINEMATIQUE"
+valeur_etat = null
+script_cinematique = SubResource("Resource_x2u1q")
 direction = "droite"
 bloquer_bouton_b = true
 etape_suivante = SubResource("Resource_pdto2")
@@ -218,6 +293,7 @@ metadata/_custom_type_script = "uid://dcnov32ibxenn"
 [sub_resource type="Resource" id="Resource_r7hph"]
 script = ExtResource("3_6rr0p")
 texte = "Regarde, je t'ai préparé ça pour ton voyage..."
+valeur_etat = null
 direction = "droite"
 bloquer_bouton_b = true
 etape_suivante = SubResource("Resource_ed8u8")
@@ -226,6 +302,7 @@ metadata/_custom_type_script = "uid://dcnov32ibxenn"
 [sub_resource type="Resource" id="Resource_m4k6b"]
 script = ExtResource("3_6rr0p")
 texte = "Il t'attend dans son laboratoire pour te confier ton tout premier Pokémon !"
+valeur_etat = null
 direction = "droite"
 bloquer_bouton_b = true
 etape_suivante = SubResource("Resource_r7hph")
@@ -233,7 +310,8 @@ metadata/_custom_type_script = "uid://dcnov32ibxenn"
 
 [sub_resource type="Resource" id="Resource_xx3xm"]
 script = ExtResource("3_6rr0p")
-texte = "Aujourd'hui est un grand jour, le Professeur m'a appelée tout à l'heure"
+texte = "Aujourd'hui est un grand jour, le Professeur m'a appelée tout à l'heure."
+valeur_etat = null
 direction = "droite"
 bloquer_bouton_b = true
 etape_suivante = SubResource("Resource_m4k6b")
@@ -242,6 +320,7 @@ metadata/_custom_type_script = "uid://dcnov32ibxenn"
 [sub_resource type="Resource" id="Resource_vle12"]
 script = ExtResource("3_6rr0p")
 texte = "Ah, te voilà enfin réveillé(e), {nom} ! Tu as bien dormi ?"
+valeur_etat = null
 direction = "droite"
 bloquer_bouton_b = true
 etape_suivante = SubResource("Resource_xx3xm")
@@ -289,6 +368,7 @@ metadata/_custom_type_script = "uid://bkc6nb1t70qcg"
 script = ExtResource("3_6rr0p")
 texte = ""
 action_type = "DECLENCHER_CINEMATIQUE"
+valeur_etat = null
 script_cinematique = SubResource("Resource_2olep")
 direction = "gauche"
 distance_vision = 1

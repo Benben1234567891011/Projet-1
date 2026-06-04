@@ -40,6 +40,8 @@ window/vsync/vsync_mode=0
 
 [editor]
 
+movie_writer/ogv/audio_quality=1.0
+movie_writer/movie_file="C:/Users/bilel/Videos/Projet 1/2.avi"
 version_control/autoload_on_startup=true
 
 [editor_plugins]
