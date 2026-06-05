@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bl38d1qd5o1e8"]
+
+[ext_resource type="Script" uid="uid://csdh1pb5nq83a" path="res://Scripts/pnj.gd" id="1_fqlhy"]
+[ext_resource type="Script" uid="uid://c607bepbctn2j" path="res://Scripts/MouvementPNJ.gd" id="2_s3qe2"]
+[ext_resource type="SpriteFrames" uid="uid://ctcwnfmbyqgmv" path="res://Ressources/SpriteFrames/PNJ/pnj_sprite_frames (pere_rival).tres" id="3_fqlhy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pcvj2"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jv68x"]
+size = Vector2(32, 32)
+
+[node name="PNJPèreRival" type="CharacterBody2D" unique_id=844560525 groups=["PNJ"]]
+texture_filter = 1
+script = ExtResource("1_fqlhy")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1131109502]
+position = Vector2(16, 16)
+shape = SubResource("RectangleShape2D_pcvj2")
+
+[node name="ZoneInteraction" type="Area2D" parent="." unique_id=1299109803]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZoneInteraction" unique_id=219074699]
+position = Vector2(16, 16)
+shape = SubResource("RectangleShape2D_jv68x")
+
+[node name="MouvementPNJ" type="Node" parent="." unique_id=978773584]
+script = ExtResource("2_s3qe2")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=485697178]
+position = Vector2(16, 4)
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("3_fqlhy")
+animation = &"idle_gauche"
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1406675285]
+position = Vector2(16, 16)
+target_position = Vector2(0, 96)
