@@ -10,8 +10,10 @@
 [ext_resource type="PackedScene" uid="uid://uvbyfa1jtt5l" path="res://Scenes/PNJ/Objets/blibliothèque1.tscn" id="6_k7o20"]
 [ext_resource type="PackedScene" uid="uid://b7tc2k648ws8o" path="res://Scenes/message_manager.tscn" id="7_k7o20"]
 [ext_resource type="PackedScene" uid="uid://b8odvekqqdm3u" path="res://Scenes/PNJ/Objets/télé_1.tscn" id="7_mbp7f"]
+[ext_resource type="PackedScene" uid="uid://cspxgmhfidgot" path="res://Scenes/PNJ/pnj_mere_rival.tscn" id="8_1oyo0"]
 [ext_resource type="PackedScene" uid="uid://dqpbvmaqr8vck" path="res://Scenes/interface_pc.tscn" id="8_mbp7f"]
 [ext_resource type="PackedScene" uid="uid://pc582xwmqarr" path="res://Scenes/interface_courrier.tscn" id="9_1oyo0"]
+[ext_resource type="PackedScene" uid="uid://bl38d1qd5o1e8" path="res://Scenes/PNJ/pnj_pere_rival.tscn" id="9_rpkg4"]
 [ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="10_rpkg4"]
 [ext_resource type="PackedScene" uid="uid://hoffda2xm6lq" path="res://Scenes/interface_son.tscn" id="11_h8n6f"]
 [ext_resource type="Script" uid="uid://dlagk381i4bve" path="res://Scripts/precharge_scene.gd" id="11_nmm5e"]
@@ -14270,6 +14272,13 @@ position = Vector2(256, 64)
 
 [node name="Télé2" parent="." unique_id=2050885978 instance=ExtResource("7_mbp7f")]
 position = Vector2(288, 64)
+
+[node name="PNJMèreRival" parent="." unique_id=1412454554 instance=ExtResource("8_1oyo0")]
+y_sort_enabled = true
+position = Vector2(192, 160)
+
+[node name="PNJPèreRival" parent="." unique_id=1847923992 instance=ExtResource("9_rpkg4")]
+position = Vector2(320, 160)
 
 [node name="Joueur" parent="." unique_id=1666036595 instance=ExtResource("5_s2vds")]
 position = Vector2(64, 160)
