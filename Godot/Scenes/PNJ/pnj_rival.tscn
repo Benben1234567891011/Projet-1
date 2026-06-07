@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://cfedfjbcotlrj"]
+
+[ext_resource type="Script" uid="uid://csdh1pb5nq83a" path="res://Scripts/pnj.gd" id="1_2ga7b"]
+[ext_resource type="Script" uid="uid://cv246dg0b4fte" path="res://Scripts/FichePNJ.gd" id="2_4ibc3"]
+[ext_resource type="Script" uid="uid://gpu3cnh17r54" path="res://ConditionEvenement.gd" id="2_7vvne"]
+[ext_resource type="Script" uid="uid://c607bepbctn2j" path="res://Scripts/MouvementPNJ.gd" id="2_lrtgu"]
+[ext_resource type="Script" uid="uid://cr4elqmq5fvgh" path="res://Scripts/Message.gd" id="3_gv5ya"]
+[ext_resource type="SpriteFrames" uid="uid://y64fv2w32gqi" path="res://Ressources/SpriteFrames/PNJ/pnj_sprite_frames (rival_fille).tres" id="4_2fgkw"]
+[ext_resource type="Script" uid="uid://dcnov32ibxenn" path="res://Scripts/EtapeDialogue.gd" id="4_x250d"]
+[ext_resource type="Script" uid="uid://i3cfl86itm6" path="res://Scripts/ZoneBlocageData.gd" id="5_155e3"]
+[ext_resource type="Script" uid="uid://bkc6nb1t70qcg" path="res://Scripts/ZoneDeclenchementData.gd" id="6_d6vwo"]
+
+[sub_resource type="Resource" id="Resource_78rco"]
+script = ExtResource("4_x250d")
+texte = "Oulah, j'ai complètement perdu la notion du temps en préparant mes affaires !"
+valeur_etat = null
+bloquer_bouton_b = true
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_6l3ka"]
+script = ExtResource("4_x250d")
+texte = "C'est DÉJÀ l'heure pour les Pokémon ?!"
+valeur_etat = null
+bloquer_bouton_b = true
+etape_suivante = SubResource("Resource_78rco")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_quh3b"]
+script = ExtResource("4_x250d")
+texte = "Attends... Ne me dis pas que..."
+valeur_etat = null
+bloquer_bouton_b = true
+etape_suivante = SubResource("Resource_6l3ka")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_xva28"]
+script = ExtResource("4_x250d")
+texte = "Oh ! {nom} ! Tu m'as fait peur !"
+valeur_etat = null
+bloquer_bouton_b = true
+etape_suivante = SubResource("Resource_quh3b")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_t8avj"]
+script = ExtResource("2_4ibc3")
+sauvegarde_active = false
+nom = "{nom_rival}"
+direction_depart = "haut"
+dialogue_debut = SubResource("Resource_xva28")
+metadata/_custom_type_script = "uid://cv246dg0b4fte"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pcvj2"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jv68x"]
+size = Vector2(32, 32)
+
+[node name="PNJRival" type="CharacterBody2D" unique_id=844560525 groups=["PNJ"]]
+texture_filter = 1
+script = ExtResource("1_2ga7b")
+fiche = SubResource("Resource_t8avj")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1131109502]
+position = Vector2(16, 16)
+shape = SubResource("RectangleShape2D_pcvj2")
+
+[node name="ZoneInteraction" type="Area2D" parent="." unique_id=1299109803]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZoneInteraction" unique_id=219074699]
+position = Vector2(16, 16)
+shape = SubResource("RectangleShape2D_jv68x")
+
+[node name="MouvementPNJ" type="Node" parent="." unique_id=978773584]
+script = ExtResource("2_lrtgu")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=485697178]
+position = Vector2(16, 4)
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("4_2fgkw")
+animation = &"idle_haut"
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1406675285]
+position = Vector2(16, 16)
+target_position = Vector2(0, 96)

@@ -11,11 +11,22 @@ func _ready():
 	var global = get_tree().root.get_node_or_null("Global")
 	if global:
 		var anim = get_node("AnimatedSprite2D")
+		var rival = get_tree().current_scene.find_child("PNJRival", true, false)
 		if anim:
 			if global.joueur_genre == "fille":
 				anim.sprite_frames = load("res://Ressources/SpriteFrames/Joueur/joueur_fille_sprite_frames.tres")
+				Global.personnage_actif.rival_genre = "garcon"
+				if rival:
+					var anim_rival = rival.get_node("Sprite")
+					if anim_rival:
+						anim_rival.sprite_frames = load("res://Ressources/SpriteFrames/PNJ/pnj_sprite_frames (rival_garcon).tres")
 			else:
 				anim.sprite_frames = load("res://Ressources/SpriteFrames/Joueur/joueur_garcon_sprite_frames.tres")
+				Global.personnage_actif.rival_genre = "fille"
+				if rival:
+					var anim_rival = rival.get_node("Sprite")
+					if anim_rival:
+						anim_rival.sprite_frames = load("res://Ressources/SpriteFrames/PNJ/pnj_sprite_frames (rival_fille).tres")
 			anim.play("idle bas")
 	await get_tree().process_frame
 	if MessageManagerUI.instance:

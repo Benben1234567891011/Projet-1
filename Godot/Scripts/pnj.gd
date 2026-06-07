@@ -308,7 +308,7 @@ func afficher_etape_actuelle():
 		manager_ui.visible = false
 	else:
 		manager_ui.ouvrir_fenetre()
-		manager_ui.play_text(str(fiche.nom), " : ", str(etape_actuelle.texte).replace("{nom}", Global.personnage_actif.nom if Global.personnage_actif else "mon enfant").replace("{nom_rival}", Global.personnage_actif.rival_nom if Global.personnage_actif else "Rival"))
+		manager_ui.play_text(str(fiche.nom.replace("{nom_rival}", Global.personnage_actif.rival_nom if Global.personnage_actif else "Rival")), " : ", str(etape_actuelle.texte).replace("{nom}", Global.personnage_actif.nom if Global.personnage_actif else "mon enfant").replace("{nom_rival}", Global.personnage_actif.rival_nom if Global.personnage_actif else "Rival"))
 	if etape_actuelle.choix.size() > 0:
 		manager_ui.afficher_les_choix(etape_actuelle.choix, etape_actuelle.idx_negatif, self)
 	if etape_actuelle.me != null:
