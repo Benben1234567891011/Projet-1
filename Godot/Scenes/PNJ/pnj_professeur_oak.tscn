@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://gi3tbt33d7cp"]
 
-[ext_resource type="PackedScene" uid="uid://cunejkpcysm0o" path="res://Scenes/PNJ/pnj.tscn" id="1_nneu1"]
+[ext_resource type="PackedScene" uid="uid://cunejkpcysm0o" path="res://Scenes/pnj.tscn" id="1_nneu1"]
 [ext_resource type="SpriteFrames" uid="uid://buc5hlaixv2jy" path="res://Ressources/SpriteFrames/PNJ/pnj_sprite_frames (professeur_oak).tres" id="2_0ebhf"]
 [ext_resource type="Resource" uid="uid://be1kfptq6jg2d" path="res://Ressources/Fiches PNJ/pnj_professeur_oak.tres" id="2_u47dr"]
 
 [node name="PNJProfesseurOak" unique_id=844560525 instance=ExtResource("1_nneu1")]
 fiche = ExtResource("2_u47dr")
 
-[node name="Sprite" parent="." index="3" unique_id=485697178]
+[node name="Sprite" parent="." index="2"]
 sprite_frames = ExtResource("2_0ebhf")

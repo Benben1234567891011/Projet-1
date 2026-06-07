@@ -6,16 +6,13 @@ class_name EtapeDialogue
 @export var choix: Array[String] = []
 @export var conditions_evenements: Array[ConditionEvenement] = []
 @export var idx_negatif: int = 0
-@export_enum("AUCUNE", "DONNER_OBJET", "COMBAT", "QUETE", "BLOQUER_PASSAGE", "MODIFIER_ETAT", "DECLENCHER_CINEMATIQUE", "SAISIE_TEXTE", "DISPARAITRE") var action_type: String = "AUCUNE"
-@export var valeur_action: String = ""
-@export var cle_etat_a_modifier: String
-@export var valeur_etat: Variant
-@export var variable_a_modifier: EtapeSaisieTexte
+@export_group("Visibilité")
+@export var scenes_interdites: Array[String]
+@export_group("Actions")
+@export var actions_instantes: Array[ActionPNJData] = []
+@export var actions_sequentielles: Array[ActionPNJData] = []
 @export var script_cinematique: ScriptCinematique
 @export var zones_blocage: Array[ZoneBlocageData] = []
-@export var courrier: Array[Message]
-@export var me: AudioStream = null
-@export var argent_donne: int = 0
 @export var argent_recompense: int = 100
 
 @export_enum("RESTER", "RETOUR_IMMEDIAT", "RETOUR_HORS_CHAMP") var mode_retour: String = "RESTER"

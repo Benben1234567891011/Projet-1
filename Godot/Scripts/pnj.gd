@@ -116,6 +116,12 @@ func _actualiser_etape_par_index():
 				else:
 					break
 	etape_actuelle = etape_temp
+	if etape_actuelle:
+		var nom_map = get_tree().current_scene.name
+		if etape_actuelle.scenes_interdites.has(nom_map):
+			diparaitre()
+		else:
+			apparaitre()
 	_mettre_a_jour_zones_blocage()
 	_mettre_a_jour_zones_declenchement()
 	if etape_actuelle:
@@ -140,7 +146,8 @@ func _process(_delta):
 					_actualiser_etape_par_index()
 					sauvegarder_etat_pnj()
 					if not est_en_dialogue:
-						_executer_action()
+						for action in etape_actuelle.actions_instantes:
+							if action: action.executer(self)
 	# Gère les boutons A/B pendant un dialogue actif
 	if not est_en_dialogue: return
 	if est_en_train_de_marcher: return
@@ -303,18 +310,21 @@ func afficher_etape_actuelle():
 	if not etape_actuelle or not manager_ui:
 		quitter_dialogue()
 		return
+	_action_en_cours = true
+	for action in etape_actuelle.actions_instantes:
+		if action: action.executer(self)
 	if etape_actuelle.texte.strip_edges() == "":
 		await manager_ui.ouvrir_fenetre()
 		manager_ui.visible = false
 	else:
 		manager_ui.ouvrir_fenetre()
 		manager_ui.play_text(str(fiche.nom.replace("{nom_rival}", Global.personnage_actif.rival_nom if Global.personnage_actif else "Rival")), " : ", str(etape_actuelle.texte).replace("{nom}", Global.personnage_actif.nom if Global.personnage_actif else "mon enfant").replace("{nom_rival}", Global.personnage_actif.rival_nom if Global.personnage_actif else "Rival"))
+		while manager_ui.est_en_train_de_defiler:
+			await get_tree().process_frame
+	await _executer_action(etape_actuelle.actions_sequentielles)
 	if etape_actuelle.choix.size() > 0:
 		manager_ui.afficher_les_choix(etape_actuelle.choix, etape_actuelle.idx_negatif, self)
-	if etape_actuelle.me != null:
-		await SoundManager.play_me(etape_actuelle.me)
-	if etape_actuelle.argent_donne > 0:
-		await Global.ajouter_argent(etape_actuelle.argent_donne)
+	_action_en_cours = false
 
 func valider_ou_continuer():
 	if not manager_ui: return
@@ -322,22 +332,6 @@ func valider_ou_continuer():
 	if manager_ui.est_en_train_de_defiler:
 		manager_ui.forcer_fin_defilement()
 		return
-	_action_en_cours = true
-	if etape_actuelle.choix.size() > 0 and manager_ui.visible:
-		return
-	if etape_actuelle.courrier.size() > 0:
-		for msg in etape_actuelle.courrier:
-			var deja_envoye = Global.messages.any(func(m): return m.id == msg.id)
-			if deja_envoye: continue
-			
-			var msg_copie = msg.duplicate()
-			msg_copie.contenu = msg_copie.contenu.replace("{nom}", Global.joueur_nom)
-			msg_copie.destinataire = Global.joueur_nom
-			Global.ajouter_message(msg_copie)
-	await _executer_action()
-	
-	_action_en_cours = false
-	
 	if not est_en_dialogue: return
 		
 	var cond = etape_actuelle.condition_pour_suivant
@@ -367,7 +361,7 @@ func valider_ou_continuer():
 func traiter_reponse_choix(index_choisi: int):
 	print("🎯 Choix reçu par le PNJ : index ", index_choisi)
 	_bouton_a_relache = false
-	await _executer_action()
+	await _executer_action(etape_actuelle.actions_sequentielles)
 	if index_choisi < etape_actuelle.etapes_choix.size() and etape_actuelle.etapes_choix[index_choisi] != null:
 		print("➡️ Embranchement vers l'étape de choix dédiée")
 		chemin_arbre += ".c" + str(index_choisi) + ".0"
@@ -417,23 +411,44 @@ func diparaitre():
 	$Collision.disabled = true
 	$ZoneInteraction/CollisionShape2D.disabled = true
 
-func _executer_action():
+func apparaitre():
+	visible = true
+	$Collision.disabled = false
+	$ZoneInteraction/CollisionShape2D.disabled = false
+
+func _executer_action(actions: Array[ActionPNJData], montrer_ou_non_texte: bool = false, not_en_cours: bool = false):
+	if est_en_dialogue: quitter_dialogue()
+	if actions.size() == 0: return
+	print("🎬 Lancement de la séquence d'actions...")
+	for action in actions:
+		if not action: continue
+		if montrer_ou_non_texte:
+			if action.cacher_boite_message: manager_ui.visible = false
+			elif action.cacher_boite_message != true:
+				manager_ui.visible = true
+				if action.modifier_le_texte:
+					manager_ui.play_text(str(fiche.nom.replace("{nom_rival}", Global.personnage_actif.rival_nom)), " : ", action.nouveau_texte)
+				else :
+					manager_ui.play_text(str(fiche.nom.replace("{nom_rival}", Global.personnage_actif.rival_nom if Global.personnage_actif else "Rival")), " : ", str(etape_actuelle.texte).replace("{nom}", Global.personnage_actif.nom if Global.personnage_actif else "mon enfant").replace("{nom_rival}", Global.personnage_actif.rival_nom if Global.personnage_actif else "Rival"))
+				while manager_ui.est_en_train_de_defiler:
+					await get_tree().process_frame
+		await action.executer(self)
 	# Dispatcher central des actions selon le type de l'etape actuelle
-	if not etape_actuelle: return
-	match etape_actuelle.action_type:
-		"AUCUNE": pass
-		"BLOQUER_PASSAGE":
-			await _action_bloquer_passage()
-		"DONNER_OBJET": pass # A implementer
-		"COMBAT": pass # Géré ailleurs
-		"QUETE": pass # A implementer
-		"MODIFIER_ETAT": _action_modifier_etat()
-		"DECLENCHER_CINEMATIQUE": await _action_declancher_cinematique()
-		"SAISIE_TEXTE": await _saisie_texte()
-		"DISPARAITRE":
-			if est_en_dialogue:
-				quitter_dialogue()
-			await diparaitre()
+	#if not etape_actuelle: return
+	#match etape_actuelle.action_type:
+		#"AUCUNE": pass
+		#"BLOQUER_PASSAGE":
+			#await _action_bloquer_passage()
+		#"DONNER_OBJET": pass # A implementer
+		#"COMBAT": pass # Géré ailleurs
+		#"QUETE": pass # A implementer
+		#"MODIFIER_ETAT": _action_modifier_etat()
+		#"DECLENCHER_CINEMATIQUE": await _action_declancher_cinematique()
+		#"SAISIE_TEXTE": await _saisie_texte()
+		#"DISPARAITRE":
+			#if est_en_dialogue:
+				#quitter_dialogue()
+			#await diparaitre()
 
 # ======================================================
 # --- VERIFICATION DES CONDITIONS --- (chaîne recursive)
