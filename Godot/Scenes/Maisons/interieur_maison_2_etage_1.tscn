@@ -1513,18 +1513,25 @@ position = Vector2(224, 336)
 shape = SubResource("RectangleShape2D_jxq7v")
 
 [node name="MessageManager" parent="." unique_id=1308358269 instance=ExtResource("9_yhlrb")]
+visible = false
 
 [node name="InterfacePC" parent="." unique_id=1613153125 instance=ExtResource("10_pmokk")]
+visible = false
 
 [node name="InterfaceCourrier" parent="." unique_id=998541201 instance=ExtResource("11_i4ruq")]
+visible = false
 
 [node name="InterfaceSon" parent="." unique_id=65221637 instance=ExtResource("13_41rqu")]
+visible = false
 
 [node name="InterfaceInventaire" parent="." unique_id=130228261 instance=ExtResource("14_avhlb")]
+visible = false
 
 [node name="SaisieClavierVirtuel" parent="." unique_id=377527435 instance=ExtResource("17_mtsio")]
+visible = false
 
 [node name="TransitionManager" parent="." unique_id=1267449581 instance=ExtResource("12_qhv3c")]
+visible = false
 
 [node name="PrechargeScene" type="Node" parent="." unique_id=216768816]
 script = ExtResource("13_6hs6i")
