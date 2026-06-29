@@ -1,9 +1,9 @@
 extends Button
 class_name ItemRow
 
-signal objet_selectionne(objet: Objet)
+signal objet_selectionne(objet: ItemData)
 
-var objet: Objet = null
+var objet: ItemData = null
 var icone: Texture2D
 var quantite: int = 0
 
@@ -11,7 +11,7 @@ var quantite: int = 0
 @onready var texture_icone: TextureRect = $TextureRectIcone
 @onready var label_quantite: Label = $LabelQuantite
 
-func configurer(obj: Objet, qte: int):
+func configurer(obj: ItemData, qte: int):
 	objet = obj
 	quantite = qte
 	icone = objet.icone

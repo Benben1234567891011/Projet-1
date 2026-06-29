@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dhat8wrng772v"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://ActionItem.gd" id="1_iwufn"]
+[ext_resource type="Resource" uid="uid://bpfo124if1eh5" path="res://Ressources/Objets/ActionsItems/EffetPotion.tres" id="2_0ox7u"]
+[ext_resource type="Texture2D" uid="uid://ck23ifwvuv00t" path="res://Asset/Icones/Potion.png" id="2_dhcvi"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://ItemData.gd" id="3_0ox7u"]
+
+[resource]
+script = ExtResource("3_0ox7u")
+nom = "Potion"
+description = "Restaure 20 PV à un Pokemon blessé."
+icone = ExtResource("2_dhcvi")
+poche = "Médicaments"
+prix_achat = 300
+prix_revente = 150
+peut_etre_tenu = false
+effets = Array[ExtResource("1_iwufn")]([ExtResource("2_0ox7u")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

@@ -4,7 +4,7 @@ class_name InterfaceInventaire
 static var instance: InterfaceInventaire
 
 var item_row_scene = preload("res://Scenes/button_objet.tscn")
-var type_actuel_filtre: int = Objet.TypeObjet.OBJETS
+var type_actuel_filtre: String = "Objets"
 
 @onready var bouton_objets: Button = $BoutonObjets
 @onready var bouton_soins: Button = $BoutonSoins
@@ -25,14 +25,14 @@ var type_actuel_filtre: int = Objet.TypeObjet.OBJETS
 func _ready() -> void:
 	visible = false
 	afficher_poches_inventaires(type_actuel_filtre)
-	bouton_objets.pressed.connect(func(): afficher_poches_inventaires(Objet.TypeObjet.OBJETS))
-	bouton_soins.pressed.connect(func(): afficher_poches_inventaires(Objet.TypeObjet.SOINS))
-	bouton_objets_combat.pressed.connect(func(): afficher_poches_inventaires(Objet.TypeObjet.OBJETS_DE_COMBAT))
-	bouton_objets_rares.pressed.connect(func(): afficher_poches_inventaires(Objet.TypeObjet.OBJETS_RARES))
-	bouton_balls.pressed.connect(func(): afficher_poches_inventaires(Objet.TypeObjet.BALLS))
-	bouton_ct_cs.pressed.connect(func(): afficher_poches_inventaires(Objet.TypeObjet.CT_ET_CS))
-	bouton_baies.pressed.connect(func(): afficher_poches_inventaires(Objet.TypeObjet.BAIES))
-	bouton_lettres.pressed.connect(func(): afficher_poches_inventaires(Objet.TypeObjet.LETTRES))
+	bouton_objets.pressed.connect(func(): afficher_poches_inventaires("Objets"))
+	bouton_soins.pressed.connect(func(): afficher_poches_inventaires("Médicaments"))
+	bouton_objets_combat.pressed.connect(func(): afficher_poches_inventaires("Objets de Combat"))
+	bouton_objets_rares.pressed.connect(func(): afficher_poches_inventaires("Objets Rares"))
+	bouton_balls.pressed.connect(func(): afficher_poches_inventaires("Balls"))
+	bouton_ct_cs.pressed.connect(func(): afficher_poches_inventaires("CT & CS"))
+	bouton_baies.pressed.connect(func(): afficher_poches_inventaires("Baies"))
+	bouton_lettres.pressed.connect(func(): afficher_poches_inventaires("Lettres"))
 	bouton_fermer.pressed.connect(fermer)
 
 func _init() -> void:
@@ -45,8 +45,8 @@ func ouvrir():
 func fermer():
 	visible = false
 
-func afficher_poches_inventaires(type_poche: int):
-	type_actuel_filtre = type_poche
+func afficher_poches_inventaires(nom_poche: String):
+	type_actuel_filtre = nom_poche
 	for enfant in conteneur_liste.get_children():
 		enfant.queue_free()
 	label_nom.text = "Selectionnez un objet."
@@ -56,17 +56,20 @@ func afficher_poches_inventaires(type_poche: int):
 	
 	if Global.personnage_actif == null: return
 	
-	for id_objet in Global.personnage_actif.inventaire.keys():
-		var quantite = Global.personnage_actif.inventaire[id_objet]
-		var data_objet = ItemDatabase.get_objet(id_objet)
-		if data_objet and data_objet.type == type_poche:
+	for chemin_objet in Global.personnage_actif.inventaire.keys():
+		var data_objet = load(chemin_objet) as ItemData
+		if not data_objet is ItemData:
+			print("Datat objet n'est pâs ItemData : ", data_objet)
+			continue
+		if data_objet.poche == nom_poche:
+			var quantite = Global.personnage_actif.inventaire[chemin_objet]
 			var nouvelle_ligne = item_row_scene.instantiate() as ItemRow
 			conteneur_liste.add_child(nouvelle_ligne)
 			if nouvelle_ligne.has_method("configurer"):
 				nouvelle_ligne.configurer(data_objet, quantite)
 			nouvelle_ligne.objet_selectionne.connect(func(obj): _on_objet_selectionne(obj, quantite))
 
-func _on_objet_selectionne(objet: Objet, quantite: int):
+func _on_objet_selectionne(objet: ItemData, quantite: int):
 	if visible == false: return
 	label_nom.text = objet.nom
 	texture_rect_icone.texture = objet.icone

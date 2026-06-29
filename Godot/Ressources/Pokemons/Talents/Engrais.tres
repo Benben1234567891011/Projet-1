@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TalentData" format=3 uid="uid://cog1ob8y3tm1d"]
+
+[ext_resource type="Script" uid="uid://c36kvifj4epgi" path="res://ActionCombatData.gd" id="1_gix5n"]
+[ext_resource type="Script" uid="uid://m0chbs4cnih6" path="res://TalentData.gd" id="2_2f234"]
+[ext_resource type="Script" uid="uid://ctt4a28k43iar" path="res://ActionBoostTypePV.gd" id="2_uri6e"]
+
+[sub_resource type="Resource" id="Resource_i3vwu"]
+script = ExtResource("2_uri6e")
+metadata/_custom_type_script = "uid://ctt4a28k43iar"
+
+[resource]
+script = ExtResource("2_2f234")
+nom = "Engrais"
+description = "Booste les capacités Plante en cas de besoin."
+declencheur = 5
+effets = Array[ExtResource("1_gix5n")]([SubResource("Resource_i3vwu")])
+metadata/_custom_type_script = "uid://m0chbs4cnih6"
