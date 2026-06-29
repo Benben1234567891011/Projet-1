@@ -1,43 +1,48 @@
 [gd_resource type="Resource" script_class="FichePNJ" format=3 uid="uid://dlyj8pav4a3km"]
 
+[ext_resource type="Script" uid="uid://ba2624405dh5v" path="res://RegleScenarioGlobal.gd" id="1_2fsrx"]
+[ext_resource type="Script" uid="uid://pumdl036x6j6" path="res://Scripts/ActionPNJData.gd" id="1_au1sg"]
 [ext_resource type="Script" uid="uid://gpu3cnh17r54" path="res://ConditionEvenement.gd" id="1_d4eeb"]
-[ext_resource type="Script" uid="uid://cr4elqmq5fvgh" path="res://Scripts/Message.gd" id="1_qru63"]
+[ext_resource type="Script" uid="uid://cbgd2pd421ior" path="res://PointEntreeScenario.gd" id="2_0m4t5"]
 [ext_resource type="Script" uid="uid://cuo22fo622glf" path="res://Scripts/ConditionDialogue.gd" id="2_x0ytf"]
 [ext_resource type="Script" uid="uid://dcnov32ibxenn" path="res://Scripts/EtapeDialogue.gd" id="3_5a3my"]
 [ext_resource type="Script" uid="uid://i3cfl86itm6" path="res://Scripts/ZoneBlocageData.gd" id="4_d4eeb"]
 [ext_resource type="Script" uid="uid://bkc6nb1t70qcg" path="res://Scripts/ZoneDeclenchementData.gd" id="5_5a3my"]
 [ext_resource type="Script" uid="uid://cv246dg0b4fte" path="res://Scripts/FichePNJ.gd" id="5_x0ytf"]
 
-[sub_resource type="Resource" id="Resource_xxcdt"]
+[sub_resource type="Resource" id="Resource_afr0i"]
 script = ExtResource("2_x0ytf")
 type_condition = "INTERACTION"
-destination_type = "DIALOGUE_DEBUT"
+destination_type = "DIALOGUE_SPECIFIQUE"
+nom_scenario_cible = "dialogue_debut"
 metadata/_custom_type_script = "uid://cuo22fo622glf"
 
-[sub_resource type="Resource" id="Resource_cqtjy"]
+[sub_resource type="Resource" id="Resource_t2h25"]
 script = ExtResource("3_5a3my")
 texte = "Mieux vaut ne pas se déconcentrer maintenant."
-valeur_etat = null
-condition_pour_suivant = SubResource("Resource_xxcdt")
+condition_pour_suivant = SubResource("Resource_afr0i")
 metadata/_custom_type_script = "uid://dcnov32ibxenn"
 
-[sub_resource type="Resource" id="Resource_pf8ec"]
+[sub_resource type="Resource" id="Resource_adxax"]
 script = ExtResource("3_5a3my")
 texte = "Une partie est en pause..."
-valeur_etat = null
-etape_suivante = SubResource("Resource_cqtjy")
+etape_suivante = SubResource("Resource_t2h25")
 metadata/_custom_type_script = "uid://dcnov32ibxenn"
 
-[sub_resource type="Resource" id="Resource_5a3my"]
+[sub_resource type="Resource" id="Resource_coo3p"]
 script = ExtResource("3_5a3my")
 texte = "Une console de salon branchée sur la télé."
-valeur_etat = null
-etape_suivante = SubResource("Resource_pf8ec")
+etape_suivante = SubResource("Resource_adxax")
 metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_p6r6j"]
+script = ExtResource("2_0m4t5")
+premiere_etape = SubResource("Resource_coo3p")
+metadata/_custom_type_script = "uid://cbgd2pd421ior"
 
 [resource]
 script = ExtResource("5_x0ytf")
 sauvegarde_active = false
 nom = "Télévision"
-dialogue_debut = SubResource("Resource_5a3my")
+scenarios = Array[ExtResource("2_0m4t5")]([SubResource("Resource_p6r6j")])
 metadata/_custom_type_script = "uid://cv246dg0b4fte"

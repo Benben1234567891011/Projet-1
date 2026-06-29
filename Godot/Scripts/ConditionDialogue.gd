@@ -8,7 +8,8 @@ class_name ConditionDialogue
 @export_group("Déclenchement")
 @export_enum("INTERACTION_JOUEUR", "POP_UP_AUTO") var mode_declenchement = "INTERACTION_JOUEUR"
 
-@export_enum("ETAPE_SUIVANTE", "DIALOGUE_DEBUT", "DIALOGUE_QUETE_EN_COURS", "DIALOGUE_APRES_QUETE") var destination_type = "ETAPE_SUIVANTE"
+@export_enum("ETAPE_SUIVANTE", "DIALOGUE_SPECIFIQUE") var destination_type = "ETAPE_SUIVANTE"
+@export var nom_scenario_cible: String = ""
 @export var index_etape: String = "0"
 
 @export var condition_suivante: ConditionDialogue

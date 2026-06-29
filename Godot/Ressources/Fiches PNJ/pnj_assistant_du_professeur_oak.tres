@@ -2,65 +2,37 @@
 
 [ext_resource type="Script" uid="uid://cv246dg0b4fte" path="res://Scripts/FichePNJ.gd" id="1_avo3y"]
 [ext_resource type="Script" uid="uid://cuo22fo622glf" path="res://Scripts/ConditionDialogue.gd" id="1_kfgax"]
+[ext_resource type="Script" uid="uid://pumdl036x6j6" path="res://Scripts/ActionPNJData.gd" id="1_ku5vm"]
+[ext_resource type="Script" uid="uid://ba2624405dh5v" path="res://RegleScenarioGlobal.gd" id="1_wmabw"]
+[ext_resource type="Script" uid="uid://cbgd2pd421ior" path="res://PointEntreeScenario.gd" id="2_koltd"]
 [ext_resource type="Script" uid="uid://gpu3cnh17r54" path="res://ConditionEvenement.gd" id="2_ku5vm"]
-[ext_resource type="Script" uid="uid://cr4elqmq5fvgh" path="res://Scripts/Message.gd" id="3_bjruk"]
 [ext_resource type="Script" uid="uid://dcnov32ibxenn" path="res://Scripts/EtapeDialogue.gd" id="4_wmabw"]
 [ext_resource type="Script" uid="uid://i3cfl86itm6" path="res://Scripts/ZoneBlocageData.gd" id="5_koltd"]
 [ext_resource type="Script" uid="uid://bkc6nb1t70qcg" path="res://Scripts/ZoneDeclenchementData.gd" id="6_qtql6"]
 [ext_resource type="SpriteFrames" uid="uid://cpstg25sykt2p" path="res://Ressources/SpriteFrames/PNJ/pnj_sprite_frames (assistant_du_professeur_oak).tres" id="8_ku5vm"]
 
-[sub_resource type="Resource" id="Resource_sg8tb"]
+[sub_resource type="Resource" id="Resource_qtql6"]
 script = ExtResource("1_kfgax")
 type_condition = "INTERACTION"
-destination_type = "DIALOGUE_DEBUT"
+destination_type = "DIALOGUE_SPECIFIQUE"
+nom_scenario_cible = "dialogue_debut"
 metadata/_custom_type_script = "uid://cuo22fo622glf"
+
+[sub_resource type="Resource" id="Resource_sg8tb"]
+script = ExtResource("4_wmabw")
+direction = "droite"
+condition_pour_suivant = SubResource("Resource_qtql6")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
 
 [sub_resource type="Resource" id="Resource_106tu"]
-script = ExtResource("2_ku5vm")
-nom_variable = "professeur_a_donne_pokemon"
-valeur_cible = true
-metadata/_custom_type_script = "uid://gpu3cnh17r54"
-
-[sub_resource type="Resource" id="Resource_kfgax"]
-script = ExtResource("1_kfgax")
-type_condition = "INTERACTION"
-destination_type = "DIALOGUE_DEBUT"
-index_etape = "0.0.0"
-metadata/_custom_type_script = "uid://cuo22fo622glf"
-
-[sub_resource type="Resource" id="Resource_ku5vm"]
-script = ExtResource("5_koltd")
-position = Vector2(3, 1)
-taille = Vector2(3, 1)
-metadata/_custom_type_script = "uid://i3cfl86itm6"
-
-[sub_resource type="Resource" id="Resource_7i211"]
-script = ExtResource("4_wmabw")
-texte = "Salut"
-valeur_etat = null
-zones_blocage = Array[ExtResource("5_koltd")]([SubResource("Resource_ku5vm")])
-direction = "droite"
-detection_raycast = true
-distance_vision = 5
-bloquer_bouton_b = true
-condition_pour_suivant = SubResource("Resource_kfgax")
-metadata/_custom_type_script = "uid://dcnov32ibxenn"
-
-[sub_resource type="Resource" id="Resource_4fmwr"]
-script = ExtResource("4_wmabw")
-conditions_evenements = Array[ExtResource("2_ku5vm")]([SubResource("Resource_106tu")])
-valeur_etat = null
-direction = "droite"
-bloquer_bouton_b = true
-condition_pour_suivant = SubResource("Resource_sg8tb")
-etapes_conditions_evenements = Array[ExtResource("4_wmabw")]([SubResource("Resource_7i211")])
-metadata/_custom_type_script = "uid://dcnov32ibxenn"
+script = ExtResource("2_koltd")
+premiere_etape = SubResource("Resource_sg8tb")
+metadata/_custom_type_script = "uid://cbgd2pd421ior"
 
 [resource]
 script = ExtResource("1_avo3y")
-sauvegarde_active = false
 nom = "Assistant du Professeur Chen"
 direction_depart = "droite"
 sprite_sheet = ExtResource("8_ku5vm")
-dialogue_debut = SubResource("Resource_4fmwr")
+scenarios = Array[ExtResource("2_koltd")]([SubResource("Resource_106tu")])
 metadata/_custom_type_script = "uid://cv246dg0b4fte"

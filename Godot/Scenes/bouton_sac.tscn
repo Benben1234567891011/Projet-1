@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bx56x4qxi2tsm"]
+
+[ext_resource type="Texture2D" uid="uid://b1n7d5tjven0m" path="res://Bouton Sac-20260607-182347-frame0.png" id="1_qxch5"]
+
+[node name="bouton_sac" type="TouchScreenButton" unique_id=1430384190]
+texture_filter = 1
+scale = Vector2(6, 6)
+texture_normal = ExtResource("1_qxch5")
+action = "bouton_sac"

@@ -104,6 +104,7 @@ func set_etat(cle: String, valeur):
 	if not personnage_actif: return
 	personnage_actif.etat_jeu[cle] = valeur
 	SaveManager.sauvegarder()
+	print("💾 [GLOBAL] Variable '", cle, "' mise à jour : ", valeur)
 
 # ======================================================
 # --- METHODES OBJETS ---

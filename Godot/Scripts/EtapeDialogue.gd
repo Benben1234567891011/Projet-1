@@ -11,6 +11,7 @@ class_name EtapeDialogue
 @export_group("Actions")
 @export var actions_instantes: Array[ActionPNJData] = []
 @export var actions_sequentielles: Array[ActionPNJData] = []
+@export var passer_direct_a_la_suite: bool = false
 @export var script_cinematique: ScriptCinematique
 @export var zones_blocage: Array[ZoneBlocageData] = []
 @export var argent_recompense: int = 100

@@ -139,13 +139,13 @@ func _calculer_direction_string(direction: Vector2) -> String:
 	elif direction.x > 0: return "droite"
 	return "bas" # Direction par défaut
 
-func jouer_animation_cinematique(etape: EtapeCinematique):
-	print("🎬 Lancement de l'animation : ", etape.nom_animation)
-	if not anim.sprite_frames.has_animation(etape.nom_animation):
-		print("❌ ERREUR : L'animation '", etape.nom_animation, "' n'existe pas !")
+func jouer_animation_cinematique(nom_animation: String):
+	print("🎬 Lancement de l'animation : ", nom_animation)
+	if not anim.sprite_frames.has_animation(nom_animation):
+		print("❌ ERREUR : L'animation '", nom_animation, "' n'existe pas !")
 		return
-	anim.play(etape.nom_animation)
-	var est_une_boucle = anim.sprite_frames.get_animation_loop(etape.nom_animation)
+	anim.play(nom_animation)
+	var est_une_boucle = anim.sprite_frames.get_animation_loop(nom_animation)
 	if not est_une_boucle:
 		print("⏳ Animation unique détectée, attente du signal 'animation_finished'...")
 		await anim.animation_finished

@@ -114,6 +114,9 @@ func ouvrir_fenetre():
 	self.show()
 	
 func fermer_fenetre():
+	if box == null:
+		print("⚠️ Tentative de fermer une fenêtre inexistante (box est Nil)")
+		return
 	box.visible = false
 	dialogue_ouvert = false
 	dialogue_ferme.emit()

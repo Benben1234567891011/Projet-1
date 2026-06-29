@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://hoffda2xm6lq" path="res://Scenes/interface_son.tscn" id="13_41rqu"]
 [ext_resource type="PackedScene" uid="uid://cmltbq6hs2671" path="res://Scenes/interface_inventaire.tscn" id="14_avhlb"]
 [ext_resource type="PackedScene" uid="uid://cp8rc4xmu4tju" path="res://Scenes/ClavierVirtuel/saisie_clavier_virtuel.tscn" id="17_mtsio"]
+[ext_resource type="PackedScene" uid="uid://cfedfjbcotlrj" path="res://Scenes/PNJ/pnj_rival.tscn" id="20_52r81"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wb38y"]
 texture = ExtResource("1_4yu6h")
@@ -1424,6 +1425,7 @@ size = Vector2(32, 352)
 size = Vector2(448, 32)
 
 [node name="InterieurMaison2Etage1" type="Node2D" unique_id=1280037740]
+y_sort_enabled = true
 
 [node name="Tiles" type="Node2D" parent="." unique_id=1958358497]
 
@@ -1486,6 +1488,10 @@ position = Vector2(256, 64)
 
 [node name="Télé3" parent="." unique_id=310753957 instance=ExtResource("9_26dnk")]
 position = Vector2(288, 64)
+
+[node name="PNJRival" parent="." unique_id=48191130 instance=ExtResource("20_52r81")]
+y_sort_enabled = true
+position = Vector2(352, 96)
 
 [node name="Joueur" parent="." unique_id=403183130 instance=ExtResource("7_mtsio")]
 y_sort_enabled = true

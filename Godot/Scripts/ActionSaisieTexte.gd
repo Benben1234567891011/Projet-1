@@ -7,4 +7,4 @@ class_name ActionSaisie
 @export var longueur_max: int = 10
 
 func executer(pnj: CharacterBody2D):
-	await pnj._saisie_texte(self)
+	await pnj._saisie_texte(longueur_min, longueur_max, nom_variable, emplacement)

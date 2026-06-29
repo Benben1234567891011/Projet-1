@@ -1,72 +1,85 @@
 [gd_resource type="Resource" script_class="FichePNJ" format=3 uid="uid://duva8vdw7747f"]
 
-[ext_resource type="Script" uid="uid://cr4elqmq5fvgh" path="res://Scripts/Message.gd" id="1_2u7lk"]
+[ext_resource type="Script" uid="uid://ba2624405dh5v" path="res://RegleScenarioGlobal.gd" id="1_0t63m"]
 [ext_resource type="Script" uid="uid://gpu3cnh17r54" path="res://ConditionEvenement.gd" id="1_8v58f"]
 [ext_resource type="Script" uid="uid://cuo22fo622glf" path="res://Scripts/ConditionDialogue.gd" id="1_aaqm2"]
+[ext_resource type="Script" uid="uid://pumdl036x6j6" path="res://Scripts/ActionPNJData.gd" id="1_bukd3"]
 [ext_resource type="Script" uid="uid://dcnov32ibxenn" path="res://Scripts/EtapeDialogue.gd" id="1_s2c8b"]
+[ext_resource type="Script" uid="uid://cbgd2pd421ior" path="res://PointEntreeScenario.gd" id="2_4lydg"]
 [ext_resource type="Script" uid="uid://i3cfl86itm6" path="res://Scripts/ZoneBlocageData.gd" id="2_aaqm2"]
+[ext_resource type="Script" uid="uid://dx8vegq0w3y4" path="res://Scripts/ActionBloquerPassage.gd" id="3_bukd3"]
 [ext_resource type="Script" uid="uid://cv246dg0b4fte" path="res://Scripts/FichePNJ.gd" id="3_dq5cy"]
 [ext_resource type="Script" uid="uid://bkc6nb1t70qcg" path="res://Scripts/ZoneDeclenchementData.gd" id="5_me76k"]
 
-[sub_resource type="Resource" id="Resource_fao8w"]
+[sub_resource type="Resource" id="Resource_mhmfq"]
+script = ExtResource("3_bukd3")
+metadata/_custom_type_script = "uid://dx8vegq0w3y4"
+
+[sub_resource type="Resource" id="Resource_jory2"]
 script = ExtResource("1_aaqm2")
 type_condition = "INTERACTION"
-destination_type = "DIALOGUE_DEBUT"
+destination_type = "DIALOGUE_SPECIFIQUE"
+nom_scenario_cible = "dialogue_debut"
 metadata/_custom_type_script = "uid://cuo22fo622glf"
 
-[sub_resource type="Resource" id="Resource_ono8w"]
+[sub_resource type="Resource" id="Resource_0t63m"]
 script = ExtResource("2_aaqm2")
 position = Vector2(1, 1)
 taille = Vector2(1, 7)
 direction_recul = "gauche"
 metadata/_custom_type_script = "uid://i3cfl86itm6"
 
-[sub_resource type="Resource" id="Resource_7qg6i"]
+[sub_resource type="Resource" id="Resource_7cyhn"]
 script = ExtResource("1_s2c8b")
-texte = "C'est trop dangereux !"
-action_type = "BLOQUER_PASSAGE"
-valeur_etat = null
-zones_blocage = Array[ExtResource("2_aaqm2")]([SubResource("Resource_ono8w")])
+texte = "C'est trop dangeureux !"
+actions_sequentielles = Array[ExtResource("1_bukd3")]([SubResource("Resource_mhmfq")])
+zones_blocage = Array[ExtResource("2_aaqm2")]([SubResource("Resource_0t63m")])
 mode_retour = "RETOUR_IMMEDIAT"
 detection_raycast = true
-condition_pour_suivant = SubResource("Resource_fao8w")
+bloquer_bouton_b = true
+condition_pour_suivant = SubResource("Resource_jory2")
 metadata/_custom_type_script = "uid://dcnov32ibxenn"
 
-[sub_resource type="Resource" id="Resource_yge42"]
+[sub_resource type="Resource" id="Resource_f8pu1"]
 script = ExtResource("2_aaqm2")
 position = Vector2(1, 1)
 taille = Vector2(1, 7)
 direction_recul = "gauche"
 metadata/_custom_type_script = "uid://i3cfl86itm6"
 
-[sub_resource type="Resource" id="Resource_nsnfc"]
+[sub_resource type="Resource" id="Resource_xh4fi"]
 script = ExtResource("1_s2c8b")
-texte = "Tu ne peux pas encore aller là bas..."
-valeur_etat = null
-zones_blocage = Array[ExtResource("2_aaqm2")]([SubResource("Resource_yge42")])
-mode_retour = "RETOUR_IMMEDIAT"
+texte = "Tu n'as pas encore de pokémon."
+zones_blocage = Array[ExtResource("2_aaqm2")]([SubResource("Resource_f8pu1")])
 detection_raycast = true
-etape_suivante = SubResource("Resource_7qg6i")
+bloquer_bouton_b = true
+etape_suivante = SubResource("Resource_7cyhn")
 metadata/_custom_type_script = "uid://dcnov32ibxenn"
 
-[sub_resource type="Resource" id="Resource_s2c8b"]
+[sub_resource type="Resource" id="Resource_qglvw"]
 script = ExtResource("2_aaqm2")
 position = Vector2(1, 1)
 taille = Vector2(1, 7)
 direction_recul = "gauche"
 metadata/_custom_type_script = "uid://i3cfl86itm6"
 
-[sub_resource type="Resource" id="Resource_ceje3"]
+[sub_resource type="Resource" id="Resource_f0pt6"]
 script = ExtResource("1_s2c8b")
-valeur_etat = null
-zones_blocage = Array[ExtResource("2_aaqm2")]([SubResource("Resource_s2c8b")])
-mode_retour = "RETOUR_IMMEDIAT"
+texte = "Tu ne peux pas encore aller là bas."
+zones_blocage = Array[ExtResource("2_aaqm2")]([SubResource("Resource_qglvw")])
 detection_raycast = true
-etape_suivante = SubResource("Resource_nsnfc")
+bloquer_bouton_b = true
+etape_suivante = SubResource("Resource_xh4fi")
 metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_i7da2"]
+script = ExtResource("2_4lydg")
+premiere_etape = SubResource("Resource_f0pt6")
+metadata/_custom_type_script = "uid://cbgd2pd421ior"
 
 [resource]
 script = ExtResource("3_dq5cy")
+sauvegarde_active = false
 nom = "Tim"
-dialogue_debut = SubResource("Resource_ceje3")
+scenarios = Array[ExtResource("2_4lydg")]([SubResource("Resource_i7da2")])
 metadata/_custom_type_script = "uid://cv246dg0b4fte"

@@ -4,10 +4,12 @@
 [ext_resource type="PackedScene" uid="uid://dmr0fcamx7t56" path="res://addons/virtual_joystick/virtual_joystick_scene.tscn" id="1_v2lfg"]
 [ext_resource type="PackedScene" uid="uid://roiean608qf1" path="res://Scenes/bouton_a.tscn" id="2_37rai"]
 [ext_resource type="PackedScene" uid="uid://d21mi8hq0pimy" path="res://Scenes/bouton_b.tscn" id="3_0qrqu"]
-[ext_resource type="Texture2D" uid="uid://bb1md1rmdclny" path="res://Asset/x.png" id="5_shopd"]
-[ext_resource type="Texture2D" uid="uid://ctppnkcdv5r4q" path="res://Asset/y.png" id="6_3h87t"]
-[ext_resource type="Texture2D" uid="uid://d3imerdgvoexj" path="res://icon.svg" id="6_shopd"]
+[ext_resource type="PackedScene" uid="uid://c5e4ilpuqui2s" path="res://Scenes/bouton_menu.tscn" id="5_rfa7q"]
+[ext_resource type="PackedScene" uid="uid://bx56x4qxi2tsm" path="res://Scenes/bouton_sac.tscn" id="6_rfa7q"]
+[ext_resource type="Texture2D" uid="uid://ctco7kv6r1yi7" path="res://Bouton Sac-20260607-190016-frame0.png" id="7_awx85"]
 [ext_resource type="FontFile" uid="uid://cvh0raoov4slx" path="res://pokemon-emerald.ttf" id="7_rfa7q"]
+[ext_resource type="Texture2D" uid="uid://d0u64u50flwul" path="res://Bouton Courrier-20260607-184050-frame0.png" id="8_awx85"]
+[ext_resource type="Texture2D" uid="uid://bf8ufha0i4p6r" path="res://Bouton Son-20260607-190450-frame0.png" id="10_awx85"]
 
 [node name="TouchControl" type="CanvasLayer" unique_id=1290073742]
 script = ExtResource("1_o6y36")
@@ -23,18 +25,12 @@ position = Vector2(1056, 448)
 [node name="bouton_b" parent="." unique_id=1545543574 instance=ExtResource("3_0qrqu")]
 position = Vector2(960, 512)
 
-[node name="bouton_menu" type="TouchScreenButton" parent="." unique_id=1319952449]
-texture_filter = 1
-position = Vector2(864, 448)
-scale = Vector2(6, 6)
-texture_normal = ExtResource("5_shopd")
-action = "bouton_menu"
+[node name="bouton_menu" parent="." unique_id=1430384190 instance=ExtResource("5_rfa7q")]
+position = Vector2(864, 448.00003)
 
-[node name="bouton_sac" type="TouchScreenButton" parent="." unique_id=810546385]
-position = Vector2(959.99994, 384)
-scale = Vector2(5.999998, 5.9999995)
-texture_normal = ExtResource("6_3h87t")
-action = "bouton_sac"
+[node name="bouton_sac" parent="." unique_id=732503442 instance=ExtResource("6_rfa7q")]
+position = Vector2(960, 384)
+texture_normal = ExtResource("7_awx85")
 
 [node name="LabelArgent" type="Label" parent="." unique_id=221684897]
 offset_right = 256.0
@@ -52,12 +48,15 @@ mouse_filter = 2
 
 [node name="Bouton_courrier" type="TouchScreenButton" parent="PanelMenu" unique_id=761905632]
 texture_filter = 1
-texture_normal = ExtResource("6_shopd")
+scale = Vector2(8, 8)
+texture_normal = ExtResource("8_awx85")
 
 [node name="Bouton_son" type="TouchScreenButton" parent="PanelMenu" unique_id=347051951]
 position = Vector2(128, 0)
-texture_normal = ExtResource("6_shopd")
+scale = Vector2(8, 8)
+texture_normal = ExtResource("10_awx85")
 
 [node name="Bouton_sac" type="TouchScreenButton" parent="PanelMenu" unique_id=1980779065]
 position = Vector2(256, 0)
-texture_normal = ExtResource("6_shopd")
+scale = Vector2(8, 8)
+texture_normal = ExtResource("7_awx85")
