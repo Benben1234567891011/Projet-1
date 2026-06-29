@@ -45,7 +45,10 @@ func _process(_delta):
 			print("MMO : Connecté au serveur Realtime !")
 			est_connecte = true
 			# On rejoint immédiatement la map où est notre joueur
-			rejoindre_canal_map(get_tree().current_scene.name)
+			if get_tree().current_scene:
+				rejoindre_canal_map(get_tree().current_scene.name)
+			else:
+				print("⚠️ Impossible de rejoindre le canal : current_scene est NULL")
 		
 		while socket.get_available_packet_count() > 0:
 			var packet = socket.get_packet()

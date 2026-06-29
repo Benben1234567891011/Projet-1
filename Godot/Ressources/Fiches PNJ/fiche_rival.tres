@@ -1,0 +1,276 @@
+[gd_resource type="Resource" script_class="FichePNJ" format=3 uid="uid://dx6oyuuek15ky"]
+
+[ext_resource type="Script" uid="uid://ba2624405dh5v" path="res://RegleScenarioGlobal.gd" id="1_6nk00"]
+[ext_resource type="Script" uid="uid://cbgd2pd421ior" path="res://PointEntreeScenario.gd" id="2_fuhgc"]
+[ext_resource type="Script" uid="uid://pumdl036x6j6" path="res://Scripts/ActionPNJData.gd" id="3_dqp2p"]
+[ext_resource type="Script" uid="uid://cv246dg0b4fte" path="res://Scripts/FichePNJ.gd" id="3_njuq0"]
+[ext_resource type="Script" uid="uid://gpu3cnh17r54" path="res://ConditionEvenement.gd" id="4_2tklv"]
+[ext_resource type="Script" uid="uid://cgnlgc5bnakl" path="res://BaseEtapeCinematique.gd" id="4_4rouo"]
+[ext_resource type="Script" uid="uid://cop67e6cdfohx" path="res://Scripts/ActionDeclencherCinematique.gd" id="4_o72xi"]
+[ext_resource type="Script" uid="uid://dcnov32ibxenn" path="res://Scripts/EtapeDialogue.gd" id="5_l0hyj"]
+[ext_resource type="Script" uid="uid://i3cfl86itm6" path="res://Scripts/ZoneBlocageData.gd" id="6_as1uj"]
+[ext_resource type="Script" uid="uid://dt22ote8dummq" path="res://Scripts/ActionModifierEtat.gd" id="6_j5ch3"]
+[ext_resource type="Script" uid="uid://b71dv5gtngprp" path="res://CineDeplacerPNJ.gd" id="6_q6u0l"]
+[ext_resource type="Script" uid="uid://dx8vegq0w3y4" path="res://Scripts/ActionBloquerPassage.gd" id="7_4rouo"]
+[ext_resource type="Script" uid="uid://bkc6nb1t70qcg" path="res://Scripts/ZoneDeclenchementData.gd" id="7_pfi4h"]
+[ext_resource type="Script" uid="uid://bvk262v68dth" path="res://Scripts/ActionDisparaitre.gd" id="8_ry0q1"]
+[ext_resource type="Script" uid="uid://cuo22fo622glf" path="res://Scripts/ConditionDialogue.gd" id="9_q6u0l"]
+[ext_resource type="Script" uid="uid://6tpncorbt5by" path="res://Scripts/ScriptCinematique.gd" id="14_y5eju"]
+[ext_resource type="Script" uid="uid://bhqgb3llm6nmg" path="res://ActionInteragirAutrePNJ.gd" id="16_4rouo"]
+
+[sub_resource type="Resource" id="Resource_y5eju"]
+script = ExtResource("4_2tklv")
+nom_variable = "aller_chercher_rival"
+valeur_cible = "en_cours"
+metadata/_custom_type_script = "uid://gpu3cnh17r54"
+
+[sub_resource type="Resource" id="Resource_mox16"]
+script = ExtResource("1_6nk00")
+condition = SubResource("Resource_y5eju")
+nom_scenario_cible = "dialogue_labo_avant_starter"
+metadata/_custom_type_script = "uid://ba2624405dh5v"
+
+[sub_resource type="Resource" id="Resource_j5ch3"]
+script = ExtResource("6_q6u0l")
+nom_noeud_cible = "PNJRival"
+position_cible = Vector2(192, 96)
+metadata/_custom_type_script = "uid://b71dv5gtngprp"
+
+[sub_resource type="Resource" id="Resource_4rouo"]
+script = ExtResource("6_q6u0l")
+nom_noeud_cible = "PNJRival"
+position_cible = Vector2(192, 64)
+metadata/_custom_type_script = "uid://b71dv5gtngprp"
+
+[sub_resource type="Resource" id="Resource_ry0q1"]
+script = ExtResource("6_q6u0l")
+nom_noeud_cible = "PNJRival"
+position_cible = Vector2(96, 64)
+metadata/_custom_type_script = "uid://b71dv5gtngprp"
+
+[sub_resource type="Resource" id="Resource_q6u0l"]
+script = ExtResource("14_y5eju")
+etapes = Array[ExtResource("4_4rouo")]([SubResource("Resource_j5ch3"), SubResource("Resource_4rouo"), SubResource("Resource_ry0q1")])
+metadata/_custom_type_script = "uid://6tpncorbt5by"
+
+[sub_resource type="Resource" id="Resource_o72xi"]
+script = ExtResource("4_o72xi")
+_script = SubResource("Resource_q6u0l")
+cacher_boite_message = true
+metadata/_custom_type_script = "uid://cop67e6cdfohx"
+
+[sub_resource type="Resource" id="Resource_p20ol"]
+script = ExtResource("7_4rouo")
+cacher_boite_message = true
+metadata/_custom_type_script = "uid://dx8vegq0w3y4"
+
+[sub_resource type="Resource" id="Resource_mq7et"]
+script = ExtResource("6_q6u0l")
+nom_noeud_cible = "PNJRival"
+position_cible = Vector2(32, 64)
+metadata/_custom_type_script = "uid://b71dv5gtngprp"
+
+[sub_resource type="Resource" id="Resource_gfe0x"]
+script = ExtResource("14_y5eju")
+etapes = Array[ExtResource("4_4rouo")]([SubResource("Resource_mq7et")])
+metadata/_custom_type_script = "uid://6tpncorbt5by"
+
+[sub_resource type="Resource" id="Resource_c0yac"]
+script = ExtResource("4_o72xi")
+_script = SubResource("Resource_gfe0x")
+cacher_boite_message = true
+metadata/_custom_type_script = "uid://cop67e6cdfohx"
+
+[sub_resource type="Resource" id="Resource_yw3io"]
+script = ExtResource("6_j5ch3")
+cle = "aller_chercher_rival"
+valeur = "en_cours"
+cacher_boite_message = true
+metadata/_custom_type_script = "uid://dt22ote8dummq"
+
+[sub_resource type="Resource" id="Resource_630rs"]
+script = ExtResource("8_ry0q1")
+cacher_boite_message = true
+metadata/_custom_type_script = "uid://bvk262v68dth"
+
+[sub_resource type="Resource" id="Resource_x4ybn"]
+script = ExtResource("9_q6u0l")
+type_condition = "INTERACTION"
+destination_type = "DIALOGUE_SPECIFIQUE"
+nom_scenario_cible = "dialogue_labo_avant_starter"
+metadata/_custom_type_script = "uid://cuo22fo622glf"
+
+[sub_resource type="Resource" id="Resource_03pou"]
+script = ExtResource("5_l0hyj")
+texte = ""
+scenes_interdites = Array[String](["res://Scenes/Maisons/interieur_maison_2_etage_1.tscn"])
+direction = "haut"
+condition_pour_suivant = SubResource("Resource_x4ybn")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_e4fga"]
+script = ExtResource("6_as1uj")
+metadata/_custom_type_script = "uid://i3cfl86itm6"
+
+[sub_resource type="Resource" id="Resource_1aipi"]
+script = ExtResource("5_l0hyj")
+texte = ""
+scenes_interdites = Array[String](["res://Scenes/Maisons/interieur_maison_3.tscn"])
+actions_sequentielles = Array[ExtResource("3_dqp2p")]([SubResource("Resource_p20ol"), SubResource("Resource_c0yac"), SubResource("Resource_yw3io"), SubResource("Resource_630rs")])
+passer_direct_a_la_suite = true
+script_cinematique = SubResource("Resource_gfe0x")
+zones_blocage = Array[ExtResource("6_as1uj")]([SubResource("Resource_e4fga")])
+direction = "gauche"
+bloquer_bouton_b = true
+etape_suivante = SubResource("Resource_03pou")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_byn6j"]
+script = ExtResource("6_as1uj")
+metadata/_custom_type_script = "uid://i3cfl86itm6"
+
+[sub_resource type="Resource" id="Resource_6s4wm"]
+script = ExtResource("5_l0hyj")
+texte = "Le Professeur va me tuer... Allez, viens, on court au labo avant qu'il ne donne nos Starters à des Rattata sauvages !"
+scenes_interdites = Array[String](["res://Scenes/Maisons/interieur_maison_3.tscn"])
+zones_blocage = Array[ExtResource("6_as1uj")]([SubResource("Resource_byn6j")])
+direction = "gauche"
+bloquer_bouton_b = true
+etape_suivante = SubResource("Resource_1aipi")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_hs0i4"]
+script = ExtResource("5_l0hyj")
+texte = "Oulah, j'ai complètement perdu la notion du temps en préparant mes affaires !"
+scenes_interdites = Array[String](["res://Scenes/Maisons/interieur_maison_3.tscn"])
+direction = "gauche"
+bloquer_bouton_b = true
+etape_suivante = SubResource("Resource_6s4wm")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_r1q27"]
+script = ExtResource("5_l0hyj")
+texte = "C'est DÉJÀ l'heure pour les Pokémon ?!"
+scenes_interdites = Array[String](["res://Scenes/Maisons/interieur_maison_3.tscn"])
+direction = "gauche"
+bloquer_bouton_b = true
+etape_suivante = SubResource("Resource_hs0i4")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_l0502"]
+script = ExtResource("5_l0hyj")
+texte = "Attends... Ne me dis pas que..."
+scenes_interdites = Array[String](["res://Scenes/Maisons/interieur_maison_3.tscn"])
+direction = "gauche"
+bloquer_bouton_b = true
+etape_suivante = SubResource("Resource_r1q27")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_usygr"]
+script = ExtResource("5_l0hyj")
+texte = "Oh ! {nom} ! Tu m'as fait peur !"
+scenes_interdites = Array[String](["res://Scenes/Maisons/interieur_maison_3.tscn"])
+direction = "gauche"
+bloquer_bouton_b = true
+etape_suivante = SubResource("Resource_l0502")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_8c0mn"]
+script = ExtResource("7_pfi4h")
+position_pixels = Vector2(64, 64)
+metadata/_custom_type_script = "uid://bkc6nb1t70qcg"
+
+[sub_resource type="Resource" id="Resource_oe5in"]
+script = ExtResource("5_l0hyj")
+texte = ""
+scenes_interdites = Array[String](["res://Scenes/Maisons/interieur_maison_3.tscn"])
+actions_sequentielles = Array[ExtResource("3_dqp2p")]([SubResource("Resource_o72xi")])
+passer_direct_a_la_suite = true
+direction = "haut"
+zones_declenchement = Array[ExtResource("7_pfi4h")]([SubResource("Resource_8c0mn")])
+bloquer_bouton_b = true
+etape_suivante = SubResource("Resource_usygr")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_rer47"]
+script = ExtResource("2_fuhgc")
+premiere_etape = SubResource("Resource_oe5in")
+metadata/_custom_type_script = "uid://cbgd2pd421ior"
+
+[sub_resource type="Resource" id="Resource_q0fo4"]
+script = ExtResource("16_4rouo")
+nom_pnj_cible = "PNJProfesseurOak"
+nouveau_scenario = "dialogue_labo_avant_starter"
+nouveau_chemin = "2"
+metadata/_custom_type_script = "uid://bhqgb3llm6nmg"
+
+[sub_resource type="Resource" id="Resource_hsa6r"]
+script = ExtResource("16_4rouo")
+nom_pnj_cible = "PNJProfesseurOak"
+nouveau_scenario = "dialogue_labo_avant_starter"
+nouveau_chemin = "4"
+metadata/_custom_type_script = "uid://bhqgb3llm6nmg"
+
+[sub_resource type="Resource" id="Resource_2h5oy"]
+script = ExtResource("9_q6u0l")
+type_condition = "INTERACTION"
+destination_type = "DIALOGUE_SPECIFIQUE"
+nom_scenario_cible = "dialogue_labo_avant_starter"
+index_etape = "4"
+metadata/_custom_type_script = "uid://cuo22fo622glf"
+
+[sub_resource type="Resource" id="Resource_t1n1t"]
+script = ExtResource("5_l0hyj")
+texte = ""
+actions_instantes = Array[ExtResource("3_dqp2p")]([SubResource("Resource_hsa6r")])
+condition_pour_suivant = SubResource("Resource_2h5oy")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_tcua0"]
+script = ExtResource("5_l0hyj")
+texte = "A toi l'honneur, {nom} ! Je te dois bien ca..."
+direction = "haut"
+bloquer_bouton_b = true
+etape_suivante = SubResource("Resource_t1n1t")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_60fso"]
+script = ExtResource("5_l0hyj")
+texte = ""
+actions_instantes = Array[ExtResource("3_dqp2p")]([SubResource("Resource_q0fo4")])
+direction = "haut"
+bloquer_bouton_b = true
+etape_suivante = SubResource("Resource_tcua0")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_r3s25"]
+script = ExtResource("5_l0hyj")
+texte = "...Désolé(e) d'avoir traîné, Professeur ! Heureusement que {nom} est venu(e) me secouer les puces !"
+scenes_interdites = Array[String](["res://Scenes/Maisons/interieur_maison_2_etage_1.tscn"])
+direction = "haut"
+bloquer_bouton_b = true
+etape_suivante = SubResource("Resource_60fso")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_k0jgj"]
+script = ExtResource("5_l0hyj")
+texte = ""
+scenes_interdites = Array[String](["res://Scenes/Maisons/interieur_maison_2_etage_1.tscn"])
+direction = "haut"
+bloquer_bouton_b = true
+etape_suivante = SubResource("Resource_r3s25")
+metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_aj4so"]
+script = ExtResource("2_fuhgc")
+nom_scenario = "dialogue_labo_avant_starter"
+premiere_etape = SubResource("Resource_k0jgj")
+metadata/_custom_type_script = "uid://cbgd2pd421ior"
+
+[resource]
+script = ExtResource("3_njuq0")
+nom = "{nom_rival}"
+direction_depart = "haut"
+regles_globales = Array[ExtResource("1_6nk00")]([SubResource("Resource_mox16")])
+scenarios = Array[ExtResource("2_fuhgc")]([SubResource("Resource_rer47"), SubResource("Resource_aj4so")])
+metadata/_custom_type_script = "uid://cv246dg0b4fte"

@@ -14318,18 +14318,25 @@ rotation = -0.463495
 shape = SubResource("RectangleShape2D_47ky6")
 
 [node name="MessageManager" parent="." unique_id=552703587 instance=ExtResource("7_0jbbv")]
+visible = false
 
 [node name="InterfacePC" parent="." unique_id=1613153125 instance=ExtResource("8_jp5fj")]
+visible = false
 
 [node name="InterfaceCourrier" parent="." unique_id=998541201 instance=ExtResource("9_al82n")]
+visible = false
 
 [node name="InterfaceSon" parent="." unique_id=65221637 instance=ExtResource("11_c6e8b")]
+visible = false
 
 [node name="InterfaceInventaire" parent="." unique_id=130228261 instance=ExtResource("12_vxpjo")]
+visible = false
 
 [node name="SaisieClavierVirtuel" parent="." unique_id=377527435 instance=ExtResource("16_jp5fj")]
+visible = false
 
 [node name="TransitionManager" parent="." unique_id=1111072276 instance=ExtResource("10_n5as2")]
+visible = false
 
 [node name="PrechargeScene" type="Node" parent="." unique_id=1907432220]
 script = ExtResource("11_pd7i7")

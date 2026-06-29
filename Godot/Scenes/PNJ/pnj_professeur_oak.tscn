@@ -3,9 +3,15 @@
 [ext_resource type="PackedScene" uid="uid://cunejkpcysm0o" path="res://Scenes/pnj.tscn" id="1_nneu1"]
 [ext_resource type="SpriteFrames" uid="uid://buc5hlaixv2jy" path="res://Ressources/SpriteFrames/PNJ/pnj_sprite_frames (professeur_oak).tres" id="2_0ebhf"]
 [ext_resource type="Resource" uid="uid://be1kfptq6jg2d" path="res://Ressources/Fiches PNJ/pnj_professeur_oak.tres" id="2_u47dr"]
+[ext_resource type="Script" uid="uid://c607bepbctn2j" path="res://Scripts/MouvementPNJ.gd" id="3_tr22u"]
 
 [node name="PNJProfesseurOak" unique_id=844560525 instance=ExtResource("1_nneu1")]
 fiche = ExtResource("2_u47dr")
 
-[node name="Sprite" parent="." index="2"]
+[node name="MouvementPNJ" type="Node" parent="." index="2" unique_id=896171192]
+script = ExtResource("3_tr22u")
+
+[node name="Sprite" parent="." index="3"]
+position = Vector2(16, 4)
+scale = Vector2(2, 2)
 sprite_frames = ExtResource("2_0ebhf")

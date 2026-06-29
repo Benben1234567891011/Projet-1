@@ -1,29 +1,36 @@
 [gd_resource type="Resource" script_class="FichePNJ" format=3 uid="uid://c3tewgi84iy2h"]
 
+[ext_resource type="Script" uid="uid://ba2624405dh5v" path="res://RegleScenarioGlobal.gd" id="1_at1nm"]
 [ext_resource type="Script" uid="uid://cuo22fo622glf" path="res://Scripts/ConditionDialogue.gd" id="1_k3c38"]
+[ext_resource type="Script" uid="uid://pumdl036x6j6" path="res://Scripts/ActionPNJData.gd" id="1_whe4g"]
+[ext_resource type="Script" uid="uid://cbgd2pd421ior" path="res://PointEntreeScenario.gd" id="2_5p1hq"]
 [ext_resource type="Script" uid="uid://gpu3cnh17r54" path="res://ConditionEvenement.gd" id="2_whe4g"]
-[ext_resource type="Script" uid="uid://cr4elqmq5fvgh" path="res://Scripts/Message.gd" id="2_x4l0o"]
 [ext_resource type="Script" uid="uid://dcnov32ibxenn" path="res://Scripts/EtapeDialogue.gd" id="3_pryj3"]
 [ext_resource type="Script" uid="uid://i3cfl86itm6" path="res://Scripts/ZoneBlocageData.gd" id="4_whe4g"]
 [ext_resource type="Script" uid="uid://bkc6nb1t70qcg" path="res://Scripts/ZoneDeclenchementData.gd" id="5_pryj3"]
 [ext_resource type="Script" uid="uid://cv246dg0b4fte" path="res://Scripts/FichePNJ.gd" id="5_x4l0o"]
 
-[sub_resource type="Resource" id="Resource_mqcqa"]
+[sub_resource type="Resource" id="Resource_27rgr"]
 script = ExtResource("1_k3c38")
 type_condition = "INTERACTION"
-destination_type = "DIALOGUE_DEBUT"
+destination_type = "DIALOGUE_SPECIFIQUE"
+nom_scenario_cible = "dialogue_debut"
 metadata/_custom_type_script = "uid://cuo22fo622glf"
 
-[sub_resource type="Resource" id="Resource_uqq50"]
+[sub_resource type="Resource" id="Resource_h58hj"]
 script = ExtResource("3_pryj3")
 texte = "Elle est remplie de livres sur les Pokémon de la région d'Aovena et de vieux guides de dresseurs."
-valeur_etat = null
-condition_pour_suivant = SubResource("Resource_mqcqa")
+condition_pour_suivant = SubResource("Resource_27rgr")
 metadata/_custom_type_script = "uid://dcnov32ibxenn"
+
+[sub_resource type="Resource" id="Resource_xbti4"]
+script = ExtResource("2_5p1hq")
+premiere_etape = SubResource("Resource_h58hj")
+metadata/_custom_type_script = "uid://cbgd2pd421ior"
 
 [resource]
 script = ExtResource("5_x4l0o")
 sauvegarde_active = false
 nom = "Blibliothèque"
-dialogue_debut = SubResource("Resource_uqq50")
+scenarios = Array[ExtResource("2_5p1hq")]([SubResource("Resource_xbti4")])
 metadata/_custom_type_script = "uid://cv246dg0b4fte"

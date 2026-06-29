@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c5e4ilpuqui2s"]
+
+[ext_resource type="Texture2D" uid="uid://bervqa23hrg64" path="res://Bouton Menu-20260607-182222-frame0.png" id="1_qrryv"]
+
+[node name="bouton_menu" type="TouchScreenButton" unique_id=1430384190]
+texture_filter = 1
+scale = Vector2(6, 6)
+texture_normal = ExtResource("1_qrryv")
+action = "bouton_menu"

@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://bnjaj1vy6scgl" path="res://Scenes/PNJ/pnj_assistant_du_professeur_oak.tscn" id="9_4bavq"]
 [ext_resource type="PackedScene" uid="uid://pc582xwmqarr" path="res://Scenes/interface_courrier.tscn" id="9_wsh70"]
 [ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="10_4bavq"]
+[ext_resource type="PackedScene" uid="uid://cfedfjbcotlrj" path="res://Scenes/PNJ/pnj_rival.tscn" id="10_s5u4o"]
 [ext_resource type="Script" uid="uid://dlagk381i4bve" path="res://Scripts/precharge_scene.gd" id="11_6dwc3"]
 [ext_resource type="PackedScene" uid="uid://hoffda2xm6lq" path="res://Scenes/interface_son.tscn" id="11_7j2pi"]
 [ext_resource type="PackedScene" uid="uid://cmltbq6hs2671" path="res://Scenes/interface_inventaire.tscn" id="12_vgcgc"]
@@ -14326,6 +14327,9 @@ position = Vector2(288, 96)
 [node name="PNJAssistantDuProfesseurOak" parent="." unique_id=1190077602 instance=ExtResource("9_4bavq")]
 position = Vector2(96, 288)
 
+[node name="PNJRival" parent="." unique_id=1573307203 instance=ExtResource("10_s5u4o")]
+position = Vector2(224, 192)
+
 [node name="Joueur" parent="." unique_id=977725295 instance=ExtResource("5_c6mc3")]
 y_sort_enabled = true
 position = Vector2(288, 160)
@@ -14383,16 +14387,22 @@ position = Vector2(656, 64)
 shape = SubResource("RectangleShape2D_8pm4l")
 
 [node name="MessageManager" parent="." unique_id=393246321 instance=ExtResource("7_kfbt4")]
+visible = false
 
 [node name="InterfacePC" parent="." unique_id=1613153125 instance=ExtResource("8_otvhx")]
+visible = false
 
 [node name="InterfaceCourrier" parent="." unique_id=998541201 instance=ExtResource("9_wsh70")]
+visible = false
 
 [node name="InterfaceSon" parent="." unique_id=65221637 instance=ExtResource("11_7j2pi")]
+visible = false
 
 [node name="InterfaceInventaire" parent="." unique_id=130228261 instance=ExtResource("12_vgcgc")]
+visible = false
 
 [node name="SaisieClavierVirtuel" parent="." unique_id=377527435 instance=ExtResource("15_kfbt4")]
+visible = false
 
 [node name="TransitionManager" parent="." unique_id=1464051773 instance=ExtResource("10_4bavq")]
 

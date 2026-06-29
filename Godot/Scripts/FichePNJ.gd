@@ -14,7 +14,8 @@ enum TypeAction { RIEN, DONNER_OBJET, LANCER_COMBAT, DEMARRER_QUETE,CHANGER_SCEN
 @export_enum("bas", "haut", "gauche", "droite") var direction_depart: String = "bas"
 @export var sprite_sheet: SpriteFrames
 
+@export_group("Règles de Décisions Globales")
+@export var regles_globales: Array[RegleScenarioGlobal] = []
+
 @export_group("Points d'entrée du Scenario")
-@export var dialogue_debut: EtapeDialogue
-@export var dialogue_quete_en_cours: EtapeDialogue
-@export var dialogue_apres_quete: EtapeDialogue
+@export var scenarios: Array[PointEntreeScenario] = []
