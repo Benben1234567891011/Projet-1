@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="PokemonEspece" format=3 uid="uid://daeqhqc8hr28v"]
+
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://CapaciteData.gd" id="1_hptl0"]
+[ext_resource type="AudioStream" uid="uid://da2jmhcbaka8r" path="res://Audio/se/Cris/0001.ogg" id="2_db1au"]
+[ext_resource type="Script" uid="uid://bs3hl4kadx74h" path="res://PokemonEspece.gd" id="2_v2lwy"]
+[ext_resource type="Resource" uid="uid://icumucu4pqys" path="res://Ressources/Pokemons/Talents/Chlorophylle.tres" id="4_1j1fn"]
+[ext_resource type="Script" uid="uid://m0chbs4cnih6" path="res://TalentData.gd" id="4_db1au"]
+[ext_resource type="Resource" uid="uid://cog1ob8y3tm1d" path="res://Ressources/Pokemons/Talents/Engrais.tres" id="6_shob7"]
+
+[resource]
+script = ExtResource("2_v2lwy")
+nom = "Bulbizarre"
+categorie = "Pokemon Graine"
+description = "Bulbizarre passe son temps à faire la sieste sous le soleil. Il y a une graine sur son dos. Il absorbe les rayons du soleil pour faire doucement pousser la graine."
+cri = ExtResource("2_db1au")
+type_1 = 3
+type_2 = 7
+taille_m = 0.7
+poids_kg = 6.9
+ratio_male = 87.5
+pv_base = 45
+attaque_base = 49
+defense_base = 49
+attaque_spe_base = 65
+defense_spe_base = 65
+vitesse_base = 45
+taux_capture = 45
+ev_atq_spe = 1
+talent_possibles = Array[ExtResource("4_db1au")]([ExtResource("6_shob7")])
+talent_cache = ExtResource("4_1j1fn")
+metadata/_custom_type_script = "uid://bs3hl4kadx74h"

@@ -109,9 +109,9 @@ func set_etat(cle: String, valeur):
 # ======================================================
 # --- METHODES OBJETS ---
 # ======================================================
-func ajouter_objet(id_objet: String, quantite: int = 1):
+func ajouter_objet(resource_objet: ItemData, quantite: int = 1):
 	if not personnage_actif: return
-	id_objet = id_objet.to_lower().strip_edges()
+	var id_objet = resource_objet.nom.to_lower().strip_edges()
 	if personnage_actif.inventaire.has(id_objet):
 		personnage_actif.inventaire[id_objet] += quantite
 	else:
@@ -120,9 +120,9 @@ func ajouter_objet(id_objet: String, quantite: int = 1):
 	objet_recupere.emit(id_objet)
 	SaveManager.sauvegarder()
 
-func retirer_objet(id_objet: String, quantite: int) -> bool:
+func retirer_objet(resource_objet: ItemData, quantite: int) -> bool:
 	if not personnage_actif: return false
-	id_objet = id_objet.to_lower().strip_edges()
+	var id_objet = resource_objet.nom.to_lower().strip_edges()
 	if personnage_actif.inventaire.has(id_objet):
 		if personnage_actif.inventaire[id_objet] >= quantite:
 			personnage_actif.inventaire[id_objet] -= quantite
@@ -136,9 +136,9 @@ func retirer_objet(id_objet: String, quantite: int) -> bool:
 			return false
 	return false
 
-func get_quantite_objet(id_objet: String) -> int:
+func get_quantite_objet(resource_objet: ItemData) -> int:
 	if not personnage_actif: return false
-	id_objet = id_objet.to_lower().strip_edges()
+	var id_objet = resource_objet.nom.to_lower().strip_edges()
 	if personnage_actif.inventaire.has(id_objet):
 		return personnage_actif.inventaire[id_objet]
 	return 0

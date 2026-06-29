@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TalentData" format=3 uid="uid://icumucu4pqys"]
+
+[ext_resource type="Script" uid="uid://bbj1cydunx2ho" path="res://ActionBoostStatMeteo.gd" id="1_0nbfj"]
+[ext_resource type="Script" uid="uid://c36kvifj4epgi" path="res://ActionCombatData.gd" id="1_mti5f"]
+[ext_resource type="Script" uid="uid://m0chbs4cnih6" path="res://TalentData.gd" id="2_2h5vt"]
+
+[sub_resource type="Resource" id="Resource_2h5vt"]
+script = ExtResource("1_0nbfj")
+metadata/_custom_type_script = "uid://bbj1cydunx2ho"
+
+[resource]
+script = ExtResource("2_2h5vt")
+nom = "Chlorophylle"
+description = "Augmente vitesse au soleil."
+declencheur = 6
+effets = Array[ExtResource("1_mti5f")]([SubResource("Resource_2h5vt")])
+metadata/_custom_type_script = "uid://m0chbs4cnih6"
