@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://dapbftrjcf20c"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_0b1xe"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_4lkwv"]
+[ext_resource type="Script" uid="uid://d332w2ue3fy1b" path="res://Scripts/ActionCapacite/ActionAttraction.gd" id="2_a21pp"]
+
+[sub_resource type="Resource" id="Resource_yvan7"]
+script = ExtResource("2_a21pp")
+metadata/_custom_type_script = "uid://d332w2ue3fy1b"
+
+[resource]
+script = ExtResource("2_4lkwv")
+nom = "Attraction"
+description = "Si l'ennemi est du sexe opposé, il tombe amoureux et rechigne alors à attaquer."
+categorie = 2
+puissance = 0
+pp_base = 15
+actions_speciales = Array[ExtResource("1_0b1xe")]([SubResource("Resource_yvan7")])
+fait_contact = false
+renvoyable_par_magik = true
+compatible_avec_roche_royale = false
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

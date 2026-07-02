@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="FichePNJ" format=3 uid="uid://dlyj8pav4a3km"]
 
-[ext_resource type="Script" uid="uid://ba2624405dh5v" path="res://RegleScenarioGlobal.gd" id="1_2fsrx"]
-[ext_resource type="Script" uid="uid://pumdl036x6j6" path="res://Scripts/ActionPNJData.gd" id="1_au1sg"]
-[ext_resource type="Script" uid="uid://gpu3cnh17r54" path="res://ConditionEvenement.gd" id="1_d4eeb"]
-[ext_resource type="Script" uid="uid://cbgd2pd421ior" path="res://PointEntreeScenario.gd" id="2_0m4t5"]
+[ext_resource type="Script" uid="uid://ba2624405dh5v" path="res://Scripts/RegleScenarioGlobal.gd" id="1_2fsrx"]
+[ext_resource type="Script" uid="uid://pumdl036x6j6" path="res://Scripts/ActionPNJData/ActionPNJData.gd" id="1_au1sg"]
+[ext_resource type="Script" uid="uid://gpu3cnh17r54" path="res://Scripts/ConditionEvenement.gd" id="1_d4eeb"]
+[ext_resource type="Script" uid="uid://cbgd2pd421ior" path="res://Scripts/PointEntreeScenario.gd" id="2_0m4t5"]
 [ext_resource type="Script" uid="uid://cuo22fo622glf" path="res://Scripts/ConditionDialogue.gd" id="2_x0ytf"]
 [ext_resource type="Script" uid="uid://dcnov32ibxenn" path="res://Scripts/EtapeDialogue.gd" id="3_5a3my"]
 [ext_resource type="Script" uid="uid://i3cfl86itm6" path="res://Scripts/ZoneBlocageData.gd" id="4_d4eeb"]

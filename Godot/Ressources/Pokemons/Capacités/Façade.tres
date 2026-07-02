@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://bfq5ir2vnbf2e"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_d1xvw"]
+[ext_resource type="Script" uid="uid://c4vpwhdbaoneh" path="res://Scripts/ActionCapacite/ActionBoostSiStatut.gd" id="2_nqj2w"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_pasda"]
+
+[sub_resource type="Resource" id="Resource_h26d6"]
+script = ExtResource("2_nqj2w")
+metadata/_custom_type_script = "uid://c4vpwhdbaoneh"
+
+[resource]
+script = ExtResource("2_pasda")
+nom = "Façade"
+description = "Quand le lanceur est empoisonné, paralysé, brûlé ou somnolent, la puissance de cette capacité est doublée."
+puissance = 70
+actions_speciales = Array[ExtResource("1_d1xvw")]([SubResource("Resource_h26d6")])
+compatible_avec_roche_royale = false
+ignore_malus_brulure = true
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

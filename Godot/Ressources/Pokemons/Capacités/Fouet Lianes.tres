@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://hsrj62hvwwum"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_jp8gf"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_c3fjq"]
+
+[resource]
+script = ExtResource("2_c3fjq")
+nom = "Fouet Lianes"
+type = 3
+description = "Le lanceur attaque la cible en la fouettant avec de fines lianes."
+puissance = 45
+pp_base = 25
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

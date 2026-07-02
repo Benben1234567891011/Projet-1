@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://coiwdqsbx5ml7"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_5qxws"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_ca3p0"]
+
+[resource]
+script = ExtResource("2_ca3p0")
+nom = "Rayon Gemme"
+type = 12
+description = "Le lanceur attaque avec un rayon de lumière qui scintille comme s'il était composé de gemmes."
+categorie = 1
+puissance = 80
+fait_contact = false
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

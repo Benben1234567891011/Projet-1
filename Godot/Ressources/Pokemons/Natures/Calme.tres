@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="NatureData" format=3 uid="uid://csgbua6js1wf7"]
+
+[ext_resource type="Script" uid="uid://ckt65nvd5ttsj" path="res://Scripts/NatureData.gd" id="1_k88y7"]
+
+[resource]
+script = ExtResource("1_k88y7")
+nom = "Calme"
+stat_plus = 3
+stat_moins = 0
+gout_prefere = 3
+gout_deteste = 1
+metadata/_custom_type_script = "uid://ckt65nvd5ttsj"

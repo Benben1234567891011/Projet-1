@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://1y3u8atgjycb"]
 
-[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://ActionItem.gd" id="1_am4pi"]
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_am4pi"]
 [ext_resource type="Texture2D" uid="uid://clscqvpyvg2g6" path="res://Asset/Icones/Pokeball.png" id="2_qiwwm"]
-[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://ItemData.gd" id="2_v2e3l"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_v2e3l"]
 
 [resource]
 script = ExtResource("2_v2e3l")

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://cwfvjl603218y"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_sga6t"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_gqv2v"]
+[ext_resource type="Script" uid="uid://ca0o4c63yplf0" path="res://Scripts/ActionCapacite/ActionModifStat.gd" id="2_wj2nf"]
+[ext_resource type="Script" uid="uid://bk6s1yy3nhtqm" path="res://Scripts/ModifStat.gd" id="3_1ac5c"]
+
+[sub_resource type="Resource" id="Resource_eetqf"]
+script = ExtResource("3_1ac5c")
+statistique = 2
+etages = -1
+chances = 30.0
+metadata/_custom_type_script = "uid://bk6s1yy3nhtqm"
+
+[sub_resource type="Resource" id="Resource_0gnpq"]
+script = ExtResource("2_wj2nf")
+destinataire = 1
+stats = Array[ExtResource("3_1ac5c")]([SubResource("Resource_eetqf")])
+metadata/_custom_type_script = "uid://ca0o4c63yplf0"
+
+[resource]
+script = ExtResource("2_gqv2v")
+nom = "Pouvoir Lunaire"
+type = 17
+description = "Attaque l'ennemi grâce au pouvoir de la lune. Peut diminuer son Attaque Spéciale."
+categorie = 1
+puissance = 95
+pp_base = 15
+actions_speciales = Array[ExtResource("1_sga6t")]([SubResource("Resource_0gnpq")])
+fait_contact = false
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

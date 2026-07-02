@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://m1rbxqc5rsap"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_8gjti"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_i1ud7"]
+
+[resource]
+script = ExtResource("2_i1ud7")
+nom = "Chant Canon"
+categorie = 1
+puissance = 60
+pp_base = 15
+cible = 1
+fait_contact = false
+compatible_avec_roche_royale = false
+capacite_sonore = true
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

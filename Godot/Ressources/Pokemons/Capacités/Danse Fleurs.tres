@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://bffduh4xx2kmy"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_l8x5v"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_a78ix"]
+[ext_resource type="Script" uid="uid://bjdssh4g7gwvw" path="res://Scripts/ActionCapacite/ActionAttaqueBloquante.gd" id="2_jsyyt"]
+
+[sub_resource type="Resource" id="Resource_8r5bl"]
+script = ExtResource("2_jsyyt")
+moment = 0
+metadata/_custom_type_script = "uid://bjdssh4g7gwvw"
+
+[resource]
+script = ExtResource("2_a78ix")
+nom = "Danse Fleurs"
+type = 3
+description = "Le lanceur attaque en projetant des pétales pendant deux à trois tours avant de céder à la confusion."
+categorie = 1
+puissance = 120
+pp_base = 10
+cible = 2
+actions_speciales = Array[ExtResource("1_l8x5v")]([SubResource("Resource_8r5bl")])
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

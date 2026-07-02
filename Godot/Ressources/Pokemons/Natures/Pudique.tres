@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="NatureData" format=3 uid="uid://r0u2kjl54skb"]
+
+[ext_resource type="Script" uid="uid://ckt65nvd5ttsj" path="res://Scripts/NatureData.gd" id="1_62jgg"]
+
+[resource]
+script = ExtResource("1_62jgg")
+nom = "Pudique"
+metadata/_custom_type_script = "uid://ckt65nvd5ttsj"

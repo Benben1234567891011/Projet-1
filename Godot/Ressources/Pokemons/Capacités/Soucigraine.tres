@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://bnljpw0ax8djl"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_dqlpb"]
+[ext_resource type="Script" uid="uid://4s5mcdgg2nbh" path="res://Scripts/ActionCapacite/ActionChangerTalent.gd" id="2_25kyp"]
+[ext_resource type="Resource" uid="uid://csnh363e7m8wv" path="res://Ressources/Pokemons/Talents/Insomnia.tres" id="2_oxu68"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_snl3g"]
+
+[sub_resource type="Resource" id="Resource_oxu68"]
+script = ExtResource("2_25kyp")
+nouveau_talent = ExtResource("2_oxu68")
+metadata/_custom_type_script = "uid://4s5mcdgg2nbh"
+
+[resource]
+script = ExtResource("2_snl3g")
+nom = "Soucigraine"
+description = "Plante sur la cible une graine qui la rend soucieuse et remplace son talent par Insomnia, l'empêchant ainsi de dormir."
+categorie = 2
+puissance = 0
+actions_speciales = Array[ExtResource("1_dqlpb")]([SubResource("Resource_oxu68")])
+fait_contact = false
+renvoyable_par_magik = true
+compatible_avec_roche_royale = false
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

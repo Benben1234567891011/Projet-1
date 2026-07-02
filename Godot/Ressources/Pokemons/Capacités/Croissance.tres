@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://um1sljdqcww8"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_s7ko7"]
+[ext_resource type="Script" uid="uid://c0248u8d7an27" path="res://Scripts/ActionCapacite/ActionModifStatMeteo.gd" id="2_517js"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_b1k67"]
+[ext_resource type="Script" uid="uid://bk6s1yy3nhtqm" path="res://Scripts/ModifStat.gd" id="3_517js"]
+
+[sub_resource type="Resource" id="Resource_hqa1t"]
+script = ExtResource("3_517js")
+metadata/_custom_type_script = "uid://bk6s1yy3nhtqm"
+
+[sub_resource type="Resource" id="Resource_517js"]
+script = ExtResource("3_517js")
+statistique = 2
+metadata/_custom_type_script = "uid://bk6s1yy3nhtqm"
+
+[sub_resource type="Resource" id="Resource_uemha"]
+script = ExtResource("2_517js")
+stats = Array[ExtResource("3_517js")]([SubResource("Resource_hqa1t"), SubResource("Resource_517js")])
+metadata/_custom_type_script = "uid://c0248u8d7an27"
+
+[resource]
+script = ExtResource("2_b1k67")
+nom = "Croissance"
+type = 3
+categorie = 2
+puissance = 0
+precision = 0
+pp_base = 40
+cible = 3
+actions_speciales = Array[ExtResource("1_s7ko7")]([SubResource("Resource_uemha")])
+fait_contact = false
+affecte_par_abri = false
+affecte_par_saisie = true
+affecte_par_poudre_claire = false
+compatible_avec_roche_royale = false
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

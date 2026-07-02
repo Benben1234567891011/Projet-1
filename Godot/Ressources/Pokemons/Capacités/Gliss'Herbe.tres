@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://bdr3micxm3rj"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_hsqjh"]
+[ext_resource type="Script" uid="uid://b7x7h1hlkiq6h" path="res://Scripts/ActionCapacite/ActionPrioriteChamp.gd" id="2_0at3y"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_ylrpj"]
+
+[sub_resource type="Resource" id="Resource_v4dka"]
+script = ExtResource("2_0at3y")
+moment = 3
+metadata/_custom_type_script = "uid://b7x7h1hlkiq6h"
+
+[resource]
+script = ExtResource("2_ylrpj")
+nom = "Gliss'Herbe"
+type = 3
+description = "Le lanceur attaque l'ennemi en glissant sur le terrain. Frappe toujours en priorité si un Champ Herbu est actif."
+puissance = 70
+actions_speciales = Array[ExtResource("1_hsqjh")]([SubResource("Resource_v4dka")])
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

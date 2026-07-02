@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://caeddpbqx5v6x"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_i6jdv"]
+[ext_resource type="Script" uid="uid://b7bn5u4pubttw" path="res://Scripts/ActionCapacite/ActionChargeBoost.gd" id="2_cwl77"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_rxtmv"]
+[ext_resource type="Script" uid="uid://bk6s1yy3nhtqm" path="res://Scripts/ModifStat.gd" id="3_6m70x"]
+
+[sub_resource type="Resource" id="Resource_hhi1w"]
+script = ExtResource("3_6m70x")
+statistique = 1
+metadata/_custom_type_script = "uid://bk6s1yy3nhtqm"
+
+[sub_resource type="Resource" id="Resource_ibddy"]
+script = ExtResource("2_cwl77")
+stats_a_booster = Array[ExtResource("3_6m70x")]([SubResource("Resource_hhi1w")])
+metadata/_custom_type_script = "uid://b7bn5u4pubttw"
+
+[resource]
+script = ExtResource("2_rxtmv")
+nom = "Coud'Krâne"
+description = "Le lanceur baisse la tête pendant un court instant pour augmenter sa Défense, puis percute sa cible. L'attaque prend un certain temps à se déclencher."
+actions_speciales = Array[ExtResource("1_i6jdv")]([SubResource("Resource_ibddy")])
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

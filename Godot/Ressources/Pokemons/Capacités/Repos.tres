@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://cg1kubex1jm8s"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_3hqtl"]
+[ext_resource type="Script" uid="uid://ccwek83m6ga3h" path="res://Scripts/ActionCapacite/ActionRepos.gd" id="2_gpcav"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_okuhq"]
+
+[sub_resource type="Resource" id="Resource_pyw4n"]
+script = ExtResource("2_gpcav")
+metadata/_custom_type_script = "uid://ccwek83m6ga3h"
+
+[resource]
+script = ExtResource("2_okuhq")
+nom = "Repos"
+type = 10
+description = "Le lanceur regagne tous ses PV et ses altérations de statut sont soignées, puis il dort pendant deux tours."
+puissance = 0
+precision = 0
+pp_base = 5
+cible = 3
+actions_speciales = Array[ExtResource("1_3hqtl")]([SubResource("Resource_pyw4n")])
+fait_contact = false
+affecte_par_abri = false
+affecte_par_saisie = true
+affecte_par_poudre_claire = false
+compatible_avec_roche_royale = false
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

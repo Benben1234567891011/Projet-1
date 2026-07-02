@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://bda28iglo0las"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_nb3p6"]
+[ext_resource type="Script" uid="uid://c8qbxuawsh44k" path="res://Scripts/ActionCapacite/ActionPrecisionMeteo.gd" id="2_necve"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_s3tws"]
+[ext_resource type="Script" uid="uid://dao2vrdt2kxea" path="res://Scripts/ProbabiliteStatut.gd" id="3_77id6"]
+[ext_resource type="Script" uid="uid://b5awuotgatbwm" path="res://Scripts/ActionCapacite/ActionStatutAleatoires.gd" id="4_tof34"]
+
+[sub_resource type="Resource" id="Resource_sgoad"]
+script = ExtResource("2_necve")
+moment = 3
+metadata/_custom_type_script = "uid://c8qbxuawsh44k"
+
+[sub_resource type="Resource" id="Resource_dgg6n"]
+script = ExtResource("3_77id6")
+statut = 6
+metadata/_custom_type_script = "uid://dao2vrdt2kxea"
+
+[sub_resource type="Resource" id="Resource_ioemu"]
+script = ExtResource("4_tof34")
+liste_statuts = Array[ExtResource("3_77id6")]([SubResource("Resource_dgg6n")])
+metadata/_custom_type_script = "uid://b5awuotgatbwm"
+
+[resource]
+script = ExtResource("2_s3tws")
+nom = "Blizzard"
+type = 5
+description = "Une violente tempête de neige s'abat sur l'ennemi. Peut aussi le geler."
+categorie = 1
+puissance = 120
+precision = 90
+pp_base = 5
+actions_speciales = Array[ExtResource("1_nb3p6")]([SubResource("Resource_sgoad"), SubResource("Resource_ioemu")])
+fait_contact = false
+compatible_avec_roche_royale = false
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

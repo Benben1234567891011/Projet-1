@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://trft2qwfyhay"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_m4w6i"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_70f08"]
+[ext_resource type="Script" uid="uid://dao2vrdt2kxea" path="res://Scripts/ProbabiliteStatut.gd" id="2_mo101"]
+[ext_resource type="Script" uid="uid://b5awuotgatbwm" path="res://Scripts/ActionCapacite/ActionStatutAleatoires.gd" id="3_jhklv"]
+
+[sub_resource type="Resource" id="Resource_5ucvp"]
+script = ExtResource("2_mo101")
+statut = 4
+metadata/_custom_type_script = "uid://dao2vrdt2kxea"
+
+[sub_resource type="Resource" id="Resource_ftakj"]
+script = ExtResource("2_mo101")
+statut = 6
+metadata/_custom_type_script = "uid://dao2vrdt2kxea"
+
+[sub_resource type="Resource" id="Resource_jqspg"]
+script = ExtResource("2_mo101")
+statut = 3
+metadata/_custom_type_script = "uid://dao2vrdt2kxea"
+
+[sub_resource type="Resource" id="Resource_vwr4w"]
+script = ExtResource("3_jhklv")
+liste_statuts = Array[ExtResource("2_mo101")]([SubResource("Resource_5ucvp"), SubResource("Resource_ftakj"), SubResource("Resource_jqspg")])
+metadata/_custom_type_script = "uid://b5awuotgatbwm"
+
+[resource]
+script = ExtResource("2_70f08")
+nom = "Triplattaque"
+description = "Le lanceur envoie trois boules d'énergie simultanément. Peut aussi paralyser, brûler ou geler l'ennemi."
+categorie = 1
+puissance = 80
+pp_base = 10
+actions_speciales = Array[ExtResource("1_m4w6i")]([SubResource("Resource_vwr4w")])
+fait_contact = false
+compatible_avec_roche_royale = false
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

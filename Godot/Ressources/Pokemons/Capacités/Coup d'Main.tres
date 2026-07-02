@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://mpqjrq01tcng"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_3sk4f"]
+[ext_resource type="Script" uid="uid://xqeo6d60x06f" path="res://Scripts/ActionCapacite/ActionCoupDMain.gd" id="2_ew1n7"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_q24wl"]
+
+[sub_resource type="Resource" id="Resource_kyrft"]
+script = ExtResource("2_ew1n7")
+metadata/_custom_type_script = "uid://xqeo6d60x06f"
+
+[resource]
+script = ExtResource("2_q24wl")
+nom = "Coup d'Main"
+description = "Le lanceur donne un coup de main à son allié, qui voit la puissance de ses capacités augmenter."
+categorie = 2
+puissance = 0
+precision = 0
+priorite = 5
+cible = 4
+actions_speciales = Array[ExtResource("1_3sk4f")]([SubResource("Resource_kyrft")])
+fait_contact = false
+affecte_par_abri = false
+affecte_par_poudre_claire = false
+compatible_avec_roche_royale = false
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://btriarqqw83vm"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_g73ag"]
+[ext_resource type="Script" uid="uid://dao2vrdt2kxea" path="res://Scripts/ProbabiliteStatut.gd" id="2_1qcci"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_4agyi"]
+[ext_resource type="Script" uid="uid://b5awuotgatbwm" path="res://Scripts/ActionCapacite/ActionStatutAleatoires.gd" id="3_2qvnl"]
+
+[sub_resource type="Resource" id="Resource_bghna"]
+script = ExtResource("2_1qcci")
+statut = 4
+chance = 30.0
+metadata/_custom_type_script = "uid://dao2vrdt2kxea"
+
+[sub_resource type="Resource" id="Resource_tfyh5"]
+script = ExtResource("3_2qvnl")
+liste_statuts = Array[ExtResource("2_1qcci")]([SubResource("Resource_bghna")])
+metadata/_custom_type_script = "uid://b5awuotgatbwm"
+
+[resource]
+script = ExtResource("2_4agyi")
+nom = "Ébullilave"
+type = 1
+description = "Des boules de feu s'abattent sur tous les Pokémon autour du lanceur. Peut aussi les brûler."
+categorie = 1
+puissance = 80
+pp_base = 15
+cible = 9
+actions_speciales = Array[ExtResource("1_g73ag")]([SubResource("Resource_tfyh5")])
+fait_contact = false
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

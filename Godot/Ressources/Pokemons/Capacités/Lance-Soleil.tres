@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://bh8q2a1hf1whk"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_y6ctq"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_dxsdl"]
+[ext_resource type="Script" uid="uid://b7pjd16yvpwjb" path="res://Scripts/ActionCapacite/ActionChargeMeteo.gd" id="2_kxmk7"]
+
+[sub_resource type="Resource" id="Resource_no46c"]
+script = ExtResource("2_kxmk7")
+metadata/_custom_type_script = "uid://b7pjd16yvpwjb"
+
+[resource]
+script = ExtResource("2_dxsdl")
+nom = "Lance-Soleil"
+type = 3
+description = "Le lanceur absorbe une grande quantité de lumière, puis envoie un puissant rayon. L'attaque prend un certain temps à se déclencher."
+categorie = 1
+puissance = 200
+pp_base = 10
+actions_speciales = Array[ExtResource("1_y6ctq")]([SubResource("Resource_no46c")])
+fait_contact = false
+metadata/_custom_type_script = "uid://of4ywksbb4eo"
