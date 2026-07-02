@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://cjkdl36tl6w64"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_4ky37"]
+[ext_resource type="Script" uid="uid://ytyj8gtn3c0m" path="res://Scripts/ActionCapacite/ActionPoudre.gd" id="2_cjgk5"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_vg7ld"]
+
+[sub_resource type="Resource" id="Resource_fsswb"]
+script = ExtResource("2_cjgk5")
+types_immunise = Array[int]([3, 16, 7])
+statut_a_infliger = 1
+metadata/_custom_type_script = "uid://ytyj8gtn3c0m"
+
+[resource]
+script = ExtResource("2_vg7ld")
+nom = "Poudre Toxik"
+type = 7
+description = "Le lanceur répand une poudre toxique qui empoisonne la cible."
+categorie = 2
+puissance = 0
+precision = 75
+pp_base = 35
+actions_speciales = Array[ExtResource("1_4ky37")]([SubResource("Resource_fsswb")])
+fait_contact = false
+renvoyable_par_magik = true
+compatible_avec_roche_royale = false
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

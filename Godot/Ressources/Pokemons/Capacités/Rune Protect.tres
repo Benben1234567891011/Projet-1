@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://biaoblfuiuklo"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_jaje2"]
+[ext_resource type="Script" uid="uid://cpdkjcjs8jdr7" path="res://Scripts/ActionCapacite/ActionRuneProtect.gd" id="2_4dari"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_ud0wt"]
+
+[sub_resource type="Resource" id="Resource_48nex"]
+script = ExtResource("2_4dari")
+metadata/_custom_type_script = "uid://cpdkjcjs8jdr7"
+
+[resource]
+script = ExtResource("2_ud0wt")
+nom = "Rune Protect"
+description = "Crée un champ protecteur qui empêche toutes les altérations de statut pendant un certain temps. L'effet persiste même si le lanceur est remplacé."
+categorie = 2
+puissance = 0
+precision = 0
+pp_base = 25
+cible = 5
+actions_speciales = Array[ExtResource("1_jaje2")]([SubResource("Resource_48nex")])
+fait_contact = false
+affecte_par_abri = false
+affecte_par_saisie = true
+affecte_par_poudre_claire = false
+compatible_avec_roche_royale = false
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

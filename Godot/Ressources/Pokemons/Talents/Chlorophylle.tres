@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="TalentData" format=3 uid="uid://icumucu4pqys"]
 
-[ext_resource type="Script" uid="uid://bbj1cydunx2ho" path="res://ActionBoostStatMeteo.gd" id="1_0nbfj"]
-[ext_resource type="Script" uid="uid://c36kvifj4epgi" path="res://ActionCombatData.gd" id="1_mti5f"]
-[ext_resource type="Script" uid="uid://m0chbs4cnih6" path="res://TalentData.gd" id="2_2h5vt"]
+[ext_resource type="Script" uid="uid://bbj1cydunx2ho" path="res://Scripts/ActionCombatData/ActionBoostStatMeteo.gd" id="1_0nbfj"]
+[ext_resource type="Script" uid="uid://c36kvifj4epgi" path="res://Scripts/ActionCombatData/ActionCombatData.gd" id="1_mti5f"]
+[ext_resource type="Script" uid="uid://m0chbs4cnih6" path="res://Scripts/TalentData.gd" id="2_2h5vt"]
 
 [sub_resource type="Resource" id="Resource_2h5vt"]
 script = ExtResource("1_0nbfj")

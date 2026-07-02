@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://c3h6jbxce7mgi"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_b7b21"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_7o1m5"]
+[ext_resource type="Script" uid="uid://c5o8jgjyb5vy2" path="res://Scripts/ActionCapacite/ActionAbri.gd" id="2_qx422"]
+
+[sub_resource type="Resource" id="Resource_wyhs8"]
+script = ExtResource("2_qx422")
+moment = 0
+metadata/_custom_type_script = "uid://c5o8jgjyb5vy2"
+
+[resource]
+script = ExtResource("2_7o1m5")
+nom = "Abri"
+description = "Le lanceur se protège de toutes les attaques. Peut échouer si utilisée plusieurs fois de suite."
+categorie = 2
+puissance = 0
+precision = 0
+pp_base = 10
+priorite = 4
+cible = 3
+actions_speciales = Array[ExtResource("1_b7b21")]([SubResource("Resource_wyhs8")])
+fait_contact = false
+affecte_par_abri = false
+affecte_par_poudre_claire = false
+compatible_avec_roche_royale = false
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

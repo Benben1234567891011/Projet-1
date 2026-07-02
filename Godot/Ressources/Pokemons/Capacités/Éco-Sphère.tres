@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://boyyfcv5h5aqb"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_ypbc1"]
+[ext_resource type="Script" uid="uid://ca0o4c63yplf0" path="res://Scripts/ActionCapacite/ActionModifStat.gd" id="2_cprul"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_jeuu8"]
+[ext_resource type="Script" uid="uid://bk6s1yy3nhtqm" path="res://Scripts/ModifStat.gd" id="3_22u3l"]
+
+[sub_resource type="Resource" id="Resource_wff4w"]
+script = ExtResource("3_22u3l")
+statistique = 3
+etages = -1
+chances = 10.0
+metadata/_custom_type_script = "uid://bk6s1yy3nhtqm"
+
+[sub_resource type="Resource" id="Resource_35flw"]
+script = ExtResource("2_cprul")
+stats = Array[ExtResource("3_22u3l")]([SubResource("Resource_wff4w")])
+metadata/_custom_type_script = "uid://ca0o4c63yplf0"
+
+[resource]
+script = ExtResource("2_jeuu8")
+nom = "Éco-Sphère"
+type = 3
+description = "Le lanceur utilise les pouvoirs de la nature pour attaquer la cible. Peut aussi baisser la Défense Spéciale de la cible."
+categorie = 1
+puissance = 90
+pp_base = 10
+actions_speciales = Array[ExtResource("1_ypbc1")]([SubResource("Resource_35flw")])
+fait_contact = false
+compatible_avec_roche_royale = false
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

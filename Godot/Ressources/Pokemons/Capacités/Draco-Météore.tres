@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://ct07to3r6ftg0"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_6eud4"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_amh63"]
+[ext_resource type="Script" uid="uid://ca0o4c63yplf0" path="res://Scripts/ActionCapacite/ActionModifStat.gd" id="2_h8dp3"]
+[ext_resource type="Script" uid="uid://bk6s1yy3nhtqm" path="res://Scripts/ModifStat.gd" id="3_yck8u"]
+
+[sub_resource type="Resource" id="Resource_nlg6d"]
+script = ExtResource("3_yck8u")
+statistique = 2
+etages = -2
+metadata/_custom_type_script = "uid://bk6s1yy3nhtqm"
+
+[sub_resource type="Resource" id="Resource_bben5"]
+script = ExtResource("2_h8dp3")
+stats = Array[ExtResource("3_yck8u")]([SubResource("Resource_nlg6d")])
+metadata/_custom_type_script = "uid://ca0o4c63yplf0"
+
+[resource]
+script = ExtResource("2_amh63")
+nom = "Draco-Météore"
+type = 14
+description = "Le lanceur invoque des comètes. Le contrecoup réduit beaucoup son Attaque Spéciale."
+categorie = 1
+puissance = 140
+precision = 90
+pp_base = 5
+actions_speciales = Array[ExtResource("1_6eud4")]([SubResource("Resource_bben5")])
+fait_contact = false
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

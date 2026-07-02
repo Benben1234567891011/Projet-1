@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://dn1pfnku0jxpl"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_rk5go"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_6mgmv"]
+
+[resource]
+script = ExtResource("2_6mgmv")
+nom = "Hydrocanon"
+type = 2
+description = "Un puissant jet d'eau est dirigé sur l'ennemi."
+categorie = 1
+puissance = 120
+precision = 85
+pp_base = 5
+fait_contact = false
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

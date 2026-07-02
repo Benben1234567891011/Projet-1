@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://f6y0nygj4jx3"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_t6mgr"]
+[ext_resource type="Script" uid="uid://bruojmieuldxo" path="res://Scripts/ActionCapacite/ActionMalediction.gd" id="2_cxrop"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_y8axv"]
+
+[sub_resource type="Resource" id="Resource_n21mu"]
+script = ExtResource("2_cxrop")
+metadata/_custom_type_script = "uid://bruojmieuldxo"
+
+[resource]
+script = ExtResource("2_y8axv")
+nom = "Malédiction"
+type = 13
+description = "Une capacité à l'effet différent selon que le lanceur est un Pokémon Spectre ou non."
+categorie = 2
+puissance = 0
+precision = 0
+pp_base = 10
+cible = 1
+actions_speciales = Array[ExtResource("1_t6mgr")]([SubResource("Resource_n21mu")])
+fait_contact = false
+affecte_par_abri = false
+affecte_par_poudre_claire = false
+compatible_avec_roche_royale = false
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

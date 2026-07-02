@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://bst4rp6qba1fj"]
+
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="1_21xb2"]
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_m7yll"]
+[ext_resource type="Script" uid="uid://ca0o4c63yplf0" path="res://Scripts/ActionCapacite/ActionModifStat.gd" id="2_hqpn3"]
+[ext_resource type="Script" uid="uid://bk6s1yy3nhtqm" path="res://Scripts/ModifStat.gd" id="3_owwoy"]
+
+[sub_resource type="Resource" id="Resource_5arqa"]
+script = ExtResource("3_owwoy")
+etages = -1
+metadata/_custom_type_script = "uid://bk6s1yy3nhtqm"
+
+[sub_resource type="Resource" id="Resource_3tw2k"]
+script = ExtResource("2_hqpn3")
+stats = Array[ExtResource("3_owwoy")]([SubResource("Resource_5arqa")])
+metadata/_custom_type_script = "uid://ca0o4c63yplf0"
+
+[resource]
+script = ExtResource("1_21xb2")
+nom = "Rugissement"
+categorie = 2
+puissance = 0
+pp_base = 40
+cible = 2
+actions_speciales = Array[ExtResource("1_m7yll")]([SubResource("Resource_3tw2k")])
+fait_contact = false
+renvoyable_par_magik = true
+compatible_avec_roche_royale = false
+capacite_sonore = true
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

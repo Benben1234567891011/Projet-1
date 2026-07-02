@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://yisefb1w56ah"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_pgdox"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_pp2b5"]
+
+[resource]
+script = ExtResource("2_pp2b5")
+nom = "Giga-Sangsue"
+type = 3
+description = "Une attaque qui permet d'absorber les nutriments de la cible et de convertir une partie des dégâts infligés en PV pour le lanceur."
+categorie = 1
+puissance = 75
+pp_base = 10
+fait_contact = false
+compatible_avec_roche_royale = false
+ratio_drain = 0.5
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

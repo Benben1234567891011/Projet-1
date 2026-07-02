@@ -144,7 +144,7 @@ func get_quantite_objet(resource_objet: ItemData) -> int:
 	return 0
 
 # ======================================================
-# --- METHODES OBJETS ---
+# --- METHODES ARGENT ---
 # ======================================================
 func ajouter_argent(montant: int) -> void:
 	if personnage_actif:
@@ -166,6 +166,11 @@ func retirer_argent(montant: int) -> bool:
 func get_quantite_argent() -> int:
 	if not personnage_actif: return false
 	return personnage_actif.argent
+
+# ======================================================
+# --- METHODES POKEMONS ---
+# ======================================================
+
 
 # Cette fonction va décider quelle est la meilleure liste de personnages
 func synchroniser_les_listes(liste_cloud_json: Array):

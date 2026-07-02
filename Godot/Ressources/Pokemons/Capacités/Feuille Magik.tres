@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://cpa60d4ta5rl6"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_7vl0c"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_i0wky"]
+
+[resource]
+script = ExtResource("2_i0wky")
+nom = "Feuille Magik"
+type = 3
+description = "Le lanceur disperse d'étranges feuilles qui poursuivent l'ennemi. N'échoue jamais."
+categorie = 1
+puissance = 60
+precision = 0
+fait_contact = false
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

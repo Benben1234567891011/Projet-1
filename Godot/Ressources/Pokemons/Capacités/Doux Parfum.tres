@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://bihh71j84jnb5"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_tcn01"]
+[ext_resource type="Script" uid="uid://ca0o4c63yplf0" path="res://Scripts/ActionCapacite/ActionModifStat.gd" id="2_htufe"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_pnqff"]
+[ext_resource type="Script" uid="uid://bk6s1yy3nhtqm" path="res://Scripts/ModifStat.gd" id="3_p3vew"]
+
+[sub_resource type="Resource" id="Resource_4lnkf"]
+script = ExtResource("3_p3vew")
+statistique = 5
+etages = -2
+metadata/_custom_type_script = "uid://bk6s1yy3nhtqm"
+
+[sub_resource type="Resource" id="Resource_0txlj"]
+script = ExtResource("2_htufe")
+stats = Array[ExtResource("3_p3vew")]([SubResource("Resource_4lnkf")])
+metadata/_custom_type_script = "uid://ca0o4c63yplf0"
+
+[resource]
+script = ExtResource("2_pnqff")
+nom = "Doux Parfum"
+description = "Réduit beaucoup l'Esquive de l'ennemi. Lorsqu'elle est utilisée dans des lieux comme les hautes herbes, cette capacité attire aussi les Pokémon sauvages."
+categorie = 2
+puissance = 0
+cible = 2
+actions_speciales = Array[ExtResource("1_tcn01")]([SubResource("Resource_0txlj")])
+fait_contact = false
+renvoyable_par_magik = true
+compatible_avec_roche_royale = false
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

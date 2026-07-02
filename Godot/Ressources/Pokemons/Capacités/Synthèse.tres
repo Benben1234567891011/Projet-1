@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://whspdsxacw6i"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_najws"]
+[ext_resource type="Script" uid="uid://7tlasqsqicpu" path="res://Scripts/ActionCapacite/ActionSoinMeteo.gd" id="2_2e6cm"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_cn8ym"]
+
+[sub_resource type="Resource" id="Resource_0qfbd"]
+script = ExtResource("2_2e6cm")
+metadata/_custom_type_script = "uid://7tlasqsqicpu"
+
+[resource]
+script = ExtResource("2_cn8ym")
+nom = "Synthèse"
+type = 3
+description = "Un soin qui restaure des PV au lanceur. Son efficacité varie en fonction de la météo."
+categorie = 2
+puissance = 0
+precision = 0
+pp_base = 5
+cible = 3
+actions_speciales = Array[ExtResource("1_najws")]([SubResource("Resource_0qfbd")])
+fait_contact = false
+affecte_par_abri = false
+affecte_par_saisie = true
+affecte_par_poudre_claire = false
+compatible_avec_roche_royale = false
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://c51bn7k5pwukq"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_1dom5"]
+[ext_resource type="Script" uid="uid://dpy4vfnyqpj1d" path="res://Scripts/ActionCapacite/ActionVampigraine.gd" id="2_i2ame"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_vltcw"]
+
+[sub_resource type="Resource" id="Resource_of37y"]
+script = ExtResource("2_i2ame")
+metadata/_custom_type_script = "uid://dpy4vfnyqpj1d"
+
+[resource]
+script = ExtResource("2_vltcw")
+nom = "Vampigraine"
+type = 3
+description = "Le lanceur sème une graine sur sa cible. Cette graine absorbe peu à peu des PV pour les restituer au lanceur."
+categorie = 2
+puissance = 0
+precision = 90
+pp_base = 10
+actions_speciales = Array[ExtResource("1_1dom5")]([SubResource("Resource_of37y")])
+fait_contact = false
+renvoyable_par_magik = true
+compatible_avec_roche_royale = false
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

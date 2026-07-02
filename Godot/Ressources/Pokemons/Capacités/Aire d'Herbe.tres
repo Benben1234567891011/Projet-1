@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://c7vmd48gy7r2v"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_adpr2"]
+[ext_resource type="Script" uid="uid://biuswpwuxb8vl" path="res://Scripts/ActionCapacite/ActionAire.gd" id="2_jmhht"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_trmr2"]
+
+[sub_resource type="Resource" id="Resource_lfqp6"]
+script = ExtResource("2_jmhht")
+moment = 0
+metadata/_custom_type_script = "uid://biuswpwuxb8vl"
+
+[resource]
+script = ExtResource("2_trmr2")
+nom = "Aire d'Herbe"
+description = "Une masse végétale s'abat sur l'ennemi. En l'utilisant avec Aire d'Eau, l'effet augmente et un marécage apparaît."
+categorie = 1
+puissance = 80
+pp_base = 10
+cible = 1
+actions_speciales = Array[ExtResource("1_adpr2")]([SubResource("Resource_lfqp6")])
+fait_contact = false
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

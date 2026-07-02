@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TalentData" format=3 uid="uid://csnh363e7m8wv"]
+
+[ext_resource type="Script" uid="uid://c36kvifj4epgi" path="res://Scripts/ActionCombatData/ActionCombatData.gd" id="1_g548j"]
+[ext_resource type="Script" uid="uid://ciwdvybxior7y" path="res://Scripts/ActionCombatData/ActionEmpecheStatut.gd" id="2_evmf7"]
+[ext_resource type="Script" uid="uid://m0chbs4cnih6" path="res://Scripts/TalentData.gd" id="2_ncn4x"]
+
+[sub_resource type="Resource" id="Resource_rlxk5"]
+script = ExtResource("2_evmf7")
+metadata/_custom_type_script = "uid://ciwdvybxior7y"
+
+[resource]
+script = ExtResource("2_ncn4x")
+nom = "Insomnia"
+description = "Le Pokémon est incapable de dormir."
+declencheur = 4
+effets = Array[ExtResource("1_g548j")]([SubResource("Resource_rlxk5")])
+metadata/_custom_type_script = "uid://m0chbs4cnih6"

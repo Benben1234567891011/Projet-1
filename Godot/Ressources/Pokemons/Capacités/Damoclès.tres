@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://cs7nhcye6xghf"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_c6j21"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_kcngq"]
+
+[resource]
+script = ExtResource("2_kcngq")
+nom = "Damoclès"
+description = "Une charge dangereuse et imprudente. Blesse aussi gravement le lanceur."
+puissance = 120
+pp_base = 15
+ratio_recul = 0.33
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://d2jxy2iq3ojtr"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_8fvlu"]
+[ext_resource type="Resource" uid="uid://trft2qwfyhay" path="res://Ressources/Pokemons/Capacités/Triplattaque.tres" id="2_jkoxk"]
+[ext_resource type="Script" uid="uid://dregcqes1fk3s" path="res://Scripts/ActionCapacite/ActionForceNature.gd" id="2_ux6k4"]
+[ext_resource type="Resource" uid="uid://cwfvjl603218y" path="res://Ressources/Pokemons/Capacités/Pouvoir Lunaire.tres" id="2_whwvu"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_wjhxc"]
+[ext_resource type="Resource" uid="uid://coiwdqsbx5ml7" path="res://Ressources/Pokemons/Capacités/Rayon Gemme.tres" id="3_jkoxk"]
+[ext_resource type="Resource" uid="uid://d37s65mt0br63" path="res://Ressources/Pokemons/Capacités/Tonnerre.tres" id="3_n6slp"]
+[ext_resource type="Resource" uid="uid://bdr2421ryjwhk" path="res://Ressources/Pokemons/Capacités/Laser Glace.tres" id="4_6hnkm"]
+[ext_resource type="Resource" uid="uid://5derxlobjuno" path="res://Ressources/Pokemons/Capacités/Psyko.tres" id="4_lor70"]
+[ext_resource type="Resource" uid="uid://boyyfcv5h5aqb" path="res://Ressources/Pokemons/Capacités/Éco-Sphère.tres" id="5_ptrgq"]
+[ext_resource type="Resource" uid="uid://bda28iglo0las" path="res://Ressources/Pokemons/Capacités/Blizzard.tres" id="6_aldg6"]
+[ext_resource type="Resource" uid="uid://dn1pfnku0jxpl" path="res://Ressources/Pokemons/Capacités/Hydrocanon.tres" id="7_jxpjn"]
+[ext_resource type="Resource" uid="uid://btriarqqw83vm" path="res://Ressources/Pokemons/Capacités/Ébullilave.tres" id="8_3kmw8"]
+[ext_resource type="Resource" uid="uid://sotacu3dfto4" path="res://Ressources/Pokemons/Capacités/Telluriforce.tres" id="9_a2gvn"]
+[ext_resource type="Resource" uid="uid://ci73all2v4eqj" path="res://Ressources/Pokemons/Capacités/Choc Psy.tres" id="10_80eji"]
+[ext_resource type="Resource" uid="uid://ct07to3r6ftg0" path="res://Ressources/Pokemons/Capacités/Draco-Météore.tres" id="11_hnemn"]
+
+[sub_resource type="Resource" id="Resource_wjhxc"]
+script = ExtResource("2_ux6k4")
+mapping_environnements = {
+"BATIMENTS_CHEMINS_DES_VILLES": ExtResource("2_jkoxk"),
+"GROTTES": ExtResource("3_jkoxk"),
+"GROTTES_ENNEIGEES_GLACEES": ExtResource("4_6hnkm"),
+"HAUTES_HERBES_FLEURS_ROUTE": ExtResource("5_ptrgq"),
+"HAUTE_ATMOSPHERE": ExtResource("11_hnemn"),
+"NEIGE": ExtResource("6_aldg6"),
+"OCEAN_GROTTES_DE_LA_PLAGE": ExtResource("7_jxpjn"),
+"PARC_VOLCANIQUE": ExtResource("8_3kmw8"),
+"STEPPES": ExtResource("9_a2gvn"),
+"ULTRA-DIMENSION": ExtResource("10_80eji")
+}
+mapping_champs = {
+"CHAMP_BRUMEUX": ExtResource("2_whwvu"),
+"CHAMP_ELECTRIFIE": ExtResource("3_n6slp"),
+"CHAMP_HERBU": ExtResource("5_ptrgq"),
+"CHAMP_PSYCHIQUE": ExtResource("4_lor70")
+}
+metadata/_custom_type_script = "uid://dregcqes1fk3s"
+
+[resource]
+script = ExtResource("2_wjhxc")
+nom = "Force Nature"
+description = "Une attaque qui tire sa force de la nature. Son type varie selon le terrain."
+puissance = 0
+precision = 0
+actions_speciales = Array[ExtResource("1_8fvlu")]([SubResource("Resource_wjhxc")])
+fait_contact = false
+affecte_par_abri = false
+affecte_par_poudre_claire = false
+compatible_avec_roche_royale = false
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

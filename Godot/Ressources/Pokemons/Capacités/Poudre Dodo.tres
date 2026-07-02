@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://d1bd3m1cxbsos"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_xt62e"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_4siku"]
+[ext_resource type="Script" uid="uid://ytyj8gtn3c0m" path="res://Scripts/ActionCapacite/ActionPoudre.gd" id="2_vedng"]
+
+[sub_resource type="Resource" id="Resource_q7qih"]
+script = ExtResource("2_vedng")
+metadata/_custom_type_script = "uid://ytyj8gtn3c0m"
+
+[resource]
+script = ExtResource("2_4siku")
+nom = "Poudre Dodo"
+type = 3
+description = "Le lanceur répand une poudre soporifique qui plonge la cible dans un état de somnolence."
+categorie = 2
+puissance = 0
+precision = 75
+pp_base = 15
+actions_speciales = Array[ExtResource("1_xt62e")]([SubResource("Resource_q7qih")])
+fait_contact = false
+renvoyable_par_magik = true
+compatible_avec_roche_royale = false
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

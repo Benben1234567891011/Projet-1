@@ -1,11 +1,9 @@
-[gd_resource type="TileSet" load_steps=6 format=3 uid="uid://bh8ary61i7ocd"]
+[gd_resource type="TileSet" format=3 uid="uid://bh8ary61i7ocd"]
 
 [ext_resource type="Texture2D" uid="uid://3l41cgx1i4fg" path="res://Asset/basic.png" id="1_7jcuo"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_xfpfc"]
 tile_data = PackedInt32Array(0, 262145, 1)
-
-[sub_resource type="TileMapPattern" id="TileMapPattern_pvmrl"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_thiqq"]
 tile_data = PackedInt32Array(0, 393216, 0, 131072, 262144, 1)
@@ -22,5 +20,4 @@ texture_region_size = Vector2i(32, 32)
 tile_size = Vector2i(32, 32)
 sources/0 = SubResource("TileSetAtlasSource_lubil")
 pattern_0 = SubResource("TileMapPattern_xfpfc")
-pattern_1 = SubResource("TileMapPattern_pvmrl")
-pattern_2 = SubResource("TileMapPattern_thiqq")
+pattern_1 = SubResource("TileMapPattern_thiqq")

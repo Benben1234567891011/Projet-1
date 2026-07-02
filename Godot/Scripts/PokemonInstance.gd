@@ -1,0 +1,240 @@
+extends Resource
+class_name PokemonInstance
+
+# ======================================================
+# --- ENUMS ---
+# ======================================================
+enum Genre {
+	ASEXUE,
+	MALE,
+	FEMELLE
+}
+
+# ======================================================
+# --- DONNÉES D'IDENTITÉ ---
+# ======================================================
+@export_group("Identité")
+@export var id_unique: String = ""
+@export var espece: PokemonEspece
+@export var nom_personnalise: String = ""
+@export var genre: Genre = Genre.ASEXUE
+@export var est_shiny: bool = false
+@export var nature: NatureData
+@export var talent_naturel: TalentData
+@export var dresseur_d_origine: String = ""
+
+# ======================================================
+# --- PROGRESSION ---
+# ======================================================
+@export_group("Progression")
+@export var niveau: int = 5:
+	set(v):
+		niveau = clamp(v, 1, 100)
+		calculer_stats()
+@export var xp_actuelle: int = 0
+
+# ======================================================
+# --- STATISTIQUES (IV / EV) ---
+# ======================================================
+@export_group("iV (Potentiel)")
+@export_range(0, 31) var iv_pv: int = 0
+@export_range(0, 31) var iv_atq: int = 0
+@export_range(0, 31) var iv_def: int = 0
+@export_range(0, 31) var iv_atq_spe: int = 0
+@export_range(0, 31) var iv_def_spe: int = 0
+@export_range(0, 31) var iv_vit: int = 0
+
+@export_group("EV (Entrainement)")
+@export_range(0, 252) var ev_pv: int = 0
+@export_range(0, 252) var ev_atq: int = 0
+@export_range(0, 252) var ev_def: int = 0
+@export_range(0, 252) var ev_atq_spe: int = 0
+@export_range(0, 252) var ev_def_spe: int = 0
+@export_range(0, 252) var ev_vit: int = 0
+
+var stats_max: Dictionary = {"pv": 10, "atq": 10, "def": 10, "atq_spe": 10, "def_spe": 10, "vit": 10}
+
+# ======================================================
+# --- ÉTAT DE SANTÉ ET COMBAT ---
+# ======================================================
+@export_group("Etat actuel")
+@export var pv_actuels: int = 10
+@export var statut: CapaciteData.StatutMajeur = CapaciteData.StatutMajeur.AUCUN
+@export var nb_tours_statut: int = 0
+@export var objet_tenu: ItemData
+@export var capacites: Array[Dictionary] = []
+
+# ======================================================
+# --- VARIABLES DE COMBAT (Temporaires) ---
+# ======================================================
+var talent_combat: TalentData
+var statuts_volatils: Dictionary = {}
+var etages_stats: Dictionary = {"atq": 0, "def": 0, "atq_spe": 0, "def_spe": 0, "vit": 0, "precision": 0, "esquive": 0}
+var est_apeure: bool = false
+var est_sous_abri: bool = false
+var compteur_succes_abri: int = 0
+var statut_combat_charge: bool = false
+var tours_bloque: int = 0
+var est_ko: bool = false
+var est_sur_le_terrain: bool = false
+var emplacement_index: int = 0
+
+# ======================================================
+# --- LOGIQUE DE CRÉATION (NAISSANCE) ---
+# ======================================================
+func generer_nouveau(p_espece: PokemonEspece, p_niveau: int):
+	espece = p_espece
+	niveau = p_niveau
+	dresseur_d_origine = Global.personnage_actif.nom if Global.personnage_actif else "Joueur"
+	# 1. Génération de l'ID unique (Timestamp + Random)
+	id_unique = str(Time.get_unix_time_from_system()) + "_" + str(randi() % 999999)
+	# 2. Tirage Shiny (1 chance sur 1000)
+	est_shiny = (randi() % 1000 == 0)
+	# 3. Tirage des IV (0 à 31)
+	iv_pv = randi() % 32
+	iv_atq = randi() % 32
+	iv_def = randi() % 32
+	iv_atq_spe = randi() % 32
+	iv_def_spe = randi() % 32
+	iv_vit = randi() % 32
+	# 4. Tirage du Genre selon le ratio de l'espèce
+	if espece.ratio_male == -1:
+		genre = Genre.ASEXUE
+	elif randf_range(0, 100) <= espece.ratio_male:
+		genre = Genre.MALE
+	else:
+		genre = Genre.FEMELLE
+	# 5. Calcul initial
+	calculer_stats()
+	pv_actuels = stats_max["pv"]
+
+# ======================================================
+# --- LOGIQUE DE CALCUL (FORMULES OFFICIELLES) ---
+# ======================================================
+func calculer_stats():
+	if not espece or not nature: return
+	var b_pv = espece.pv_base
+	var iv_p = iv_pv
+	var ev_p = ev_pv
+	var ancien_max = stats_max["pv"]
+	stats_max["pv"] = floor(((2 * b_pv + iv_p + floor(ev_p / 4.0)) * niveau) / 100.0) + niveau + 10
+	if ancien_max > 0:
+		pv_actuels += (stats_max["pv"] - ancien_max)
+	else:
+		pv_actuels = stats_max["pv"]
+	var stats_noms = ["atq", "def", "atq_spe", "def_spe", "vit"]
+	for s in stats_noms:
+		var base = espece.get_stat_base(s)
+		var iv_val = get("iv_" + s)
+		var ev_val = get("ev_" + s)
+		var val = floor((floor((2 * base + iv_val + floor(ev_val / 4.0)) * niveau) / 100.0) + 5)
+		var enum_stat = _get_enum_from_string(s)
+		val = floor(val * nature.get_multiplicateur(enum_stat))
+		stats_max[s] = int(val)
+
+# ======================================================
+# --- UTILITAIRES ---
+# ======================================================
+func modifier_etage_stat(stat_type: ModifStat.Stat, montant: int):
+	var s_key = _get_string_from_enum(stat_type)
+	if etages_stats.has(s_key):
+		etages_stats[s_key] = clampi(etages_stats[s_key] + montant, -6, 6)
+
+func reset_de_fin_de_tour():
+	if statuts_volatils.has("coup_d_main"):
+		statuts_volatils.erase("coup_d_main")
+	est_apeure = false
+	est_sous_abri = false
+
+func reset_combat():
+	est_sur_le_terrain = false
+	etages_stats = {"atq": 0, "def": 0, "atq_spe": 0, "def_spe": 0, "vit": 0, "precision": 0, "esquive": 0}
+	statuts_volatils.clear()
+	est_apeure = false
+	est_sous_abri = false
+	compteur_succes_abri = 0
+	statut_combat_charge = false
+	tours_bloque = 0
+
+func est_au_sol() -> bool:
+	if statuts_volatils.has("racines"):
+		return true
+	for t in espece.types:
+		if t == PokemonEspece.PokemonType.VOL:
+			return false
+	if talent_combat and talent_combat.nom == "Lévitation":
+		return false
+	return true
+
+func _get_enum_from_string(s: String) -> ModifStat.Stat:
+	match s:
+		"atq": return ModifStat.Stat.ATTAQUE
+		"def": return ModifStat.Stat.DEFENSE
+		"atq_spe": return ModifStat.Stat.ATTAQUE_SPE
+		"def_spe": return ModifStat.Stat.DEFENSE_SPE
+		"vit": return ModifStat.Stat.VITESSE
+	return ModifStat.Stat.PRECISION
+
+func _get_string_from_enum(e: ModifStat.Stat) -> String:
+	match e:
+		ModifStat.Stat.ATTAQUE: return "atq"
+		ModifStat.Stat.DEFENSE: return "def"
+		ModifStat.Stat.ATTAQUE_SPE: return "atq_spe"
+		ModifStat.Stat.DEFENSE_SPE: return "def_spe"
+		ModifStat.Stat.VITESSE: return "vit"
+	return ""
+var nom: String:
+	get:
+		if nom_personnalise != "": return nom_personnalise
+		return espece.nom if espece else "Pokémon"
+
+func to_dict() -> Dictionary:
+	var dict_iv: Dictionary = {"iv_pv": iv_pv, "iv_atq": iv_atq, "iv_def": iv_def, "iv_atq_spe": iv_atq_spe, "iv_def_spe": iv_def_spe, "iv_vit": iv_vit}
+	var dict_ev: Dictionary = {"ev_pv": ev_pv, "ev_atq": ev_atq, "ev_def": ev_def, "ev_atq_spe": ev_atq_spe, "ev_def_spe": ev_def_spe, "ev_vit": ev_vit}
+	return {
+		"id_unique": id_unique,
+		"espece_path": espece.resource_path,
+		"nom_personnalise": nom_personnalise,
+		"genre": genre,
+		"est_shiny": est_shiny,
+		"nature_path": nature.resource_path if nature else "",
+		"talent_path": talent_naturel.resource_path if talent_naturel else "",
+		"xp_actuelle": xp_actuelle,
+		"statut": statut,
+		"nb_tours_statut": nb_tours_statut,
+		"iv": dict_iv,
+		"ev": dict_ev,
+		"capacites": capacites
+	}
+
+static func from_dict(d: Dictionary) -> PokemonInstance:
+	var p = PokemonInstance.new()
+	p.id_unique = d.get("id_unique", "")
+	p.espece = d.get("espece_path", "")
+	p.nom_personnalise = d.get("nom_personnalise", "")
+	p.genre = d.get("genre", 0)
+	p.est_shiny = d.get("est_shiny", false)
+	if d.get("nature_path", "") != "":
+		p.nature = load(d["nature_path"])
+	p.niveau = d.get("niveau", 5)
+	p.xp_actuelle = d.get("xp_actuelle", 0)
+	var iv_data = d.get("iv", {})
+	p.iv_pv = iv_data[""]
+	p.iv_atq = iv_data["iv_atq"]
+	p.iv_def = iv_data["iv_def"]
+	p.iv_atq_spe = iv_data["iv_atq_spe"]
+	p.iv_def_spe = iv_data["iv_def_spe"]
+	p.iv_vit = iv_data["iv_vit"]
+	var ev_data = d.get("ev", {})
+	p.ev_pv = ev_data[""]
+	p.ev_atq = ev_data["ev_atq"]
+	p.ev_def = ev_data["ev_def"]
+	p.ev_atq_spe = ev_data["ev_atq_spe"]
+	p.ev_def_spe = ev_data["ev_def_spe"]
+	p.ev_vit = ev_data["ev_vit"]
+	p.statut = d.get("statut", 0)
+	p.nb_tours_statut = d.get("nb_tours_statut", 0)
+	p.pv_actuels = d.get("pv_actuels", 10)
+	p.capacites.assign(d.get("capacites", []))
+	p.calculer_stats()
+	return p

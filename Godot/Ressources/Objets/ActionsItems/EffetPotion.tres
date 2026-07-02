@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="EffetSoinPV" format=3 uid="uid://bpfo124if1eh5"]
 
-[ext_resource type="Script" uid="uid://blvb16j6k81ym" path="res://EffetSoin.gd" id="1_xvug7"]
+[ext_resource type="Script" uid="uid://blvb16j6k81ym" path="res://Scripts/ActionItem/EffetSoin.gd" id="1_xvug7"]
 
 [resource]
 script = ExtResource("1_xvug7")

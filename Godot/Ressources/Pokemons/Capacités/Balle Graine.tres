@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://brnsymu5yku65"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_eya6u"]
+[ext_resource type="Script" uid="uid://blhahsqn6bw4y" path="res://Scripts/ActionCapacite/ActionMultiFrappe.gd" id="2_3873m"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_t7bwm"]
+
+[sub_resource type="Resource" id="Resource_mteby"]
+script = ExtResource("2_3873m")
+metadata/_custom_type_script = "uid://blhahsqn6bw4y"
+
+[resource]
+script = ExtResource("2_t7bwm")
+nom = "Balle Graine"
+type = 3
+puissance = 25
+pp_base = 30
+actions_speciales = Array[ExtResource("1_eya6u")]([SubResource("Resource_mteby")])
+fait_contact = false
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

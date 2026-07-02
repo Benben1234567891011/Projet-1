@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://buvlwq6mjjdto"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_4rfru"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_wotwo"]
+
+[resource]
+script = ExtResource("2_wotwo")
+nom = "Tranch'Herbe"
+type = 3
+description = "Des feuilles aiguisées comme des rasoirs entaillent l'ennemi. Taux de critiques élevé."
+puissance = 55
+precision = 95
+pp_base = 25
+cible = 2
+fait_contact = false
+taux_critique_eleve = true
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

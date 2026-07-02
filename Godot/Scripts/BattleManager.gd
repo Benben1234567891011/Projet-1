@@ -1,0 +1,238 @@
+extends Node
+
+# --- ÉTATS DU COMBAT ---
+enum BattleState { START, WAITING_FOR_INPUT, ACTION_PHASE, CHECK_KO, END }
+var etat_actuel = BattleState.START
+
+# --- DONNÉES DU DUEL ---
+var camp_joueur: Array[PokemonInstance] = []
+var camp_ennemi: Array[PokemonInstance] = []
+
+var meteo_actuelle: String = "NORMAL"
+var terrain_actuel: String = "NORMAL"
+var environnement_actuel: String = "HAUTES_HERBES_FLEURS_ROUTE"
+
+var effets_camp_joueur: Dictionary = {"mur_lumiere": 0, "protection": 0, "rune_protect": 0}
+var effets_camp_ennemi: Dictionary = {"mur_lumiere": 0, "protection": 0, "rune_protect": 0}
+
+var capacites_utilisees_ce_tour: Array[String] = []
+var aires_utilisees_ce_tour: Dictionary = {}
+
+var nb_tentatives_fuite: int = 0
+
+# ======================================================
+# --- LOGIQUE DE TOUR ---
+# ======================================================
+class BattleAction:
+	var lanceur: PokemonInstance
+	var cible_principale: PokemonInstance
+	var type_action: String # "ATTAQUE", "OBJET", "SWITCH", "FUITE"
+	var ressource # CapaciteData ou ItemData
+	var priorite_finale: int = 0
+
+func lancer_le_tour(actions_choisies: Array[BattleAction]):
+	etat_actuel = BattleState.ACTION_PHASE
+	for act in actions_choisies:
+		if act.type_action == "ATTAQUE": act.priorite_finale = _calculer_prio_attaque(act)
+	actions_choisies.sort_custom(_trier_les_actions)
+	for action in actions_choisies:
+		if action.lanceur.pv_actuels <= 0: continue # [!] Sécurité KO
+		match action.type_action:
+			"FUITE": await _tenter_fuite(action.lanceur)
+			"OBJET": await _utiliser_objet_en_combat(action.lanceur, action.ressource)
+			"SWITCH": await _gerer_switch(action.lanceur, action.ressource)
+			"ATTAQUE": await _executer_attaque_complete(action.lanceur, action.cible_principale, action.ressource)
+		# 3. Vérification KO après chaque attaque
+		await _verifier_morts_sur_le_terrain()
+		if etat_actuel == BattleState.END: return
+	_traiter_fin_de_tour()
+	etat_actuel = BattleState.WAITING_FOR_INPUT
+
+# ======================================================
+# --- FONCTIONS D'ACTIONS RÉELLES ---
+# ======================================================
+func _tenter_fuite(lanceur: PokemonInstance):
+	print("🏃 ", lanceur.nom, " tente de fuir...")
+	nb_tentatives_fuite += 1
+	var v_ennemi = camp_ennemi[0].stats_max["vit"]
+	var f = floor((lanceur.stats_max["vit"] * 128) / v_ennemi) + (30 * nb_tentatives_fuite)
+	if( randi() % 256) < f:
+		print("✅ Fuite réussie !")
+		_finir_combat("FUITE")
+	else:
+		print("❌ Échec de la fuite !")
+
+func _utiliser_objet_en_combat(lanceur: PokemonInstance, item: ItemData):
+	if item:
+		print("🎒 Objet utilisé : ", item.nom)
+		var succes = item.utiliser(lanceur)
+		if not succes:
+			print("... mais cela n'a aucun effet ! ")
+
+func _gerer_switch(sortant: PokemonInstance, entrant: PokemonInstance):
+	print("🔃 ", sortant.nom, " revient ! Go ", entrant.nom, " !")
+	sortant.est_sur_le_terrain = false
+	sortant.reset_combat()
+	entrant.est_sur_le_terrain = true
+
+func _finir_combat(resultat: String):
+	print("🏁 FIN DU COMBAT : ", resultat)
+	etat_actuel = BattleState.END
+	nb_tentatives_fuite = 0
+
+# ======================================================
+# --- LE COEUR DE L'ACTION (Utilise nos briques) ---
+# ======================================================
+func _executer_attaque_complete(lanceur: PokemonInstance, cible_choisie: PokemonInstance, capacite_fixe: CapaciteData):
+	var capa = capacite_fixe.duplicate()
+	for action in capa.actions_speciales:
+		if action.moment == ActionCapacite.MomentExecution.SUR_PROPRIETES:
+			capa.type = action.modifier_type(meteo_actuelle) if action.has_method("modifier_type") else capa.type
+			capa.precision = action.modifier_precision(lanceur, cible_choisie, meteo_actuelle, capa.precision) if action.has_method("modifier_precision") else capa.precision
+			capa.priorite = action.modifier_priorite(terrain_actuel, meteo_actuelle, lanceur, cible_choisie, capa.priorite) if action.has_method("modifier_priorite") else capa.priorite
+	var liste_des_cibles: Array[PokemonInstance] = _determiner_cibles_reelles(lanceur, cible_choisie, capa)
+	if liste_des_cibles.is_empty():
+		print("💨 L'attaque échoue, il n'y a plus de cible !")
+		return
+	print("📢 ", lanceur.nom, " utilise ", capa.nom, " sur ", cible_choisie.nom, " !")
+	for action in capa.actions_speciales:
+		if action.moment == ActionCapacite.MomentExecution.AVANT_ATTAQUE:
+			var res = await action.executer_effet_special(lanceur, cible_choisie, meteo_actuelle)
+			if res == "ECHEC" or res == "CHARGER": return
+	if capa.puissance > 0:
+		for cible in liste_des_cibles:
+			if cible.est_ko: continue
+			var attaque_touche = _calculer_si_attaque_touche(lanceur, cible, capa)
+			if not attaque_touche:
+				print("💨 Cela echoue contre ", cible.nom)
+				continue
+			if cible.est_sous_abri:
+				print(cible.nom, "se protège !")
+				continue
+			var multiplicateur_de_zone = 0.75 if liste_des_cibles.size() > 1 else 1.0
+			_calculer_et_appliquer_degats(lanceur, cible, capa, multiplicateur_de_zone)
+	for action in capa.actions_speciales:
+		if action.moment == ActionCapacite.MomentExecution.APRES_ATTAQUE:
+			for cible in liste_des_cibles:
+				await action.executer_effet_special(lanceur, cible, meteo_actuelle)
+
+func _calculer_si_attaque_touche(lanceur: PokemonInstance, cible: PokemonInstance, capa: CapaciteData) -> bool:
+	if capa.precision == 0: return true
+	var cran_prec = lanceur.etages_stats["precision"]
+	var cran_esqu = cible.etages_stats["esquive"]
+	var etage_final = clampi(cran_prec - cran_esqu, -6, 6)
+	var ratios = [3.0/9.0, 3.0/8.0, 3.0/7.0, 3.0/6.0, 3.0/5.0, 3.0/4.0, 1.0, 4.0/3.0, 5.0/3.0, 6.0/3.0, 7.0/3.0, 8.0/3.0, 9.0/3.0]
+	var multiplicateur = ratios[etage_final + 6]
+	var chance = capa.precision * multiplicateur
+	return (randi() % 100) < chance
+
+# ======================================================
+# --- LOGIQUE DE CIBLAGE (Le cerveau du Multi) ---
+# ======================================================
+func _determiner_cibles_reelles(lanceur: PokemonInstance, cible_choisie: PokemonInstance, capa: CapaciteData) -> Array[PokemonInstance]:
+	var cibles: Array[PokemonInstance] = []
+	var mon_camp = camp_joueur if camp_joueur.has(lanceur) else camp_ennemi
+	var camp_adverse = camp_ennemi if mon_camp == camp_joueur else camp_joueur
+	match capa.cible:
+		CapaciteData.Cible.CIBLE_UNIQUE:
+			if not cible_choisie.est_ko: cibles.append(cible_choisie)
+		CapaciteData.Cible.CIBLE_UNIQUE_ADJACENTE:
+			if _est_adjacent(lanceur, cible_choisie) and not cible_choisie.est_ko:
+				cibles.append(cible_choisie)
+		CapaciteData.Cible.ENNEMI_ADJACENT_ALEATOIRE:
+			var potentiels = camp_adverse.filter(func(p: PokemonInstance): return _est_adjacent(lanceur, p) and not p.est_ko)
+			if not potentiels.is_empty(): cibles.append(potentiels.pick_random())
+		CapaciteData.Cible.TOUS_ENNEMI:
+			for p in camp_adverse: if not p.est_ko: cibles.append(p)
+		CapaciteData.Cible.TOUS_ENNEMIS_ADJACENTS:
+			for p in camp_adverse:
+				if _est_adjacent(lanceur, p) and not p.est_ko: cibles.append(p)
+		CapaciteData.Cible.SOI_MEME:
+			cibles.append(lanceur)
+		CapaciteData.Cible.ALLIE:
+			if cible_choisie != lanceur and mon_camp.has(cible_choisie):
+				cibles.append(cible_choisie)
+		CapaciteData.Cible.TOUS_ALLIES:
+			for p in mon_camp:
+				if not p.est_ko: cibles.append(p)
+		CapaciteData.Cible.TOUS_ADJACENTS:
+			var tout_le_monde = mon_camp + camp_ennemi
+			for p in tout_le_monde:
+				if _est_adjacent(lanceur, p) and not p.est_ko: cibles.append(p)
+		CapaciteData.Cible.TOUT_LE_TERRAIN:
+			for p in camp_joueur + camp_ennemi:
+				if p != lanceur and not p.est_ko: cibles.append(p)
+	return cibles
+
+func _est_adjacent(lanceur: PokemonInstance, cible: PokemonInstance) -> bool:
+	if lanceur == cible: return false
+	var pos_l = lanceur.emplacement_index
+	var pos_c = cible.emplacement_index
+	return abs(pos_l - pos_c) <= 1
+
+# ======================================================
+# --- FORMULE DE DÉGÂTS OFFICIELLE (GEN 4) ---
+# ======================================================*
+func _calculer_et_appliquer_degats(lanceur: PokemonInstance, cible: PokemonInstance, capacite: CapaciteData, mult_zone: float = 1.0):
+	var p = float(capacite.puissance)
+	for action in capacite.actions_speciales:
+		if action.moment == ActionCapacite.MomentExecution.SUR_CALCUL_PUISSANCE:
+			p *= action.calculer_boost_puissance(lanceur, cible, meteo_actuelle) if action.has_method("calculer_boost_puissance") else 1.0
+	var stat_def_type = ModifStat.Stat.DEFENSE_SPE if capacite.categorie == CapaciteData.Categorie.SPECIALE else ModifStat.Stat.DEFENSE
+	for action in capacite.actions_speciales:
+		if action.has_method("get_stat_defense_alternative"):
+			var alt = action.get_stat_defense_alternative()
+			if alt != -1: stat_def_type = alt
+	var a = float(lanceur.stats_max["atq_spe"] if capacite.categorie == CapaciteData.Categorie.SPECIALE else lanceur.stats_max["atq"])
+	var d = float(cible.get_valeur_stat_reelle(stat_def_type))
+	var degats = floor(floor(floor(2 * lanceur.niveau / 5.0 + 2) * p * a / d) / 50.0) + 2
+	var stab = 1.5 if lanceur.espece.types.has(capacite.type) else 1.0
+	var rnd = randf_range(0.85, 1.0)
+	var total = floor(degats * stab * rnd * mult_zone)
+	var survie_garantie = false
+	for action in capacite.actions_speciales: if action is ActionFauxChage: survie_garantie = true
+	if survie_garantie: cible.pv_actuels = max(1, cible.pv_actuels - int(total))
+	else: cible.pv_actuels -= int(total)
+	if capacite.ratio_drain > 0:
+		var d_drain = clampi(lanceur.pv_actuels + floor(total * capacite.ratio_drain), 0, lanceur.stats_max["pv"]) - lanceur.pv_actuels
+		lanceur.pv_actuels = clampi(lanceur.pv_actuels + floor(total * capacite.ratio_drain), 0, lanceur.stats_max["pv"])
+		print("💥 Drain : +", d_drain, " PV")
+	if capacite.ratio_recul > 0:
+		if not (lanceur.talent_combat and lanceur.talent_combat.nom == "Tête de Roc"):
+			var d_recul = clampi(floor(total * capacite.ratio_recul), 1, lanceur.pv_actuels)
+			lanceur.pv_actuels -= d_recul
+			print("💥 Recul : -", d_recul, " PV")
+	print("💥 ", total, " dégâts infligés !")
+
+# ======================================================
+# --- UTILITAIRES DE COMBAT ---
+# ======================================================
+func _calculer_prio_attaque(action: BattleAction) -> int:
+	var p = action.ressource.priorite
+	for a_speciale in action.ressource.actions_speciales:
+		if a_speciale.has_method("modifier_priorite"):
+			p = a_speciale.modifier_priorite(terrain_actuel, meteo_actuelle, action.lanceur, action.cible_principale, p)
+	return p
+
+func _verifier_morts_sur_le_terrain():
+	for p in camp_joueur + camp_ennemi:
+		if p.pv_actuels <= 0:
+			print("💀 ", p.nom, " est K.O. !")
+			p.est_ko = true
+	if camp_joueur.all(func(p: PokemonInstance): return p.est_ko): _finir_combat("DEFAITE")
+	elif camp_ennemi.all(func(p: PokemonInstance): return p.est_ko): _finir_combat("VICTOIRE")
+
+func _trier_les_actions(a: BattleAction, b: BattleAction) -> bool:
+	var poids = {"FUITE": 100, "OBJET": 90, "SWITCH": 80, "ATTAQUE": 0}
+	if poids[a.type_action] != poids[b.type_action]:
+		return poids[a.type_action] > poids[b.type_action]
+	if a.type_action == "ATTAQUE" and b.type_action == "ATTAQUE":
+		if a.priorite_finale != b.priorite_finale:
+			return a.priorite_finale != b.priorite_finale
+	return a.lanceur.stats_max["vit"] > b.lanceur.stats_max["vit"] 
+
+func _traiter_fin_de_tour():
+	for p in camp_joueur + camp_ennemi:
+		p.reset_de_fin_de_tour()
+	capacites_utilisees_ce_tour.clear()
+	aires_utilisees_ce_tour.clear()

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://bju2e11n21c7q"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_c6iir"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="1_mbcm6"]
+
+[resource]
+script = ExtResource("1_mbcm6")
+nom = "Charge"
+description = "Le lanceur charge l'ennemi et le percute de tout son poids."
+pp_base = 35
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

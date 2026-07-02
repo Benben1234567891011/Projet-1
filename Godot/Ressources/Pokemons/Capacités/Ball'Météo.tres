@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://bk60oy4wp8wja"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_ulyf8"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_ngoiu"]
+[ext_resource type="Script" uid="uid://d5oss66vy1nc" path="res://Scripts/ActionCapacite/ActionBallMeteo.gd" id="2_v7cln"]
+
+[sub_resource type="Resource" id="Resource_sndjk"]
+script = ExtResource("2_v7cln")
+metadata/_custom_type_script = "uid://d5oss66vy1nc"
+
+[resource]
+script = ExtResource("2_ngoiu")
+nom = "Ball'Météo"
+description = "Une capacité dont la puissance et le type varient en fonction du temps qu'il fait."
+categorie = 1
+puissance = 50
+pp_base = 10
+actions_speciales = Array[ExtResource("1_ulyf8")]([SubResource("Resource_sndjk")])
+fait_contact = false
+metadata/_custom_type_script = "uid://of4ywksbb4eo"

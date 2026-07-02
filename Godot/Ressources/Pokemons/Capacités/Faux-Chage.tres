@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://i3aqj0xsibf2"]
+
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_preun"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_2rn70"]
+[ext_resource type="Script" uid="uid://cm3kiipk5aoa2" path="res://Scripts/ActionCapacite/ActionFauxChage.gd" id="2_a4um7"]
+
+[sub_resource type="Resource" id="Resource_4jajw"]
+script = ExtResource("2_a4um7")
+moment = 3
+metadata/_custom_type_script = "uid://cm3kiipk5aoa2"
+
+[resource]
+script = ExtResource("2_2rn70")
+nom = "Faux-Chage"
+description = "Le lanceur retient ses coups pour que l'ennemi garde au moins 1 PV et ne tombe pas K.O."
+pp_base = 40
+actions_speciales = Array[ExtResource("1_preun")]([SubResource("Resource_4jajw")])
+metadata/_custom_type_script = "uid://of4ywksbb4eo"
