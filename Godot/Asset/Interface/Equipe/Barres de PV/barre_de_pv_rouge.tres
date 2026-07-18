@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://3u5cmvdja1fd"]
+
+[ext_resource type="Texture2D" uid="uid://bnrbh2wkia1pm" path="res://Asset/Interface/Equipe/Barres de PV/hpbars.png" id="1_g6j4s"]
+
+[resource]
+atlas = ExtResource("1_g6j4s")
+region = Rect2(0, 4, 53, 4)

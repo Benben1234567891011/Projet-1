@@ -9,6 +9,7 @@ signal starter_recupere
 signal objet_recupere(nom_objet: String)
 signal quete_completee(nom_quete: String)
 signal declencher_evenement(nom_evenement: String)
+signal equipe_changee()
 
 func lancer_evenement(nom_evenement: String):
 	nom_evenement = nom_evenement.strip_edges().to_lower()
@@ -24,11 +25,15 @@ var compte_mdp: String = ""
 var compte_date_creation: String = _get_date_actuelle()
 var compte_temps_de_connexion: float = 0.0
 var compte_en_ligne: bool = false
+var equipe_objets: Array[PokemonInstance] = []
 var personnages: Array[Personnage] = []
 var personnage_actif: Personnage = null:
 	set(valeur):
 		personnage_actif = valeur
 		if personnage_actif:
+			equipe_objets.clear()
+			for d_poke in personnage_actif.equipe:
+				equipe_objets.append(PokemonInstance.from_dict(d_poke))
 			if has_node("/root/SoundManager"):
 				var sm = get_node("/root/SoundManager")
 				sm.volume_actuel_bgm = personnage_actif.volume_bgm
@@ -170,7 +175,48 @@ func get_quantite_argent() -> int:
 # ======================================================
 # --- METHODES POKEMONS ---
 # ======================================================
+func recevoir_pokemon(poke: PokemonInstance):
+	if equipe_objets.size() < 6:
+		poke.lieu_stockage = PokemonInstance.EmplacementType.EQUIPE
+		poke.index_slot = equipe_objets.size()
+		equipe_objets.append(poke)
+		print("✅ ", poke.nom, " ajouté à l'équipe.")
+		actualiser_la_sauvegarde_pokemon()
+	else:
+		var succes = _stocker_dans_premier_slot_libre(poke)
+		if succes:
+			SaveManager.sauvegarder()
+		else:
+			print("📦 Équipe pleine, ", poke.nom, " envoyé au PC.")
 
+func _stocker_dans_premier_slot_libre(poke: PokemonInstance) -> bool:
+	for b in range(personnage_actif.pc_boites.size()):
+		for s in range(personnage_actif.pc_boites[b].size):
+			if personnage_actif.pc_boites[b][s] == null:
+				poke.lieu_stockage = PokemonInstance.EmplacementType.PC
+				poke.index_boite = b
+				poke.index_slot = s
+				personnage_actif.pc_boites[b][s] = poke.to_dict()
+				print("📦 ", poke.nom, " rangé dans Boîte ", b + 1, ", Slot ", s + 1)
+				return true
+	return false # Aucune place trouvée dans tout le PC
+
+func actualiser_la_sauvegarde_pokemon():
+	if not personnage_actif: return
+	personnage_actif.equipe.clear()
+	for p_obj in equipe_objets:
+		personnage_actif.equipe.append(p_obj.to_dict())
+	SaveManager.instance.sauvegarder()
+
+func permuter_pokemon_equipe(a: int, b: int):
+	if a >= equipe_objets.size() or b>= equipe_objets.size(): return
+	var temp = equipe_objets[a]
+	equipe_objets[a] = equipe_objets[b]
+	equipe_objets[b] = temp
+	equipe_objets[a].index_slot = a
+	equipe_objets[b].index_slot = b
+	actualiser_la_sauvegarde_pokemon()
+	equipe_changee.emit() # [+] Pour le Pokémon Suiveur !
 
 # Cette fonction va décider quelle est la meilleure liste de personnages
 func synchroniser_les_listes(liste_cloud_json: Array):

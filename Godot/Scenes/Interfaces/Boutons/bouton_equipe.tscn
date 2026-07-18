@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bjnic1mkibc7e"]
+
+[ext_resource type="Texture2D" uid="uid://ckpxvn4keg2fh" path="res://Bouton Equipe-20260703-151117-frame0.png" id="1_cxxwb"]
+
+[node name="bouton_equipe" type="TouchScreenButton" unique_id=764343215]
+scale = Vector2(6, 6)
+texture_normal = ExtResource("1_cxxwb")
+action = "bouton_equipe"

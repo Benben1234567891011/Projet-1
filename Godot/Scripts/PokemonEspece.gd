@@ -104,3 +104,14 @@ func get_stat_base(nom_stat: String) -> int:
 @export_group("Graphismes Map (Suiveur)")
 @export var sprite_frames_map_normal: SpriteFrames
 @export var sprite_frames_map_shiny: SpriteFrames
+
+func get_icone(genre: int, est_shiny: bool) -> Texture2D:
+	var icone_finale: Texture2D = icone_male
+	if est_shiny:
+		icone_finale = icone_male_shiny
+		if genre == 2 and icone_femelle_shiny:
+			icone_finale = icone_femelle_shiny
+	else:
+		if genre == 2 and icone_femelle:
+			icone_finale = icone_femelle
+	return icone_finale
