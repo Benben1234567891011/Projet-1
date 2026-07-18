@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://b8ddvhdfis7j4"]
+
+[ext_resource type="Texture2D" uid="uid://cqadgpupqpcmb" path="res://Asset/Interface/Equipe/fond.png" id="1_53clp"]
+[ext_resource type="Script" uid="uid://w7ld7bslw6ph" path="res://Scripts/menu_equipe.gd" id="1_xrrdq"]
+[ext_resource type="Texture2D" uid="uid://xa1lh2fxsy4f" path="res://Asset/Interface/Equipe/framefr.png" id="2_xrrdq"]
+[ext_resource type="PackedScene" uid="uid://dd1uuioyv0yb5" path="res://Scenes/Interfaces/Boutons/slot_pokemon.tscn" id="4_w4u47"]
+
+[node name="MenuEquipe" type="CanvasLayer" unique_id=1474254610]
+script = ExtResource("1_xrrdq")
+
+[node name="Fond" type="TextureRect" parent="." unique_id=1921425390]
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("1_53clp")
+
+[node name="Titre" type="Sprite2D" parent="." unique_id=1367396403]
+position = Vector2(575.99994, 48)
+scale = Vector2(3.5999997, 3.4285712)
+texture = ExtResource("2_xrrdq")
+
+[node name="Slots" type="GridContainer" parent="." unique_id=1481461431]
+offset_left = 176.0
+offset_top = 96.0
+offset_right = 442.0
+offset_bottom = 272.0
+scale = Vector2(3, 3)
+columns = 2
+
+[node name="Slot0" parent="Slots" unique_id=1729976143 instance=ExtResource("4_w4u47")]
+layout_mode = 2
+
+[node name="Slot1" parent="Slots" unique_id=1107616841 instance=ExtResource("4_w4u47")]
+layout_mode = 2
+
+[node name="Slot2" parent="Slots" unique_id=1131651479 instance=ExtResource("4_w4u47")]
+layout_mode = 2
+
+[node name="Slot3" parent="Slots" unique_id=761397136 instance=ExtResource("4_w4u47")]
+layout_mode = 2
+
+[node name="Slot4" parent="Slots" unique_id=1242636920 instance=ExtResource("4_w4u47")]
+layout_mode = 2
+
+[node name="Slot5" parent="Slots" unique_id=156261130 instance=ExtResource("4_w4u47")]
+layout_mode = 2

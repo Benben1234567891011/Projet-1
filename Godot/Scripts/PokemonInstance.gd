@@ -9,7 +9,10 @@ enum Genre {
 	MALE,
 	FEMELLE
 }
-
+enum EmplacementType {
+	EQUIPE,
+	PC
+}
 # ======================================================
 # --- DONNÉES D'IDENTITÉ ---
 # ======================================================
@@ -22,6 +25,9 @@ enum Genre {
 @export var nature: NatureData
 @export var talent_naturel: TalentData
 @export var dresseur_d_origine: String = ""
+@export var lieu_stockage: EmplacementType = EmplacementType.EQUIPE
+@export var index_boite: int = 0 # 0 à 31 (si au PC)
+@export var index_slot: int = 0 # 0 à 5 (si équipe) ou 0 à 29 (si PC)
 
 # ======================================================
 # --- PROGRESSION ---
@@ -199,34 +205,43 @@ func to_dict() -> Dictionary:
 		"est_shiny": est_shiny,
 		"nature_path": nature.resource_path if nature else "",
 		"talent_path": talent_naturel.resource_path if talent_naturel else "",
+		"dresseur_d_origine": dresseur_d_origine,
+		"niveau": niveau,
 		"xp_actuelle": xp_actuelle,
+		"pv_actuels": pv_actuels,
 		"statut": statut,
 		"nb_tours_statut": nb_tours_statut,
 		"iv": dict_iv,
 		"ev": dict_ev,
-		"capacites": capacites
+		"capacites": capacites,
+		"lieu_stockage": lieu_stockage,
+		"index_boite": index_boite,
+		"index_slot": index_slot
 	}
 
 static func from_dict(d: Dictionary) -> PokemonInstance:
 	var p = PokemonInstance.new()
 	p.id_unique = d.get("id_unique", "")
-	p.espece = d.get("espece_path", "")
+	var path_esp = d.get("espece_path", "")
+	if path_esp != "": p.espece = load(path_esp)
 	p.nom_personnalise = d.get("nom_personnalise", "")
 	p.genre = d.get("genre", 0)
 	p.est_shiny = d.get("est_shiny", false)
 	if d.get("nature_path", "") != "":
 		p.nature = load(d["nature_path"])
+	if d.get("talent_path", "") != "":
+		p.talent_naturel = load(d["talent_path"])
 	p.niveau = d.get("niveau", 5)
 	p.xp_actuelle = d.get("xp_actuelle", 0)
 	var iv_data = d.get("iv", {})
-	p.iv_pv = iv_data[""]
+	p.iv_pv = iv_data["iv_pv"]
 	p.iv_atq = iv_data["iv_atq"]
 	p.iv_def = iv_data["iv_def"]
 	p.iv_atq_spe = iv_data["iv_atq_spe"]
 	p.iv_def_spe = iv_data["iv_def_spe"]
 	p.iv_vit = iv_data["iv_vit"]
 	var ev_data = d.get("ev", {})
-	p.ev_pv = ev_data[""]
+	p.ev_pv = ev_data["ev_pv"]
 	p.ev_atq = ev_data["ev_atq"]
 	p.ev_def = ev_data["ev_def"]
 	p.ev_atq_spe = ev_data["ev_atq_spe"]
@@ -234,7 +249,10 @@ static func from_dict(d: Dictionary) -> PokemonInstance:
 	p.ev_vit = ev_data["ev_vit"]
 	p.statut = d.get("statut", 0)
 	p.nb_tours_statut = d.get("nb_tours_statut", 0)
-	p.pv_actuels = d.get("pv_actuels", 10)
 	p.capacites.assign(d.get("capacites", []))
+	p.lieu_stockage = d.get("lieu_stockage", EmplacementType.EQUIPE)
+	p.index_boite = d.get("index_boite", 0)
+	p.index_slot = d.get("index_slot", 0)
 	p.calculer_stats()
+	p.pv_actuels = d.get("pv_actuels", 10)
 	return p

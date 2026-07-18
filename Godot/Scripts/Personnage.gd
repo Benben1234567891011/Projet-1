@@ -13,6 +13,8 @@ class_name Personnage
 @export var argent: int = 0
 @export var rival_nom: String = ""
 @export var rival_genre: String = ""
+@export var equipe: Array[Dictionary] = [] # Max 6
+@export var pc_boites: Array = [] # Tableau de 32 Tableaux (Boîtes)
 
 func to_dict() -> Dictionary:
 	return {
@@ -27,7 +29,9 @@ func to_dict() -> Dictionary:
 		"save_pnjs": save_pnjs,
 		"argent": argent,
 		"rival_nom": rival_nom,
-		"rival_genre": rival_genre
+		"rival_genre": rival_genre,
+		"equipe": equipe,
+		"pc_boites": pc_boites
 	}
 
 static func from_dict(d: Dictionary) -> Personnage:
@@ -54,4 +58,12 @@ static func from_dict(d: Dictionary) -> Personnage:
 	perso.argent = d.get("argent", 0)
 	perso.rival_nom = d.get("rival_nom", "")
 	perso.rival_genre = d.get("rival_genre", "")
+	perso.equipe = d.get("equipe", [])
+	perso.pc_boites = d.get("pc_boites", [])
+	if perso.pc_boites.is_empty():
+		for i in range(32):
+			var boite_vide = []
+			for slot in range(30):
+				boite_vide.append(null)
+			perso.pc_boites.append(boite_vide)
 	return perso

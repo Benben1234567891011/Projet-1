@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://dd1uuioyv0yb5"]
+
+[ext_resource type="Texture2D" uid="uid://bgps8v6ourfud" path="res://Asset/Interface/Equipe/SlotPokemon1.tres" id="1_tpmnm"]
+[ext_resource type="Script" uid="uid://by4yss5mxyuxf" path="res://Scripts/slot_pokemon.gd" id="2_gjlf6"]
+[ext_resource type="FontFile" uid="uid://cvh0raoov4slx" path="res://pokemon-emerald.ttf" id="2_njf7b"]
+[ext_resource type="Texture2D" uid="uid://dbf55uc6dquvu" path="res://Asset/Interface/Equipe/Barres de PV/barre_de_pv_verte.tres" id="3_tfl1k"]
+
+[node name="SlotPokemon" type="TextureButton" unique_id=1729976143]
+offset_right = 131.0
+offset_bottom = 56.0
+texture_normal = ExtResource("1_tpmnm")
+script = ExtResource("2_gjlf6")
+
+[node name="Icone" type="TextureRect" parent="." unique_id=663387720]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+
+[node name="LabelNom" type="Label" parent="." unique_id=507526357]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 10.0
+offset_right = 125.0
+offset_bottom = 33.0
+theme_override_fonts/font = ExtResource("2_njf7b")
+
+[node name="LabelNiveau" type="Label" parent="." unique_id=483552190]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 33.0
+offset_right = 63.0
+offset_bottom = 47.0
+theme_override_colors/font_color = Color(0.61960787, 0, 0.08627451, 1)
+theme_override_fonts/font = ExtResource("2_njf7b")
+theme_override_font_sizes/font_size = 14
+
+[node name="BarrePV" type="TextureProgressBar" parent="." unique_id=1479066162]
+layout_mode = 0
+offset_left = 49.0
+offset_top = 27.0
+offset_right = 102.0
+offset_bottom = 31.0
+value = 50.0
+texture_progress = ExtResource("3_tfl1k")
+
+[node name="LabelPVChiffres" type="Label" parent="." unique_id=1104091863]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 16.0
+offset_right = 124.0
+offset_bottom = 32.0
+theme_override_fonts/font = ExtResource("2_njf7b")
+theme_override_font_sizes/font_size = 5
+vertical_alignment = 2
