@@ -6,6 +6,7 @@ class_name SlotPokemon
 @onready var label_niv = $LabelNiveau
 @onready var barre_pv = $BarrePV
 @onready var label_pv_chiffres = $LabelPVChiffres
+@onready var icone_objet_tenu = $IconeObjetTenu
 
 var p_index: int = -1 # [+] Sa place actuelle (0-5)
 
@@ -17,6 +18,7 @@ func actualiser(poke: PokemonInstance):
 		label_niv.text = ""
 		barre_pv.value = 0
 		label_pv_chiffres.text = ""
+		icone_objet_tenu.texture = null
 		return
 	modulate.a = 1.0
 	label_nom.text = poke.nom
@@ -29,6 +31,9 @@ func actualiser(poke: PokemonInstance):
 	if ratio > 0.5: barre_pv.texture_progress = load("res://Asset/Interface/Equipe/Barres de PV/barre_de_pv_verte.tres")
 	elif ratio > 0.2: barre_pv.texture_progress = load("res://Asset/Interface/Equipe/Barres de PV/barre_de_pv_jaune.tres")
 	else: barre_pv.texture_progress = load("res://Asset/Interface/Equipe/Barres de PV/barre_de_pv_rouge.tres")
+	if poke.objet_tenu != null:
+		icone_objet_tenu.texture = poke.objet_tenu.icone
+		icone_objet_tenu.size.x = 16
 
 # ======================================================
 # --- SYSTEME DE DRAG & DROP (Natif Godot) ---

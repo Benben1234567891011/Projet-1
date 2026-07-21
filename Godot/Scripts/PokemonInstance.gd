@@ -93,7 +93,7 @@ func generer_nouveau(p_espece: PokemonEspece, p_niveau: int):
 	niveau = p_niveau
 	dresseur_d_origine = Global.personnage_actif.nom if Global.personnage_actif else "Joueur"
 	# 1. Génération de l'ID unique (Timestamp + Random)
-	id_unique = str(Time.get_unix_time_from_system()) + "_" + str(randi() % 999999)
+	id_unique = str(Time.get_unix_time_from_system()) + "_" + "%06d" % (randi() % 1000000)
 	# 2. Tirage Shiny (1 chance sur 1000)
 	est_shiny = (randi() % 1000 == 0)
 	# 3. Tirage des IV (0 à 31)
@@ -216,7 +216,8 @@ func to_dict() -> Dictionary:
 		"capacites": capacites,
 		"lieu_stockage": lieu_stockage,
 		"index_boite": index_boite,
-		"index_slot": index_slot
+		"index_slot": index_slot,
+		"objet_tenu": objet_tenu.resource_path
 	}
 
 static func from_dict(d: Dictionary) -> PokemonInstance:
@@ -247,6 +248,8 @@ static func from_dict(d: Dictionary) -> PokemonInstance:
 	p.ev_atq_spe = ev_data["ev_atq_spe"]
 	p.ev_def_spe = ev_data["ev_def_spe"]
 	p.ev_vit = ev_data["ev_vit"]
+	if d.get("objet_tenu", "") != "":
+		p.objet_tenu = load(d["objet_tenu"])
 	p.statut = d.get("statut", 0)
 	p.nb_tours_statut = d.get("nb_tours_statut", 0)
 	p.capacites.assign(d.get("capacites", []))
