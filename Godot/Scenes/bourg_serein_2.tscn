@@ -23,6 +23,7 @@
 [ext_resource type="PackedScene" uid="uid://dfxadp8w4ssqi" path="res://Scenes/PNJ/Objets/porte.tscn" id="25_aed4s"]
 [ext_resource type="PackedScene" uid="uid://b7tc2k648ws8o" path="res://Scenes/message_manager.tscn" id="26_gy8kw"]
 [ext_resource type="PackedScene" uid="uid://cemuqc6eptvte" path="res://Scenes/scene_trigger.tscn" id="28_0j1fl"]
+[ext_resource type="PackedScene" uid="uid://b8ddvhdfis7j4" path="res://Scenes/Interfaces/interface_equipe.tscn" id="29_4c4mg"]
 [ext_resource type="AudioStream" uid="uid://b3qfef1aeshtu" path="res://Audio/bgm/lyra.ogg" id="29_gb4ee"]
 [ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="29_k2lrx"]
 [ext_resource type="PackedScene" uid="uid://dqpbvmaqr8vck" path="res://Scenes/interface_pc.tscn" id="29_p11b8"]
@@ -9828,6 +9829,9 @@ musique_de_la_zone = ExtResource("29_gb4ee")
 [node name="InterfaceSon" parent="." unique_id=65221637 instance=ExtResource("32_6b3ef")]
 
 [node name="InterfaceInventaire" parent="." unique_id=130228261 instance=ExtResource("33_gb4ee")]
+
+[node name="InterfaceEquipe" parent="." unique_id=1474254610 instance=ExtResource("29_4c4mg")]
+visible = false
 
 [node name="TransitionManager" parent="." unique_id=570618 instance=ExtResource("29_k2lrx")]
 

@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://cmltbq6hs2671" path="res://Scenes/interface_inventaire.tscn" id="12_h35na"]
 [ext_resource type="PackedScene" uid="uid://kqxfoo7fc681" path="res://Scenes/PNJ/Objets/pc_1.tscn" id="15_xqq6v"]
 [ext_resource type="PackedScene" uid="uid://cp8rc4xmu4tju" path="res://Scenes/ClavierVirtuel/saisie_clavier_virtuel.tscn" id="16_2saqm"]
+[ext_resource type="PackedScene" uid="uid://b8ddvhdfis7j4" path="res://Scenes/Interfaces/interface_equipe.tscn" id="17_iudpn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wb38y"]
 texture = ExtResource("1_beojw")
@@ -14320,6 +14321,9 @@ visible = false
 [node name="InterfaceInventaire" parent="." unique_id=130228261 instance=ExtResource("12_h35na")]
 
 [node name="SaisieClavierVirtuel" parent="." unique_id=377527435 instance=ExtResource("16_2saqm")]
+
+[node name="InterfaceEquipe" parent="." unique_id=1474254610 instance=ExtResource("17_iudpn")]
+visible = false
 
 [node name="TransitionManager" parent="." unique_id=1111072276 instance=ExtResource("8_n8fsd")]
 

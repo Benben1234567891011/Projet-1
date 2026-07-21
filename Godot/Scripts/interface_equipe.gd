@@ -1,13 +1,30 @@
 extends CanvasLayer
+class_name InterfaceEquipe
+
+static var instance: InterfaceEquipe
 
 var premier_selectionne: int = -1 # [+] Stocke l'index du 1er poke cliqué
 
+@onready var bouton_fermer: Button = $BoutonFermer
+
 func _ready():
+	visible = false
 	for i in range(6):
 		var slot = get_node("Slots/Slot" + str(i))
 		slot.p_index = i
 		slot.pressed.connect(func(): _on_slot_clique(i))
 	actualiser_interface()
+	bouton_fermer.pressed.connect(fermer)
+
+func _init() -> void:
+	instance = self
+
+func ouvrir():
+	visible = true
+	actualiser_interface()
+
+func fermer():
+	visible = false
 
 func actualiser_interface():
 	for i in range(6):

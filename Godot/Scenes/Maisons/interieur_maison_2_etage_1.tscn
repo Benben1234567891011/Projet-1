@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://hoffda2xm6lq" path="res://Scenes/interface_son.tscn" id="13_41rqu"]
 [ext_resource type="PackedScene" uid="uid://cmltbq6hs2671" path="res://Scenes/interface_inventaire.tscn" id="14_avhlb"]
 [ext_resource type="PackedScene" uid="uid://cp8rc4xmu4tju" path="res://Scenes/ClavierVirtuel/saisie_clavier_virtuel.tscn" id="17_mtsio"]
+[ext_resource type="PackedScene" uid="uid://b8ddvhdfis7j4" path="res://Scenes/Interfaces/interface_equipe.tscn" id="19_yhlrb"]
 [ext_resource type="PackedScene" uid="uid://cfedfjbcotlrj" path="res://Scenes/PNJ/pnj_rival.tscn" id="20_52r81"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wb38y"]
@@ -1534,6 +1535,9 @@ visible = false
 visible = false
 
 [node name="SaisieClavierVirtuel" parent="." unique_id=377527435 instance=ExtResource("17_mtsio")]
+visible = false
+
+[node name="InterfaceEquipe" parent="." unique_id=1474254610 instance=ExtResource("19_yhlrb")]
 visible = false
 
 [node name="TransitionManager" parent="." unique_id=1267449581 instance=ExtResource("12_qhv3c")]

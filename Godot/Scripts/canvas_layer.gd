@@ -40,6 +40,11 @@ func _input(event):
 			InterfaceInventaire.instance.ouvrir()
 		else:
 			InterfaceInventaire.instance.fermer()
+	if event.is_action_pressed("bouton_equipe"):
+		if InterfaceEquipe.instance.visible != true:
+			InterfaceEquipe.instance.ouvrir()
+		else:
+			InterfaceEquipe.instance.fermer()
 
 func _on_ouvrir_courrier():
 	if not panel_menu.visible: return
