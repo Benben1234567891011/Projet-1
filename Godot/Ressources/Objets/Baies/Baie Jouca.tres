@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dvchwkw7c4y0l"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_8ogax"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_1ehyi"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_wsvy0"]
+[ext_resource type="Script" uid="uid://bkf8buqic3m8g" path="res://Scripts/ActionItem/EffetReductionDegatsType.gd" id="3_3uys1"]
+[ext_resource type="Texture2D" uid="uid://dqi3vgfdw6brd" path="res://Asset/Icones/Baies/Baie Jouca.png" id="4_gll4h"]
+
+[sub_resource type="Resource" id="Resource_f1vun"]
+script = ExtResource("2_wsvy0")
+fermete = 1
+seche = false
+amere = false
+acide = false
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[sub_resource type="Resource" id="Resource_wsvy0"]
+script = ExtResource("3_3uys1")
+type_concerne = 8
+declencheur = 1
+metadata/_custom_type_script = "uid://bkf8buqic3m8g"
+
+[resource]
+script = ExtResource("2_1ehyi")
+nom = "Baie Jouca"
+description = "Sa pulpe au goût sucré est entourée d'une fine pellicule de peau croquante et parfumée."
+icone = ExtResource("4_gll4h")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_8ogax")]([SubResource("Resource_f1vun"), SubResource("Resource_wsvy0")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

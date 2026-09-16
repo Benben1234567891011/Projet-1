@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dvo64r8aep47k"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_kvdtr"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_asluu"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_dwxlg"]
+[ext_resource type="Script" uid="uid://s0mgbruc7225" path="res://Scripts/ActionItem/EffetSoinStatutTenu.gd" id="3_43gcv"]
+[ext_resource type="Texture2D" uid="uid://c103760c0vftb" path="res://Asset/Icones/Baies/Baie Pêcha.png" id="4_awyf6"]
+
+[sub_resource type="Resource" id="Resource_rj3jb"]
+script = ExtResource("2_dwxlg")
+fermete = 0
+epicee = false
+seche = false
+amere = false
+acide = false
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[sub_resource type="Resource" id="Resource_dwxlg"]
+script = ExtResource("3_43gcv")
+statuts_a_soigner = Array[int]([1, 2])
+declencheur = 3
+metadata/_custom_type_script = "uid://s0mgbruc7225"
+
+[resource]
+script = ExtResource("2_asluu")
+nom = "Baie Pêcha"
+description = "Délicieuse et très sucrée, cette Baie est très tendre. À manier doucement."
+icone = ExtResource("4_awyf6")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_kvdtr")]([SubResource("Resource_rj3jb"), SubResource("Resource_dwxlg")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

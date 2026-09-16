@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bd05v5h1ubm85" path="res://Scenes/ClavierVirtuel/clavier_virtuel.tscn" id="1_p2aih"]
 [ext_resource type="Script" uid="uid://bniwctvodjcwp" path="res://Scripts/saisie_clavier_virtuel.gd" id="1_ueuh4"]
 [ext_resource type="Texture2D" uid="uid://3o3p5tcvkk2o" path="res://message_box.png" id="1_w00ae"]
-[ext_resource type="FontFile" uid="uid://cvh0raoov4slx" path="res://pokemon-emerald.ttf" id="2_ueuh4"]
+[ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://PokemonDS.ttf" id="3_ueuh4"]
 
 [node name="SaisieClavierVirtuel" type="CanvasLayer" unique_id=377527435]
 script = ExtResource("1_ueuh4")
@@ -20,7 +20,7 @@ offset_top = 16.0
 offset_right = 1104.0
 offset_bottom = 112.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("2_ueuh4")
+theme_override_fonts/font = ExtResource("3_ueuh4")
 theme_override_font_sizes/font_size = 60
 vertical_alignment = 1
 

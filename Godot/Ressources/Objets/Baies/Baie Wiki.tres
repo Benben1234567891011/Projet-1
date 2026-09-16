@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dxdlrbbcusu5x"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_173a7"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_5dutw"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_ei7w8"]
+[ext_resource type="Script" uid="uid://l1ef863he3tt" path="res://Scripts/ActionItem/EffetSoinGoutTenu.gd" id="3_iulwu"]
+[ext_resource type="Texture2D" uid="uid://cewo1j50fup3p" path="res://Asset/Icones/Baies/Baie Wiki.png" id="3_r07ps"]
+
+[sub_resource type="Resource" id="Resource_5dutw"]
+script = ExtResource("2_5dutw")
+epicee = false
+sucree = false
+amere = false
+acide = false
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[sub_resource type="Resource" id="Resource_iulwu"]
+script = ExtResource("3_iulwu")
+saveur_baie = 4
+declencheur = 2
+metadata/_custom_type_script = "uid://l1ef863he3tt"
+
+[resource]
+script = ExtResource("2_ei7w8")
+nom = "Baie Wiki"
+description = "On dit que cette BAIE est bosselée pour aider les POKéMON à l'attraper."
+icone = ExtResource("3_r07ps")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_173a7")]([SubResource("Resource_5dutw"), SubResource("Resource_iulwu")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

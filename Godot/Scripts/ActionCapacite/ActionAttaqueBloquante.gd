@@ -13,6 +13,6 @@ func executer_effet_special(lanceur: PokemonInstance, _cible: PokemonInstance, _
 		print("🌸 ", lanceur.nom, " commence sa Capacite pour ", lanceur.tours_bloque, " tours !")
 	lanceur.tours_bloque -= 1
 	if lanceur.tours_bloque <= 0:
-		lanceur.statuts_volatils["confusion"] = randi_range(2, 5)
-		print("🌀 ", lanceur.nom, " fatigue et devient confus !")
+		var duree = randi_range(2, 5)
+		BattleManager.appliquer_statut_volatil(lanceur, "confusion", duree)
 	return "OK"

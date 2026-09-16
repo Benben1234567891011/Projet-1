@@ -115,6 +115,11 @@ func _executer_attaque_complete(lanceur: PokemonInstance, cible_choisie: Pokemon
 		if action.moment == ActionCapacite.MomentExecution.APRES_ATTAQUE:
 			for cible in liste_des_cibles:
 				await action.executer_effet_special(lanceur, cible, meteo_actuelle)
+	if lanceur.objet_tenu:
+		for action in lanceur.objet_tenu.effets:
+			if action.declencheur == ActionItem.Trigger.SUR_PP_EPUISE:
+				var est_consomme = action.appliquer_effet(lanceur)
+				if est_consomme: lanceur.objet_tenu = null
 
 func _calculer_si_attaque_touche(lanceur: PokemonInstance, cible: PokemonInstance, capa: CapaciteData) -> bool:
 	if capa.precision == 0: return true
@@ -203,6 +208,23 @@ func _calculer_et_appliquer_degats(lanceur: PokemonInstance, cible: PokemonInsta
 			lanceur.pv_actuels -= d_recul
 			print("💥 Recul : -", d_recul, " PV")
 	print("💥 ", total, " dégâts infligés !")
+
+func appliquer_statut(cible: PokemonInstance, nouveau_statut: CapaciteData.StatutMajeur, nb_tours: int = 0):
+	cible.statut = nouveau_statut
+	cible.nb_tours_statut = nb_tours
+	if cible.objet_tenu:
+		for action in cible.objet_tenu.effets:
+			if action.declencheur == ActionItem.Trigger.SUR_STATUT_RECU:
+				var est_consomme = action.appliquer_effet(cible)
+				if est_consomme: cible.objet_tenu = null
+
+func appliquer_statut_volatil(cible: PokemonInstance, nom_effet: String, valeur: Variant):
+	cible.statuts_volatils[nom_effet] = valeur
+	if cible.objet_tenu:
+		for effet in cible.objet_tenu.effets:
+			if effet.declencheur == ActionItem.Trigger.SUR_STATUT_RECU:
+				var consomme = effet.appliquer_effet(cible)
+				if consomme: cible.objet_tenu = null
 
 # ======================================================
 # --- UTILITAIRES DE COMBAT ---

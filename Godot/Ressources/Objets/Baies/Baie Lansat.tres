@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://c5x437ejgwb6d"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_2daa1"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_8wlvm"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_tb6w3"]
+[ext_resource type="Script" uid="uid://bw78jfj4r0wia" path="res://Scripts/ActionItem/EffetBoostCritiqueSurPV.gd" id="3_hvb1t"]
+[ext_resource type="Texture2D" uid="uid://d1nvxqoc8flq5" path="res://Asset/Icones/Baies/Baie Lansat.png" id="5_0fqcd"]
+
+[sub_resource type="Resource" id="Resource_51pgp"]
+script = ExtResource("2_8wlvm")
+fermete = 1
+epicee = false
+seche = false
+sucree = false
+amere = false
+acide = false
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[sub_resource type="Resource" id="Resource_nonvj"]
+script = ExtResource("3_hvb1t")
+declencheur = 2
+metadata/_custom_type_script = "uid://bw78jfj4r0wia"
+
+[resource]
+script = ExtResource("2_tb6w3")
+nom = "Baie Lansat"
+description = "On dit de cette Baie qu'elle est légendaire. Elle apporterait un grand bonheur à celui qui la possède."
+icone = ExtResource("5_0fqcd")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_2daa1")]([SubResource("Resource_51pgp"), SubResource("Resource_nonvj")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

@@ -9,7 +9,7 @@ class_name EffetSoinPV
 @export_group("Pourcentage")
 @export_range(0, 100) var pourcentage_soin: int = 25
 
-func appliquer_effet(_cible: Resource) -> bool:
+func appliquer_effet(_cible: Resource, _contexte: Dictionary = {}) -> bool:
 	if not "pv_actuels" in _cible or not "stats_max" in _cible: return false
 	if _cible.pv_actuels >= _cible.stats_max["pv"]: return false
 	var montant_final = 0

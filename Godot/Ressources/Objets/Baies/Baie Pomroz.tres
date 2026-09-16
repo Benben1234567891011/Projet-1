@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://er5dspgj6qjl"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_k4y11"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_o3j62"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_yf34c"]
+[ext_resource type="Script" uid="uid://bkf8buqic3m8g" path="res://Scripts/ActionItem/EffetReductionDegatsType.gd" id="3_3eipe"]
+[ext_resource type="Texture2D" uid="uid://1sbhmkhv258a" path="res://Asset/Icones/Baies/Baie Pomroz.png" id="4_2oxko"]
+
+[sub_resource type="Resource" id="Resource_imqt7"]
+script = ExtResource("2_yf34c")
+fermete = 1
+seche = false
+sucree = false
+acide = false
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[sub_resource type="Resource" id="Resource_yf34c"]
+script = ExtResource("3_3eipe")
+type_concerne = 6
+declencheur = 1
+metadata/_custom_type_script = "uid://bkf8buqic3m8g"
+
+[resource]
+script = ExtResource("2_o3j62")
+nom = "Baie Pomroz"
+description = "Cette Baie contient une substance qui produit de la chaleur.
+Elle peut même réchauffer un cœur de pierre."
+icone = ExtResource("4_2oxko")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_k4y11")]([SubResource("Resource_imqt7"), SubResource("Resource_yf34c")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

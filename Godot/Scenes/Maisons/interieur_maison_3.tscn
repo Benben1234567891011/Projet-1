@@ -1,24 +1,25 @@
 [gd_scene format=4 uid="uid://tqn0whnyf4x5"]
 
 [ext_resource type="Texture2D" uid="uid://7nke286rhl6q" path="res://Asset/DP_Interieur_part1.png" id="1_6dwc3"]
+[ext_resource type="Script" uid="uid://bamm1d4unfeu5" path="res://Scripts/DonneesMap.gd" id="1_dqjrm"]
 [ext_resource type="TileSet" uid="uid://0ih8jdppl4yu" path="res://Ressources/lit.tres" id="2_00cxi"]
 [ext_resource type="TileSet" uid="uid://dn8keuup3a7i0" path="res://Ressources/plantes_interieur_maison.tres" id="3_7j2pi"]
 [ext_resource type="PackedScene" uid="uid://cemuqc6eptvte" path="res://Scenes/scene_trigger.tscn" id="4_vgcgc"]
 [ext_resource type="PackedScene" uid="uid://bys4vtjylsh5q" path="res://Scenes/joueur.tscn" id="5_c6mc3"]
 [ext_resource type="AudioStream" uid="uid://b3qfef1aeshtu" path="res://Audio/bgm/lyra.ogg" id="5_vgcgc"]
 [ext_resource type="PackedScene" uid="uid://bcy0s2fm75nxf" path="res://Scenes/canvas_layer.tscn" id="6_3wmgy"]
-[ext_resource type="PackedScene" uid="uid://uvbyfa1jtt5l" path="res://Scenes/PNJ/Objets/blibliothèque1.tscn" id="6_kfbt4"]
+[ext_resource type="PackedScene" uid="uid://uvbyfa1jtt5l" path="res://Scenes/Entitées/PNJ/Objets/blibliothèque1.tscn" id="6_kfbt4"]
 [ext_resource type="PackedScene" uid="uid://b7tc2k648ws8o" path="res://Scenes/message_manager.tscn" id="7_kfbt4"]
-[ext_resource type="PackedScene" uid="uid://b8odvekqqdm3u" path="res://Scenes/PNJ/Objets/télé_1.tscn" id="7_otvhx"]
-[ext_resource type="PackedScene" uid="uid://dqpbvmaqr8vck" path="res://Scenes/interface_pc.tscn" id="8_otvhx"]
-[ext_resource type="PackedScene" uid="uid://gi3tbt33d7cp" path="res://Scenes/PNJ/pnj_professeur_oak.tscn" id="8_wsh70"]
-[ext_resource type="PackedScene" uid="uid://bnjaj1vy6scgl" path="res://Scenes/PNJ/pnj_assistant_du_professeur_oak.tscn" id="9_4bavq"]
-[ext_resource type="PackedScene" uid="uid://pc582xwmqarr" path="res://Scenes/interface_courrier.tscn" id="9_wsh70"]
+[ext_resource type="PackedScene" uid="uid://b8odvekqqdm3u" path="res://Scenes/Entitées/PNJ/Objets/télé_1.tscn" id="7_otvhx"]
+[ext_resource type="PackedScene" uid="uid://dqpbvmaqr8vck" path="res://Scenes/Interfaces/interface_pc.tscn" id="8_otvhx"]
+[ext_resource type="PackedScene" uid="uid://gi3tbt33d7cp" path="res://Scenes/Entitées/PNJ/pnj_professeur_oak.tscn" id="8_wsh70"]
+[ext_resource type="PackedScene" uid="uid://bnjaj1vy6scgl" path="res://Scenes/Entitées/PNJ/pnj_assistant_du_professeur_oak.tscn" id="9_4bavq"]
+[ext_resource type="PackedScene" uid="uid://pc582xwmqarr" path="res://Scenes/Interfaces/interface_courrier.tscn" id="9_wsh70"]
 [ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="10_4bavq"]
-[ext_resource type="PackedScene" uid="uid://cfedfjbcotlrj" path="res://Scenes/PNJ/pnj_rival.tscn" id="10_s5u4o"]
+[ext_resource type="PackedScene" uid="uid://cfedfjbcotlrj" path="res://Scenes/Entitées/PNJ/pnj_rival.tscn" id="10_s5u4o"]
 [ext_resource type="Script" uid="uid://dlagk381i4bve" path="res://Scripts/precharge_scene.gd" id="11_6dwc3"]
-[ext_resource type="PackedScene" uid="uid://hoffda2xm6lq" path="res://Scenes/interface_son.tscn" id="11_7j2pi"]
-[ext_resource type="PackedScene" uid="uid://cmltbq6hs2671" path="res://Scenes/interface_inventaire.tscn" id="12_vgcgc"]
+[ext_resource type="PackedScene" uid="uid://hoffda2xm6lq" path="res://Scenes/Interfaces/interface_son.tscn" id="11_7j2pi"]
+[ext_resource type="PackedScene" uid="uid://cmltbq6hs2671" path="res://Scenes/Interfaces/interface_inventaire.tscn" id="12_vgcgc"]
 [ext_resource type="PackedScene" uid="uid://cp8rc4xmu4tju" path="res://Scenes/ClavierVirtuel/saisie_clavier_virtuel.tscn" id="15_kfbt4"]
 [ext_resource type="PackedScene" uid="uid://b8ddvhdfis7j4" path="res://Scenes/Interfaces/interface_equipe.tscn" id="19_s5u4o"]
 
@@ -14234,6 +14235,9 @@ size = Vector2(416, 64)
 
 [node name="InterieurMaison3" type="Node2D" unique_id=2091747773]
 y_sort_enabled = true
+script = ExtResource("1_dqjrm")
+nom_lieu = "Laboratoire Prof. Chen"
+musique_bgm = ExtResource("5_vgcgc")
 
 [node name="Tiles" type="Node2D" parent="." unique_id=1819200049]
 
@@ -14332,7 +14336,6 @@ position = Vector2(96, 288)
 position = Vector2(224, 192)
 
 [node name="Joueur" parent="." unique_id=977725295 instance=ExtResource("5_c6mc3")]
-y_sort_enabled = true
 position = Vector2(288, 160)
 
 [node name="TouchControl" parent="." unique_id=1376948593 instance=ExtResource("6_3wmgy")]

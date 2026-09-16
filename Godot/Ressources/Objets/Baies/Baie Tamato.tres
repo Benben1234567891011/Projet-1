@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cuki2bnakwtwj"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_7lvpv"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_jw6xg"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_qigho"]
+[ext_resource type="Texture2D" uid="uid://demw2cabdhnq2" path="res://Asset/Icones/Baies/Baie Tamato.png" id="3_hvtyn"]
+
+[sub_resource type="Resource" id="Resource_jw6xg"]
+script = ExtResource("2_jw6xg")
+fermete = 1
+sucree = false
+amere = false
+acide = false
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[resource]
+script = ExtResource("2_qigho")
+nom = "Baie Tamato"
+description = "Cette BAIE est extrêmement épicée. Il lui faut longtemps pour pousser."
+icone = ExtResource("3_hvtyn")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_7lvpv")]([SubResource("Resource_jw6xg")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

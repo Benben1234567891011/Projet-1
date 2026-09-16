@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://isf4a733ocku"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_3mobh"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_5tii7"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_v8tq1"]
+[ext_resource type="Script" uid="uid://s0mgbruc7225" path="res://Scripts/ActionItem/EffetSoinStatutTenu.gd" id="3_m0xcm"]
+[ext_resource type="Texture2D" uid="uid://iaxmwufngrkl" path="res://Asset/Icones/Baies/Baie Willia.png" id="4_uy32u"]
+
+[sub_resource type="Resource" id="Resource_of1cn"]
+script = ExtResource("2_5tii7")
+fermete = 4
+epicee = false
+seche = false
+sucree = false
+amere = false
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[sub_resource type="Resource" id="Resource_5tii7"]
+script = ExtResource("3_m0xcm")
+statuts_a_soigner = Array[int]([6])
+declencheur = 3
+metadata/_custom_type_script = "uid://s0mgbruc7225"
+
+[resource]
+script = ExtResource("2_v8tq1")
+nom = "Baie Willia"
+description = "Cette Baie ferme donne un jus très riche. Elle est plutôt acide."
+icone = ExtResource("4_uy32u")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_3mobh")]([SubResource("Resource_of1cn"), SubResource("Resource_5tii7")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

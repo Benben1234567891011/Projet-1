@@ -103,13 +103,17 @@ func _on_collision_maj(est_bloque):
 	collision_detectee = est_bloque
 
 func marcher(vecteur):
+	var suiveur = get_tree().current_scene.find_child("PokemonSuiveur", true, false)
+	var position_avant_pas = Joueur.global_position
+	var dir_str = _calculer_direction_string(vecteur)
 	est_en_marche = true
 	jouer_animation_marche(vecteur)
-	
 	var destination = Joueur.position + (vecteur * taille_case)
 	var tween = create_tween()
 	tween.tween_property(Joueur, "position", destination, 0.20)
-	
+	if suiveur:
+		suiveur.se_deplacer_vers(position_avant_pas, dir_str)
+		suiveur.visible = true
 	await tween.finished
 	est_en_marche = false
 

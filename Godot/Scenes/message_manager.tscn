@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dsjpldi5u1hc6" path="res://Scripts/MessageManager.gd" id="1_addth"]
 [ext_resource type="Texture2D" uid="uid://3o3p5tcvkk2o" path="res://message_box.png" id="1_de0kn"]
-[ext_resource type="FontFile" uid="uid://cvh0raoov4slx" path="res://pokemon-emerald.ttf" id="2_5umrd"]
+[ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://PokemonDS.ttf" id="3_tolam"]
 
 [node name="MessageManager" type="CanvasLayer" unique_id=825615373]
 script = ExtResource("1_addth")
@@ -41,7 +41,7 @@ theme_override_colors/font_shadow_color = Color(0.427451, 0.498039, 0.466667, 1)
 theme_override_constants/shadow_outline_size = 3
 theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
-theme_override_fonts/normal_font = ExtResource("2_5umrd")
+theme_override_fonts/normal_font = ExtResource("3_tolam")
 theme_override_font_sizes/normal_font_size = 40
 text = "Test"
 

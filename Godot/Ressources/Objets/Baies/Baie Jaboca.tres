@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://diig4sgbqrfad"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_yc5xd"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_2oaxf"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_3y61s"]
+[ext_resource type="Texture2D" uid="uid://dmjteqsop3608" path="res://Asset/Icones/Baies/Baie Jaboca.png" id="3_51svd"]
+[ext_resource type="Script" uid="uid://ddk8uut30411x" path="res://Scripts/ActionItem/EffetContrecoup.gd" id="3_lwsfc"]
+
+[sub_resource type="Resource" id="Resource_3y61s"]
+script = ExtResource("2_3y61s")
+fermete = 1
+epicee = false
+seche = false
+sucree = false
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[sub_resource type="Resource" id="Resource_nonvj"]
+script = ExtResource("3_lwsfc")
+declencheur = 1
+metadata/_custom_type_script = "uid://ddk8uut30411x"
+
+[resource]
+script = ExtResource("2_2oaxf")
+nom = "Baie Jaboca"
+description = "Le grappe de drupéoles qui compose cette Baie éclate en rythme si on la manipule avec trop de vigueur."
+icone = ExtResource("3_51svd")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_yc5xd")]([SubResource("Resource_3y61s"), SubResource("Resource_nonvj")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

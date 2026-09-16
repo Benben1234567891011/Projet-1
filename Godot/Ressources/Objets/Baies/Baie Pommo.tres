@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://yev1ek3iras2"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_t1p36"]
+[ext_resource type="Script" uid="uid://ddk8uut30411x" path="res://Scripts/ActionItem/EffetContrecoup.gd" id="2_a70qh"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_h6iei"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_l13wv"]
+[ext_resource type="Texture2D" uid="uid://b5rhhnhbsydjd" path="res://Asset/Icones/Baies/Baie Pommo.png" id="3_l13wv"]
+
+[sub_resource type="Resource" id="Resource_nonvj"]
+script = ExtResource("2_l13wv")
+fermete = 0
+seche = false
+sucree = false
+amere = false
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[sub_resource type="Resource" id="Resource_7n5ee"]
+script = ExtResource("2_a70qh")
+categorie = 1
+declencheur = 1
+metadata/_custom_type_script = "uid://ddk8uut30411x"
+
+[resource]
+script = ExtResource("2_h6iei")
+nom = "Baie Pommo"
+description = "Autrefois, les gens détachaient les morceaux supérieurs de cette Baie pour en faire des jouets."
+icone = ExtResource("3_l13wv")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_t1p36")]([SubResource("Resource_nonvj"), SubResource("Resource_7n5ee")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

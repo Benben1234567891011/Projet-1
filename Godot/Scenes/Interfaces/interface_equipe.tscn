@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cqadgpupqpcmb" path="res://Asset/Interface/Equipe/fond.png" id="2_q7ul3"]
 [ext_resource type="Texture2D" uid="uid://xa1lh2fxsy4f" path="res://Asset/Interface/Equipe/framefr.png" id="3_etrto"]
 [ext_resource type="PackedScene" uid="uid://dd1uuioyv0yb5" path="res://Scenes/Interfaces/Boutons/slot_pokemon.tscn" id="4_w0nw6"]
+[ext_resource type="PackedScene" uid="uid://decq0npepr67l" path="res://Scenes/Interfaces/InterfaceResumePokemon.tscn" id="5_q7ul3"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fxn3q"]
 bg_color = Color(1, 0, 0, 1)
@@ -53,3 +54,6 @@ offset_bottom = 96.0
 theme_override_font_sizes/font_size = 64
 theme_override_styles/normal = SubResource("StyleBoxFlat_fxn3q")
 text = "X"
+
+[node name="InterfaceResumePokemon" parent="." unique_id=923344570 instance=ExtResource("5_q7ul3")]
+layer = 2

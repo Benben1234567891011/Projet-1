@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c8dc131sr01vt"]
+
+[ext_resource type="Script" uid="uid://b6qk52du3cfws" path="res://Scenes/Entitées/PokemonSuiveur.gd" id="1_lxva8"]
+
+[node name="PokemonSuiveur" type="CharacterBody2D" unique_id=26997790]
+script = ExtResource("1_lxva8")
+decalage_pixels_bas = 8.0
+decalage_pixels_droite = 6.0
+decalage_pixels_gauche = 6.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=963010973]
+position = Vector2(16, 0)
+scale = Vector2(2, 2)

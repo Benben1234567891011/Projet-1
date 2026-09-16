@@ -10,6 +10,5 @@ func executer_effet_special(lanceur: PokemonInstance, cible: PokemonInstance, _m
 	if cible.statuts_volatils.has("vampigraine"):
 		print("❌ ", cible.nom, " a déjà une Vampigraine !")
 		return "ECHEC"
-	cible.statuts_volatils["vampigraine"] = lanceur
-	print("🌱 Une graine a été plantée sur ", cible.nom, " !")
+	BattleManager.appliquer_statut_volatil(cible, "vampigraine", lanceur)
 	return "OK"

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://kgvaa5avpxo0"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_01vs0"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_078n8"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_oq3n5"]
+[ext_resource type="Script" uid="uid://l1ef863he3tt" path="res://Scripts/ActionItem/EffetSoinGoutTenu.gd" id="3_q4oxi"]
+[ext_resource type="Texture2D" uid="uid://7uu7ef573ja1" path="res://Asset/Icones/Baies/Baie Papaya.png" id="4_ke6eh"]
+
+[sub_resource type="Resource" id="Resource_h5chs"]
+script = ExtResource("2_078n8")
+fermete = 1
+epicee = false
+seche = false
+sucree = false
+amere = false
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[sub_resource type="Resource" id="Resource_078n8"]
+script = ExtResource("3_q4oxi")
+saveur_baie = 0
+declencheur = 2
+metadata/_custom_type_script = "uid://l1ef863he3tt"
+
+[resource]
+script = ExtResource("2_oq3n5")
+nom = "Baie Papaya"
+description = "Cette BAIE est grosse et acide. Il lui faut au moins un jour pour pousser."
+icone = ExtResource("4_ke6eh")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_01vs0")]([SubResource("Resource_h5chs"), SubResource("Resource_078n8")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dfpfow6cs0bjm"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_17t86"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_p5s07"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_ykufc"]
+[ext_resource type="Script" uid="uid://bkf8buqic3m8g" path="res://Scripts/ActionItem/EffetReductionDegatsType.gd" id="3_twaew"]
+[ext_resource type="Texture2D" uid="uid://daswt83wdjtqg" path="res://Asset/Icones/Baies/Baie Panga.png" id="4_gk88o"]
+
+[sub_resource type="Resource" id="Resource_gi0ek"]
+script = ExtResource("2_p5s07")
+fermete = 0
+seche = false
+sucree = false
+amere = false
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[sub_resource type="Resource" id="Resource_p5s07"]
+script = ExtResource("3_twaew")
+type_concerne = 11
+declencheur = 1
+metadata/_custom_type_script = "uid://bkf8buqic3m8g"
+
+[resource]
+script = ExtResource("2_ykufc")
+nom = "Baie Panga"
+description = "Le fleur poussant sur le dessus de cette Baie attire les Pokémon Insecte grâce à ses longs pétales flottant au vent."
+icone = ExtResource("4_gk88o")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_17t86")]([SubResource("Resource_gi0ek"), SubResource("Resource_p5s07")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

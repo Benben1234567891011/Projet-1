@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://ttqa2u6c3whc"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_jr5ot"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_6kps6"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_38x7s"]
+[ext_resource type="Script" uid="uid://qcnexy4i4bg6" path="res://Scripts/ActionItem/EffetBoostStatSurPV.gd" id="3_kuqow"]
+[ext_resource type="Script" uid="uid://bk6s1yy3nhtqm" path="res://Scripts/ModifStat.gd" id="4_ilbvi"]
+[ext_resource type="Texture2D" uid="uid://c7g8a1b0sitx5" path="res://Asset/Icones/Baies/Baie Micle.png" id="5_nkju5"]
+
+[sub_resource type="Resource" id="Resource_qloec"]
+script = ExtResource("2_38x7s")
+fermete = 1
+epicee = false
+amere = false
+acide = false
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[sub_resource type="Resource" id="Resource_38x7s"]
+script = ExtResource("4_ilbvi")
+statistique = 6
+metadata/_custom_type_script = "uid://bk6s1yy3nhtqm"
+
+[sub_resource type="Resource" id="Resource_ann7m"]
+script = ExtResource("3_kuqow")
+stats_concernee = Array[ExtResource("4_ilbvi")]([SubResource("Resource_38x7s")])
+declencheur = 2
+metadata/_custom_type_script = "uid://qcnexy4i4bg6"
+
+[resource]
+script = ExtResource("2_6kps6")
+nom = "Baie Micle"
+description = "Cette Baie a une saveur très sèche. En accompagnement, elle a la particularité de donner un goût sucré aux aliments."
+icone = ExtResource("5_nkju5")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_jr5ot")]([SubResource("Resource_qloec"), SubResource("Resource_ann7m")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://cq1771x38xnlr"]
+
+[ext_resource type="Texture2D" uid="uid://cv0up4fr74r6e" path="res://Asset/Interface/battlebar_gender.png" id="1_rdy3e"]
+
+[resource]
+atlas = ExtResource("1_rdy3e")
+region = Rect2(0, 0, 7, 10)

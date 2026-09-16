@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="EffetSoinPV" format=3 uid="uid://bpfo124if1eh5"]
+[gd_resource type="Resource" script_class="EffetSoinPV" format=3 uid="uid://dcve8lobsxt84"]
 
 [ext_resource type="Script" uid="uid://blvb16j6k81ym" path="res://Scripts/ActionItem/EffetSoin.gd" id="1_xvug7"]
 
 [resource]
 script = ExtResource("1_xvug7")
-metadata/_custom_type_script = "uid://blvb16j6k81ym"
+metadata/_custom_type_script = "uid://dhlo1ror03jid"

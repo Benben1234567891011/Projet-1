@@ -5,11 +5,13 @@
 [ext_resource type="Script" uid="uid://b5yvophs3qpue" path="res://Scripts/Mouvement.gd" id="2_l85yd"]
 [ext_resource type="Script" uid="uid://drd7qkobrndle" path="res://Scripts/collision_ray_cast_2d.gd" id="4_7j7mc"]
 [ext_resource type="SpriteFrames" uid="uid://6ow6iyxqy2lk" path="res://Ressources/SpriteFrames/Joueur/joueur_garcon_sprite_frames.tres" id="4_umn3c"]
+[ext_resource type="PackedScene" uid="uid://c8dc131sr01vt" path="res://Scenes/Entitées/PokemonSuiveur.tscn" id="6_0wo10"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v1dce"]
 size = Vector2(32, 32)
 
 [node name="Joueur" type="CharacterBody2D" unique_id=995675222 groups=["Joueur"]]
+y_sort_enabled = true
 script = ExtResource("1_wr1qv")
 
 [node name="Collisions" type="CollisionShape2D" parent="." unique_id=676150284]
@@ -43,3 +45,6 @@ script = ExtResource("4_7j7mc")
 [node name="MachineEtat" type="Node" parent="." unique_id=1678142355]
 
 [node name="Roam" type="Node" parent="MachineEtat" unique_id=1650226880]
+
+[node name="PokemonSuiveur" parent="." unique_id=26997790 instance=ExtResource("6_0wo10")]
+y_sort_enabled = true

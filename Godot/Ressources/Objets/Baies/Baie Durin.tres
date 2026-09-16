@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://g68aryrqnsoa"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_f0wmv"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_5acvf"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_id23s"]
+[ext_resource type="Texture2D" uid="uid://rf3nkbelrpdl" path="res://Asset/Icones/Baies/Baie Durin.png" id="3_0qs0s"]
+
+[sub_resource type="Resource" id="Resource_id23s"]
+script = ExtResource("2_id23s")
+epicee = false
+seche = false
+sucree = false
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[resource]
+script = ExtResource("2_5acvf")
+nom = "Baie Durin"
+description = "Une BAIE tellement amère que personne n'en a jamais mangé telle quelle."
+icone = ExtResource("3_0qs0s")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_f0wmv")]([SubResource("Resource_id23s")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

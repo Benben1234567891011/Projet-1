@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://ef5hn7p1hgmo"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_ub7xp"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_hnmvx"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_wql3i"]
+[ext_resource type="Script" uid="uid://dth43gcykuuos" path="res://Scripts/ActionItem/EffetSoinStatutVolatilTenu.gd" id="3_mhtj4"]
+[ext_resource type="Texture2D" uid="uid://cn4o2pkx0epup" path="res://Asset/Icones/Baies/Baie Kika.png" id="3_qeanr"]
+
+[sub_resource type="Resource" id="Resource_wql3i"]
+script = ExtResource("2_wql3i")
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[sub_resource type="Resource" id="Resource_nonvj"]
+script = ExtResource("3_mhtj4")
+statut_volatil = "confusion"
+declencheur = 3
+metadata/_custom_type_script = "uid://dth43gcykuuos"
+
+[resource]
+script = ExtResource("2_hnmvx")
+nom = "Baie Kika"
+description = "Adore le soleil. La BAIE prend une couleur vive si elle y est exposée."
+icone = ExtResource("3_qeanr")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_ub7xp")]([SubResource("Resource_wql3i"), SubResource("Resource_nonvj")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

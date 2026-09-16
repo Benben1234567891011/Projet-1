@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://i2wwyxflvceh"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_sprgs"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_6rxqu"]
+[ext_resource type="Texture2D" uid="uid://ch0uptxwgdxyp" path="res://Asset/Icones/Baies/Baie Alga.png" id="3_i7gsw"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="4_tsste"]
+
+[sub_resource type="Resource" id="Resource_4xtwt"]
+script = ExtResource("2_6rxqu")
+epicee = false
+sucree = false
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[resource]
+script = ExtResource("4_tsste")
+nom = "Baie Alga"
+description = "Une variété rare en forme de racine. Donne une très grande fleur."
+icone = ExtResource("3_i7gsw")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_sprgs")]([SubResource("Resource_4xtwt")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

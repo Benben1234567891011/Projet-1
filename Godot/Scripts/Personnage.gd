@@ -58,12 +58,10 @@ static func from_dict(d: Dictionary) -> Personnage:
 	perso.argent = d.get("argent", 0)
 	perso.rival_nom = d.get("rival_nom", "")
 	perso.rival_genre = d.get("rival_genre", "")
-	var data_equipe = d.get("equipe", [])
-	if data_equipe is Array:
-		perso.equipe.assign(data_equipe)
-	var data_pc = d.get("pc_boites", [])
-	if data_pc is Array:
-		perso.pc_boites.assign(data_pc)
+	if d.has("equipe") and d["equipe"] is Array:
+		perso.equipe.assign(d["equipe"])
+	if d.has("pc_boites") and d["pc_boites"] is Array:
+		perso.pc_boites.assign(d["pc_boites"])
 	if perso.pc_boites.is_empty():
 		for i in range(32):
 			var boite_vide = []

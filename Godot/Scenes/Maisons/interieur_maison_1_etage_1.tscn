@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://cdgmm7b80bj45"]
 
 [ext_resource type="Texture2D" uid="uid://7nke286rhl6q" path="res://Asset/DP_Interieur_part1.png" id="1_aggl0"]
+[ext_resource type="Script" uid="uid://bamm1d4unfeu5" path="res://Scripts/DonneesMap.gd" id="1_qlakp"]
 [ext_resource type="TileSet" uid="uid://bel5nrksxpjso" path="res://Ressources/meubles_interieur_maison.tres" id="2_m28q4"]
 [ext_resource type="TileSet" uid="uid://0ih8jdppl4yu" path="res://Ressources/lit.tres" id="3_homer"]
 [ext_resource type="TileSet" uid="uid://dn8keuup3a7i0" path="res://Ressources/plantes_interieur_maison.tres" id="4_35q8u"]
@@ -10,14 +11,14 @@
 [ext_resource type="Script" uid="uid://u7e3y1kw2f6a" path="res://Scripts/pc.gd" id="7_d5521"]
 [ext_resource type="PackedScene" uid="uid://bys4vtjylsh5q" path="res://Scenes/joueur.tscn" id="8_qlakp"]
 [ext_resource type="PackedScene" uid="uid://bcy0s2fm75nxf" path="res://Scenes/canvas_layer.tscn" id="9_0abew"]
-[ext_resource type="PackedScene" uid="uid://b8odvekqqdm3u" path="res://Scenes/PNJ/Objets/télé_1.tscn" id="9_bw1in"]
+[ext_resource type="PackedScene" uid="uid://b8odvekqqdm3u" path="res://Scenes/Entitées/PNJ/Objets/télé_1.tscn" id="9_bw1in"]
 [ext_resource type="PackedScene" uid="uid://b7tc2k648ws8o" path="res://Scenes/message_manager.tscn" id="10_ta183"]
-[ext_resource type="PackedScene" uid="uid://dqpbvmaqr8vck" path="res://Scenes/interface_pc.tscn" id="11_5d1i4"]
-[ext_resource type="PackedScene" uid="uid://pc582xwmqarr" path="res://Scenes/interface_courrier.tscn" id="12_x8tw6"]
+[ext_resource type="PackedScene" uid="uid://dqpbvmaqr8vck" path="res://Scenes/Interfaces/interface_pc.tscn" id="11_5d1i4"]
+[ext_resource type="PackedScene" uid="uid://pc582xwmqarr" path="res://Scenes/Interfaces/interface_courrier.tscn" id="12_x8tw6"]
 [ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="13_sw3vf"]
 [ext_resource type="Script" uid="uid://dlagk381i4bve" path="res://Scripts/precharge_scene.gd" id="14_aggl0"]
-[ext_resource type="PackedScene" uid="uid://hoffda2xm6lq" path="res://Scenes/interface_son.tscn" id="14_homer"]
-[ext_resource type="PackedScene" uid="uid://cmltbq6hs2671" path="res://Scenes/interface_inventaire.tscn" id="15_35q8u"]
+[ext_resource type="PackedScene" uid="uid://hoffda2xm6lq" path="res://Scenes/Interfaces/interface_son.tscn" id="14_homer"]
+[ext_resource type="PackedScene" uid="uid://cmltbq6hs2671" path="res://Scenes/Interfaces/interface_inventaire.tscn" id="15_35q8u"]
 [ext_resource type="PackedScene" uid="uid://cp8rc4xmu4tju" path="res://Scenes/ClavierVirtuel/saisie_clavier_virtuel.tscn" id="17_xqwqe"]
 [ext_resource type="PackedScene" uid="uid://b8ddvhdfis7j4" path="res://Scenes/Interfaces/interface_equipe.tscn" id="18_d5521"]
 
@@ -1429,6 +1430,9 @@ size = Vector2(448, 64)
 
 [node name="InterieurMaison1Etage1" type="Node2D" unique_id=1481617412]
 z_index = 10
+script = ExtResource("1_qlakp")
+nom_lieu = "Maison Bourg Serein"
+musique_bgm = ExtResource("7_bw1in")
 
 [node name="Tiles" type="Node2D" parent="." unique_id=1085182026]
 
@@ -1507,7 +1511,6 @@ position = Vector2(160, 64)
 position = Vector2(192, 64)
 
 [node name="Joueur" parent="." unique_id=783764784 instance=ExtResource("8_qlakp")]
-y_sort_enabled = true
 position = Vector2(288, 160)
 
 [node name="TouchControl" parent="." unique_id=2106742817 instance=ExtResource("9_0abew")]

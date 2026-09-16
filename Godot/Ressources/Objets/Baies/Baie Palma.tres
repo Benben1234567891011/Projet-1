@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cbha0xdshslx3"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_feu8r"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_5mokf"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_6t3x5"]
+[ext_resource type="Texture2D" uid="uid://86wcqx7shgym" path="res://Asset/Icones/Baies/Baie Palma.png" id="3_duony"]
+
+[sub_resource type="Resource" id="Resource_5mokf"]
+script = ExtResource("2_5mokf")
+fermete = 0
+epicee = false
+amere = false
+acide = false
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[resource]
+script = ExtResource("2_6t3x5")
+nom = "Baie Palma"
+description = "Dérive sur la mer. On ne sait pas d'où elle provient."
+icone = ExtResource("3_duony")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_feu8r")]([SubResource("Resource_5mokf")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

@@ -18,8 +18,7 @@ func executer_effet_special(lanceur: PokemonInstance, cible: PokemonInstance, _m
 			var sacrifice = floor(lanceur.stats_max["pv"] / 2.0)
 			lanceur.pv_actuels -= sacrifice
 			print("👻 ", lanceur.nom, " sacrifie ", sacrifice, " PV pour lancer une malédiction !")
-			cible.statut["malediction"] = true
-			print("🔮 ", cible.nom, " est maudit !")
+			BattleManager.appliquer_statut_volatil(cible, "malediction", true)
 		else:
 			print("💪 ", lanceur.nom, " se concentre...")
 			lanceur.modifier_etage_stat(ModifStat.Stat.VITESSE, -1)

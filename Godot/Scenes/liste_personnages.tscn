@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cx6hqppe4bab6"]
 
 [ext_resource type="Script" uid="uid://7mub76iudcoe" path="res://Scripts/liste_personnages.gd" id="1_0bcfw"]
-[ext_resource type="FontFile" uid="uid://cvh0raoov4slx" path="res://pokemon-emerald.ttf" id="1_7fgol"]
+[ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://PokemonDS.ttf" id="2_0bcfw"]
 [ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="3_m6ncq"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hux7u"]
@@ -45,7 +45,7 @@ offset_left = 256.0
 offset_top = 352.0
 offset_right = 896.0
 offset_bottom = 448.0
-theme_override_fonts/font = ExtResource("1_7fgol")
+theme_override_fonts/font = ExtResource("2_0bcfw")
 theme_override_font_sizes/font_size = 70
 theme_override_styles/normal = SubResource("StyleBoxFlat_hux7u")
 text = "Nouveau"
@@ -56,7 +56,7 @@ offset_left = 256.0
 offset_top = 448.0
 offset_right = 896.0
 offset_bottom = 544.0
-theme_override_fonts/font = ExtResource("1_7fgol")
+theme_override_fonts/font = ExtResource("2_0bcfw")
 theme_override_font_sizes/font_size = 70
 theme_override_styles/normal = SubResource("StyleBoxFlat_0bcfw")
 text = "Deconnexion"
