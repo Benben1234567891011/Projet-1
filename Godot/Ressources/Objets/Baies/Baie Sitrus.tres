@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://ccarteav03epn"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_hsg5d"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_4rrkn"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_gpoco"]
+[ext_resource type="Script" uid="uid://bnyccbu37p806" path="res://Scripts/ActionItem/EffetSoinSeuil.gd" id="3_fhopm"]
+[ext_resource type="Texture2D" uid="uid://mjrghhvb20of" path="res://Asset/Icones/Baies/Baie Sitrus.png" id="4_fpj3q"]
+
+[sub_resource type="Resource" id="Resource_gpoco"]
+script = ExtResource("2_4rrkn")
+fermete = 3
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[sub_resource type="Resource" id="Resource_b61e7"]
+script = ExtResource("3_fhopm")
+type_soin = "POURCENTAGE"
+declencheur = 2
+metadata/_custom_type_script = "uid://bnyccbu37p806"
+
+[resource]
+script = ExtResource("2_gpoco")
+nom = "Baie Sitrus"
+description = "Variété proche de l'ORAN. Cette grosse BAIE a une saveur pleine."
+icone = ExtResource("4_fpj3q")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_hsg5d")]([SubResource("Resource_gpoco"), SubResource("Resource_b61e7")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

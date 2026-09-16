@@ -23,7 +23,7 @@ enum CourbeExp {
 @export_group("Identité")
 @export var id_pokedex: int = 1
 @export var nom: String = ""
-@export var categorie: String = "Pokemon ???"
+@export var categorie: String = "Pokémon ???"
 @export_multiline var description: String = ""
 @export var cri: AudioStream
 
@@ -115,3 +115,30 @@ func get_icone(genre: int, est_shiny: bool) -> Texture2D:
 		if genre == 2 and icone_femelle:
 			icone_finale = icone_femelle
 	return icone_finale
+
+func get_sprite_frames_map(poke: PokemonInstance) -> SpriteFrames:
+	if poke.est_shiny and sprite_frames_map_shiny != null:
+		return sprite_frames_map_shiny
+	return sprite_frames_map_normal
+
+func get_xp_necessaire_pour_niveau(n: int) -> int:
+	var lvl = float(n)
+	match courbe_experience:
+		CourbeExp.EXP_600_000:
+			if lvl <= 50: return floor((pow(lvl, 3) * (100.0 - lvl)) / 50.0)
+			if lvl <= 50: return floor((pow(lvl, 3) * (150.0 - lvl)) / 100.0)
+			if lvl <= 50: return floor((pow(lvl, 3) * floor((1911.0 - 10.0 * lvl) / 3.0)) / 500.0)
+			return floor((pow(lvl, 3) * (160.0 - lvl)) / 100.0)
+		CourbeExp.EXP_800_000:
+			return floor(0.8 * pow(lvl, 3))
+		CourbeExp.EXP_1_000_000:
+			return floor(pow(lvl, 3))
+		CourbeExp.EXP_1_059_860:
+			return floor(1.2 * pow(lvl, 3) - 15.0 * pow(lvl, 2) + 100.0 * lvl - 140.0)
+		CourbeExp.EXP_1_250_000:
+			return floor(1.25 * pow(lvl, 3))
+		CourbeExp.EXP_1_640_000:
+			if lvl <= 15: return floor(pow(lvl, 3) * ((floor((lvl + 1.0) / 3.0) + 24.0) / 50.0))
+			if lvl <= 36: return floor(pow(lvl, 3) * ((lvl + 14.0) / 50.0))
+			return floor(pow(lvl, 3) * ((floor(lvl / 2.0) + 32.0) /50.0))
+	return 0

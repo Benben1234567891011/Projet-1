@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://bnsuxjd62rtfd"]
 
+[ext_resource type="Script" uid="uid://bamm1d4unfeu5" path="res://Scripts/DonneesMap.gd" id="1_2fbeq"]
 [ext_resource type="Texture2D" uid="uid://7nke286rhl6q" path="res://Asset/DP_Interieur_part1.png" id="1_ievm3"]
 [ext_resource type="TileSet" uid="uid://0ih8jdppl4yu" path="res://Ressources/lit.tres" id="2_1cvsl"]
 [ext_resource type="TileSet" uid="uid://dn8keuup3a7i0" path="res://Ressources/plantes_interieur_maison.tres" id="3_jl28b"]
@@ -7,15 +8,15 @@
 [ext_resource type="AudioStream" uid="uid://b3qfef1aeshtu" path="res://Audio/bgm/lyra.ogg" id="5_1xx6g"]
 [ext_resource type="PackedScene" uid="uid://bys4vtjylsh5q" path="res://Scenes/joueur.tscn" id="5_wf7f6"]
 [ext_resource type="PackedScene" uid="uid://bcy0s2fm75nxf" path="res://Scenes/canvas_layer.tscn" id="6_1xx6g"]
-[ext_resource type="PackedScene" uid="uid://kqxfoo7fc681" path="res://Scenes/PNJ/Objets/pc_1.tscn" id="6_wf7f6"]
-[ext_resource type="PackedScene" uid="uid://uvbyfa1jtt5l" path="res://Scenes/PNJ/Objets/blibliothèque1.tscn" id="7_1xx6g"]
+[ext_resource type="PackedScene" uid="uid://kqxfoo7fc681" path="res://Scenes/Entitées/PNJ/Objets/pc_1.tscn" id="6_wf7f6"]
+[ext_resource type="PackedScene" uid="uid://uvbyfa1jtt5l" path="res://Scenes/Entitées/PNJ/Objets/blibliothèque1.tscn" id="7_1xx6g"]
 [ext_resource type="PackedScene" uid="uid://b7tc2k648ws8o" path="res://Scenes/message_manager.tscn" id="7_nnbce"]
-[ext_resource type="PackedScene" uid="uid://dqpbvmaqr8vck" path="res://Scenes/interface_pc.tscn" id="8_l6kmd"]
-[ext_resource type="PackedScene" uid="uid://pc582xwmqarr" path="res://Scenes/interface_courrier.tscn" id="9_2fbeq"]
+[ext_resource type="PackedScene" uid="uid://dqpbvmaqr8vck" path="res://Scenes/Interfaces/interface_pc.tscn" id="8_l6kmd"]
+[ext_resource type="PackedScene" uid="uid://pc582xwmqarr" path="res://Scenes/Interfaces/interface_courrier.tscn" id="9_2fbeq"]
 [ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="10_dovw2"]
 [ext_resource type="Script" uid="uid://dlagk381i4bve" path="res://Scripts/precharge_scene.gd" id="11_eg6ui"]
-[ext_resource type="PackedScene" uid="uid://hoffda2xm6lq" path="res://Scenes/interface_son.tscn" id="11_jl28b"]
-[ext_resource type="PackedScene" uid="uid://cmltbq6hs2671" path="res://Scenes/interface_inventaire.tscn" id="12_boy72"]
+[ext_resource type="PackedScene" uid="uid://hoffda2xm6lq" path="res://Scenes/Interfaces/interface_son.tscn" id="11_jl28b"]
+[ext_resource type="PackedScene" uid="uid://cmltbq6hs2671" path="res://Scenes/Interfaces/interface_inventaire.tscn" id="12_boy72"]
 [ext_resource type="PackedScene" uid="uid://cp8rc4xmu4tju" path="res://Scenes/ClavierVirtuel/saisie_clavier_virtuel.tscn" id="15_nnbce"]
 [ext_resource type="PackedScene" uid="uid://b8ddvhdfis7j4" path="res://Scenes/Interfaces/interface_equipe.tscn" id="16_l6kmd"]
 
@@ -14208,6 +14209,9 @@ size = Vector2(103.905, 25)
 size = Vector2(384, 64)
 
 [node name="InterieurMaison3Etage1" type="Node2D" unique_id=1269704051]
+script = ExtResource("1_2fbeq")
+nom_lieu = "Laboratoire Prof. Chen"
+musique_bgm = ExtResource("5_1xx6g")
 
 [node name="Tiles" type="Node2D" parent="." unique_id=658254180]
 

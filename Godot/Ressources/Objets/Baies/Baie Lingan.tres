@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://1qxucdf661cd"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_jfjxk"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_b4vg5"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_gx4hk"]
+[ext_resource type="Script" uid="uid://qcnexy4i4bg6" path="res://Scripts/ActionItem/EffetBoostStatSurPV.gd" id="3_xduxl"]
+[ext_resource type="Script" uid="uid://bk6s1yy3nhtqm" path="res://Scripts/ModifStat.gd" id="4_jr6dj"]
+[ext_resource type="Texture2D" uid="uid://dys8fbujlmwpl" path="res://Asset/Icones/Baies/Baie Lingan.png" id="5_g8k64"]
+
+[sub_resource type="Resource" id="Resource_wv73l"]
+script = ExtResource("2_gx4hk")
+fermete = 3
+epicee = false
+acide = false
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[sub_resource type="Resource" id="Resource_3u36g"]
+script = ExtResource("4_jr6dj")
+statistique = 1
+metadata/_custom_type_script = "uid://bk6s1yy3nhtqm"
+
+[sub_resource type="Resource" id="Resource_7ctxv"]
+script = ExtResource("3_xduxl")
+stats_concernee = Array[ExtResource("4_jr6dj")]([SubResource("Resource_3u36g")])
+declencheur = 2
+metadata/_custom_type_script = "uid://qcnexy4i4bg6"
+
+[resource]
+script = ExtResource("2_b4vg5")
+nom = "Baie Lingan"
+description = "Une BAIE mystérieuse, censée contenir le pouvoir de la terre."
+icone = ExtResource("5_g8k64")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_jfjxk")]([SubResource("Resource_wv73l"), SubResource("Resource_7ctxv")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

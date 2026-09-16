@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://blsdep1xmwmyt"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_55ebi"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_c7xbn"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_eex1w"]
+[ext_resource type="Texture2D" uid="uid://d3kwb25iai3sp" path="res://Asset/Icones/Baies/Baie Ceriz.png" id="3_8631n"]
+[ext_resource type="Script" uid="uid://s0mgbruc7225" path="res://Scripts/ActionItem/EffetSoinStatutTenu.gd" id="3_jrr4e"]
+
+[sub_resource type="Resource" id="Resource_c7xbn"]
+script = ExtResource("2_c7xbn")
+fermete = 1
+seche = false
+sucree = false
+amere = false
+acide = false
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[sub_resource type="Resource" id="Resource_8631n"]
+script = ExtResource("3_jrr4e")
+declencheur = 3
+metadata/_custom_type_script = "uid://s0mgbruc7225"
+
+[resource]
+script = ExtResource("2_eex1w")
+nom = "Baie Ceriz"
+description = "Donne de belles et délicates fleurs. Cette Baie rouge vif est très épicée."
+icone = ExtResource("3_8631n")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_55ebi")]([SubResource("Resource_c7xbn"), SubResource("Resource_8631n")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

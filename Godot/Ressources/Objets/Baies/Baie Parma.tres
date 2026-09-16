@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cimoe22vserg2"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_4ss32"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_0i5a4"]
+[ext_resource type="Texture2D" uid="uid://cp142rxsclk4n" path="res://Asset/Icones/Baies/Baie Parma.png" id="2_auqgd"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_saf2n"]
+[ext_resource type="Script" uid="uid://bkf8buqic3m8g" path="res://Scripts/ActionItem/EffetReductionDegatsType.gd" id="3_saf2n"]
+
+[sub_resource type="Resource" id="Resource_5ncdv"]
+script = ExtResource("2_saf2n")
+fermete = 0
+epicee = false
+seche = false
+amere = false
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[sub_resource type="Resource" id="Resource_5mokf"]
+script = ExtResource("3_saf2n")
+type_concerne = 4
+declencheur = 1
+metadata/_custom_type_script = "uid://bkf8buqic3m8g"
+
+[resource]
+script = ExtResource("2_0i5a4")
+nom = "Baie Parma"
+description = "L'énergie des éclairs est aspirée par la plante, ce qui fait pousser une Baie riche et charnue."
+icone = ExtResource("2_auqgd")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_4ss32")]([SubResource("Resource_5ncdv"), SubResource("Resource_5mokf")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

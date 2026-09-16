@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://d3fjjm7nxnsit"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_thctq"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_5eo65"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_t775n"]
+[ext_resource type="Script" uid="uid://qcnexy4i4bg6" path="res://Scripts/ActionItem/EffetBoostStatSurPV.gd" id="3_j3cgt"]
+[ext_resource type="Script" uid="uid://bk6s1yy3nhtqm" path="res://Scripts/ModifStat.gd" id="4_pk5gp"]
+[ext_resource type="Texture2D" uid="uid://d0tj88lir1kgb" path="res://Asset/Icones/Baies/Baie Pitaye.png" id="5_mkqkg"]
+
+[sub_resource type="Resource" id="Resource_6ctfa"]
+script = ExtResource("2_5eo65")
+fermete = 3
+seche = false
+sucree = false
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[sub_resource type="Resource" id="Resource_5eo65"]
+script = ExtResource("4_pk5gp")
+statistique = 2
+metadata/_custom_type_script = "uid://bk6s1yy3nhtqm"
+
+[sub_resource type="Resource" id="Resource_s1hfs"]
+script = ExtResource("3_j3cgt")
+stats_concernee = Array[ExtResource("4_pk5gp")]([SubResource("Resource_5eo65")])
+declencheur = 2
+metadata/_custom_type_script = "uid://qcnexy4i4bg6"
+
+[resource]
+script = ExtResource("2_t775n")
+nom = "Baie Pitaye"
+description = "Une BAIE mystérieuse, censée contenir le pouvoir de la vie."
+icone = ExtResource("5_mkqkg")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_thctq")]([SubResource("Resource_6ctfa"), SubResource("Resource_s1hfs")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

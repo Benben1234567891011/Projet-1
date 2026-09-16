@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b38evsx0k4avm"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_msspe"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_h8t80"]
+[ext_resource type="Texture2D" uid="uid://c07p0nf0ep1j4" path="res://Asset/Icones/Baies/Baie Tronci.png" id="3_b1v8a"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="4_ds57l"]
+
+[sub_resource type="Resource" id="Resource_4ban7"]
+script = ExtResource("2_h8t80")
+fermete = 4
+seche = false
+sucree = false
+amere = false
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[resource]
+script = ExtResource("4_ds57l")
+nom = "Baie Tronci"
+description = "Très acide. Une bouchée suffit à perdre le goût pendant trois jours."
+icone = ExtResource("3_b1v8a")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_msspe")]([SubResource("Resource_4ban7")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

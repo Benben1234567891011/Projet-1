@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://b43yja8rltoci"]
 
 [ext_resource type="Texture2D" uid="uid://lvr56y2naou5" path="res://Asset/p5396611.png" id="1_bj73f"]
+[ext_resource type="Script" uid="uid://bamm1d4unfeu5" path="res://Scripts/DonneesMap.gd" id="1_p11b8"]
 [ext_resource type="Texture2D" uid="uid://3l41cgx1i4fg" path="res://Asset/basic.png" id="1_stckw"]
 [ext_resource type="Texture2D" uid="uid://emek5u2cqsio" path="res://Asset/eau.png" id="2_u1s86"]
 [ext_resource type="Texture2D" uid="uid://cl57dwf540wlf" path="res://Asset/tileset_johto_1_part2.png" id="3_0j1fl"]
@@ -20,17 +21,17 @@
 [ext_resource type="Texture2D" uid="uid://c1gp1f017akev" path="res://Asset/tileset_dp_2_part1.png" id="23_ysfur"]
 [ext_resource type="PackedScene" uid="uid://cb3ct3wwfyspi" path="res://Scenes/pnj_capitaine1.tscn" id="24_xrama"]
 [ext_resource type="PackedScene" uid="uid://d14iffnoki04b" path="res://Scenes/pnj_bloc_b_serein.tscn" id="25_0j1fl"]
-[ext_resource type="PackedScene" uid="uid://dfxadp8w4ssqi" path="res://Scenes/PNJ/Objets/porte.tscn" id="25_aed4s"]
+[ext_resource type="PackedScene" uid="uid://dfxadp8w4ssqi" path="res://Scenes/Entitées/PNJ/Objets/porte.tscn" id="25_aed4s"]
 [ext_resource type="PackedScene" uid="uid://b7tc2k648ws8o" path="res://Scenes/message_manager.tscn" id="26_gy8kw"]
 [ext_resource type="PackedScene" uid="uid://cemuqc6eptvte" path="res://Scenes/scene_trigger.tscn" id="28_0j1fl"]
 [ext_resource type="PackedScene" uid="uid://b8ddvhdfis7j4" path="res://Scenes/Interfaces/interface_equipe.tscn" id="29_4c4mg"]
 [ext_resource type="AudioStream" uid="uid://b3qfef1aeshtu" path="res://Audio/bgm/lyra.ogg" id="29_gb4ee"]
 [ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="29_k2lrx"]
-[ext_resource type="PackedScene" uid="uid://dqpbvmaqr8vck" path="res://Scenes/interface_pc.tscn" id="29_p11b8"]
+[ext_resource type="PackedScene" uid="uid://dqpbvmaqr8vck" path="res://Scenes/Interfaces/interface_pc.tscn" id="29_p11b8"]
 [ext_resource type="Script" uid="uid://dlagk381i4bve" path="res://Scripts/precharge_scene.gd" id="30_7fdfu"]
-[ext_resource type="PackedScene" uid="uid://pc582xwmqarr" path="res://Scenes/interface_courrier.tscn" id="30_u0xu4"]
-[ext_resource type="PackedScene" uid="uid://hoffda2xm6lq" path="res://Scenes/interface_son.tscn" id="32_6b3ef"]
-[ext_resource type="PackedScene" uid="uid://cmltbq6hs2671" path="res://Scenes/interface_inventaire.tscn" id="33_gb4ee"]
+[ext_resource type="PackedScene" uid="uid://pc582xwmqarr" path="res://Scenes/Interfaces/interface_courrier.tscn" id="30_u0xu4"]
+[ext_resource type="PackedScene" uid="uid://hoffda2xm6lq" path="res://Scenes/Interfaces/interface_son.tscn" id="32_6b3ef"]
+[ext_resource type="PackedScene" uid="uid://cmltbq6hs2671" path="res://Scenes/Interfaces/interface_inventaire.tscn" id="33_gb4ee"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_m8kce"]
 texture = ExtResource("1_stckw")
@@ -9681,6 +9682,9 @@ sources/1 = SubResource("TileSetAtlasSource_3g3kj")
 [node name="BourgSerein2" type="Node2D" unique_id=1021998784]
 y_sort_enabled = true
 position = Vector2(0, 16)
+script = ExtResource("1_p11b8")
+nom_lieu = "Bourg Serein"
+musique_bgm = ExtResource("29_gb4ee")
 
 [node name="Tiles" type="Node2D" parent="." unique_id=153203180]
 
@@ -9755,7 +9759,6 @@ distance_vision = 1
 position = Vector2(2304, 1551)
 
 [node name="Joueur" parent="." unique_id=122677280 instance=ExtResource("22_bgyiy")]
-y_sort_enabled = true
 position = Vector2(1856, 1007)
 
 [node name="TouchControl" parent="." unique_id=568664281 instance=ExtResource("23_gy8kw")]

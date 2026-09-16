@@ -52,8 +52,6 @@ func changer_scene(chemin_scene: String, nom_spawn: String):
 	if ResourceLoader.load_threaded_get_status(chemin_scene) == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
 		ResourceLoader.load_threaded_request(chemin_scene)
 	
-	SoundManager.play_bgm(SoundManager.prochaine_musique)
-	
 	# Attend que la scene soit bien installee
 	var status = ResourceLoader.load_threaded_get_status(chemin_scene)
 	while status != ResourceLoader.THREAD_LOAD_LOADED:

@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bem4lfowebu1o"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_vj7n0"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_1n2a8"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_hyq17"]
+[ext_resource type="Texture2D" uid="uid://dflys152s6vqr" path="res://Asset/Icones/Baies/Baie Chérim.png" id="3_di3kf"]
+[ext_resource type="Script" uid="uid://c61c4ykuhnhhf" path="res://Scripts/ActionItem/EffetPrioriteSurPV.gd" id="3_jxexa"]
+
+[sub_resource type="Resource" id="Resource_hyq17"]
+script = ExtResource("2_hyq17")
+fermete = 4
+epicee = false
+seche = false
+acide = false
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[sub_resource type="Resource" id="Resource_nonvj"]
+script = ExtResource("3_jxexa")
+declencheur = 2
+metadata/_custom_type_script = "uid://c61c4ykuhnhhf"
+
+[resource]
+script = ExtResource("2_1n2a8")
+nom = "Baie Chérim"
+description = "La chair que renferme la peau dure de cette Baie est sucrée et crémeuse."
+icone = ExtResource("3_di3kf")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_vj7n0")]([SubResource("Resource_hyq17"), SubResource("Resource_nonvj")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

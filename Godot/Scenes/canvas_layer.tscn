@@ -6,8 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://d21mi8hq0pimy" path="res://Scenes/bouton_b.tscn" id="3_0qrqu"]
 [ext_resource type="PackedScene" uid="uid://c5e4ilpuqui2s" path="res://Scenes/bouton_menu.tscn" id="5_rfa7q"]
 [ext_resource type="PackedScene" uid="uid://bx56x4qxi2tsm" path="res://Scenes/bouton_sac.tscn" id="6_rfa7q"]
-[ext_resource type="Texture2D" uid="uid://ctco7kv6r1yi7" path="res://Bouton Sac-20260607-190016-frame0.png" id="7_awx85"]
-[ext_resource type="FontFile" uid="uid://cvh0raoov4slx" path="res://pokemon-emerald.ttf" id="7_rfa7q"]
+[ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://PokemonDS.ttf" id="7_okafh"]
 [ext_resource type="Texture2D" uid="uid://d0u64u50flwul" path="res://Bouton Courrier-20260607-184050-frame0.png" id="8_awx85"]
 [ext_resource type="Texture2D" uid="uid://bf8ufha0i4p6r" path="res://Bouton Son-20260607-190450-frame0.png" id="10_awx85"]
 [ext_resource type="PackedScene" uid="uid://bjnic1mkibc7e" path="res://Scenes/Interfaces/Boutons/bouton_equipe.tscn" id="11_okafh"]
@@ -35,7 +34,7 @@ position = Vector2(960, 384)
 [node name="LabelArgent" type="Label" parent="." unique_id=221684897]
 offset_right = 256.0
 offset_bottom = 64.0
-theme_override_fonts/font = ExtResource("7_rfa7q")
+theme_override_fonts/font = ExtResource("7_okafh")
 theme_override_font_sizes/font_size = 30
 vertical_alignment = 1
 
@@ -56,10 +55,9 @@ position = Vector2(128, 0)
 scale = Vector2(8, 8)
 texture_normal = ExtResource("10_awx85")
 
-[node name="Bouton_sac" type="TouchScreenButton" parent="PanelMenu" unique_id=1980779065]
+[node name="bouton_sac" parent="PanelMenu" unique_id=1867104913 instance=ExtResource("6_rfa7q")]
 position = Vector2(256, 0)
-scale = Vector2(8, 8)
-texture_normal = ExtResource("7_awx85")
+scale = Vector2(7.999998, 8.000001)
 
 [node name="bouton_equipe" parent="PanelMenu" unique_id=764343215 instance=ExtResource("11_okafh")]
 position = Vector2(0, 128)

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dkqhpawe0n4sg"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_taa8m"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_ja8w6"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_s2ls4"]
+[ext_resource type="Script" uid="uid://c2ciq2wsiksva" path="res://Scripts/ActionItem/EffetSoinDegatsSuperEfficaces.gd" id="3_kpk10"]
+[ext_resource type="Texture2D" uid="uid://b5omrpbvaqb6n" path="res://Asset/Icones/Baies/Baie Enigma.png" id="3_tsf3b"]
+
+[sub_resource type="Resource" id="Resource_ja8w6"]
+script = ExtResource("2_ja8w6")
+sucree = false
+amere = false
+acide = false
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[sub_resource type="Resource" id="Resource_nonvj"]
+script = ExtResource("3_kpk10")
+declencheur = 1
+metadata/_custom_type_script = "uid://c2ciq2wsiksva"
+
+[resource]
+script = ExtResource("2_s2ls4")
+nom = "Baie Enigma"
+description = "Une Baie très énigmatique qui détiendrait le pouvoir des étoiles."
+icone = ExtResource("3_tsf3b")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_taa8m")]([SubResource("Resource_ja8w6"), SubResource("Resource_nonvj")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

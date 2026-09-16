@@ -7,8 +7,24 @@ class_name SlotPokemon
 @onready var barre_pv = $BarrePV
 @onready var label_pv_chiffres = $LabelPVChiffres
 @onready var icone_objet_tenu = $IconeObjetTenu
+@onready var panel_resume = $PanelResume
+@onready var btn_resume = $PanelResume/BoutonResume
+@onready var btn_retour = $PanelResume/BoutonRetour
 
 var p_index: int = -1 # [+] Sa place actuelle (0-5)
+
+func _ready():
+	panel_resume.visible = false
+	self.pressed.connect(_on_pressed)
+	btn_resume.pressed.connect(_on_resume_pressed)
+	btn_retour.pressed.connect(_on_retour_pressed)
+
+func _on_pressed():
+	if p_index != -1 and p_index < Global.equipe_objets.size():
+		var menu_principal = get_owner()
+		if menu_principal and menu_principal.has_method("fermer_tous_les_menus"):
+			menu_principal.fermer_tous_les_menus()
+		panel_resume.visible = true
 
 func actualiser(poke: PokemonInstance):
 	if poke == null:
@@ -58,3 +74,13 @@ func _drop_data(at_position: Vector2, data: Variant) -> void:
 		Global.permuter_pokemon_equipe(index_depart, index_arrivee)
 		if get_owner().has_method("actualiser_interface"):
 			get_owner().actualiser_interface()
+
+func _on_resume_pressed():
+	if InterfaceResumePokemon.instance:
+		InterfaceResumePokemon.instance.ouvrir(Global.equipe_objets[p_index])
+		panel_resume.visible = false
+	else:
+		print("❌ Erreur : InterfaceResumePokemon introuvable dans la scène !")
+
+func _on_retour_pressed():
+	panel_resume.visible = false

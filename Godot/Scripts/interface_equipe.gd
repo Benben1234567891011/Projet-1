@@ -3,8 +3,6 @@ class_name InterfaceEquipe
 
 static var instance: InterfaceEquipe
 
-var premier_selectionne: int = -1 # [+] Stocke l'index du 1er poke cliqué
-
 @onready var bouton_fermer: Button = $BoutonFermer
 
 func _ready():
@@ -12,7 +10,6 @@ func _ready():
 	for i in range(6):
 		var slot = get_node("Slots/Slot" + str(i))
 		slot.p_index = i
-		slot.pressed.connect(func(): _on_slot_clique(i))
 	actualiser_interface()
 	bouton_fermer.pressed.connect(fermer)
 
@@ -34,12 +31,7 @@ func actualiser_interface():
 		else:
 			slot.actualiser(null)
 
-func _on_slot_clique(idx: int):
-	if premier_selectionne == -1:
-		if idx < Global.equipe_objets.size():
-			premier_selectionne = idx
-			print("Sélection : ", Global.equipe_objets[idx].nom)
-	else:
-		Global.permuter_pokemon_equipe(premier_selectionne, idx)
-		premier_selectionne = -1
-		actualiser_interface()
+func fermer_tous_les_menus():
+	for slot in $Slots.get_children():
+		if slot.has_node("PanelResume"):
+			slot.get_node("PanelResume").visible = false

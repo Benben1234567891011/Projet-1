@@ -17,8 +17,7 @@ func executer_effet_special(_lanceur: PokemonInstance, cible: PokemonInstance, _
 		if jet_de_des <= cumul_chances:
 			if _est_immunise(cible, p.statut):
 				return "OK"
-			cible.statut = p.statut
-			print("🎲 ", cible.nom, " subit : ", p.statut, " (Jet: ", jet_de_des, ")")
+			BattleManager.appliquer_statut(cible, p.statut)
 			return "OK"
 	return "OK"
 
@@ -26,5 +25,6 @@ func _est_immunise(cible: PokemonInstance, s: CapaciteData.StatutMajeur) -> bool
 	if s == CapaciteData.StatutMajeur.BRULURE and cible.espece.types.has(PokemonEspece.PokemonType.FEU): return true
 	if s == CapaciteData.StatutMajeur.PARALYSIE and cible.espece.types.has(PokemonEspece.PokemonType.ELECTRIK): return true
 	if s == CapaciteData.StatutMajeur.GEL and cible.espece.types.has(PokemonEspece.PokemonType.GLACE): return true
-	if s == CapaciteData.StatutMajeur.POISON or s == CapaciteData.StatutMajeur.POISON_GRAVE and cible.espece.types.has(PokemonEspece.PokemonType.POISON) or cible.espece.types.has(PokemonEspece.PokemonType.ACIER): return true
+	if (s == CapaciteData.StatutMajeur.POISON or s == CapaciteData.StatutMajeur.POISON_GRAVE):
+		if cible.espece.types.has(PokemonEspece.PokemonType.POISON) or cible.espece.types.has(PokemonEspece.PokemonType.ACIER): return true
 	return false

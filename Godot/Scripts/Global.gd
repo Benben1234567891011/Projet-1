@@ -43,6 +43,7 @@ var personnage_actif: Personnage = null:
 			print("💾 [Global] Personnage actif défini : ", personnage_actif.nom)
 			print("🔊 Volumes appliqués : BGM ", personnage_actif.volume_bgm, "% | SFX ", personnage_actif.volume_sfx, "%")
 var est_pret: bool = false
+var map_actuelle_donnees: DonneesMap
 
 # ======================================================
 # MEMOIRE PERSISTANTE DU JEU
@@ -217,6 +218,12 @@ func permuter_pokemon_equipe(a: int, b: int):
 	equipe_objets[b].index_slot = b
 	actualiser_la_sauvegarde_pokemon()
 	equipe_changee.emit() # [+] Pour le Pokémon Suiveur !
+
+func charger_donnees_map(res_map: DonneesMap):
+	map_actuelle_donnees = res_map
+	if map_actuelle_donnees.musique_bgm:
+		SoundManager.play_bgm(map_actuelle_donnees.musique_bgm)
+	BattleManager.environnement_actuel = map_actuelle_donnees.type_environnement
 
 # Cette fonction va décider quelle est la meilleure liste de personnages
 func synchroniser_les_listes(liste_cloud_json: Array):

@@ -1,0 +1,958 @@
+[gd_scene format=3 uid="uid://decq0npepr67l"]
+
+[ext_resource type="Script" uid="uid://c2danlya676kn" path="res://Scripts/interface_resume_pokemon.gd" id="1_73ulo"]
+[ext_resource type="Texture2D" uid="uid://dlgobancg05kk" path="res://Asset/Interface/Resume/fond.png" id="1_h3xvk"]
+[ext_resource type="Texture2D" uid="uid://cmb6xft1nn5ev" path="res://Asset/Interface/Resume/memo.png" id="2_qnwnp"]
+[ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://PokemonDS.ttf" id="3_pfu6g"]
+[ext_resource type="Texture2D" uid="uid://dcopufoqlkhsq" path="res://Asset/PokeFront/0002.png" id="3_scp4w"]
+[ext_resource type="Texture2D" uid="uid://c87an8ww83cks" path="res://Asset/Interface/Types/Plante.tres" id="4_inlo1"]
+[ext_resource type="Texture2D" uid="uid://c384cfdxjbl7k" path="res://Asset/Interface/Types/Electr.tres" id="5_hvkhe"]
+[ext_resource type="Texture2D" uid="uid://ck23ifwvuv00t" path="res://Asset/Icones/Potion.png" id="6_h2on5"]
+[ext_resource type="Texture2D" uid="uid://catheagbrgu34" path="res://Asset/Interface/Resume/Gender_male.tres" id="7_h2on5"]
+[ext_resource type="Texture2D" uid="uid://dbf55uc6dquvu" path="res://Asset/Interface/Equipe/Barres de PV/barre_de_pv_verte.tres" id="7_v1hno"]
+[ext_resource type="Texture2D" uid="uid://cetn4v40hln8m" path="res://Asset/Interface/Resume/moves.png" id="9_kwp1j"]
+[ext_resource type="Texture2D" uid="uid://cn3rx383m5f1c" path="res://Asset/Interface/Types/Acier.tres" id="10_h02em"]
+[ext_resource type="Texture2D" uid="uid://donbiyy7y7g8x" path="res://Asset/Interface/Catégories/Spéciale.tres" id="11_h02em"]
+[ext_resource type="Texture2D" uid="uid://cv7scobf8bwl3" path="res://Asset/Interface/Resume/remind_selector.png" id="12_v7axj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_73ulo"]
+bg_color = Color(1, 0, 0, 1)
+
+[node name="InterfaceResumePokemon" type="CanvasLayer" unique_id=923344570]
+script = ExtResource("1_73ulo")
+
+[node name="Fond" type="TextureRect" parent="." unique_id=576221946]
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("1_h3xvk")
+
+[node name="PanelMemo" type="Panel" parent="." unique_id=1767029437]
+self_modulate = Color(1, 1, 1, 0)
+offset_top = 80.0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="CadreMemo" type="TextureRect" parent="PanelMemo" unique_id=1445581167]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_qnwnp")
+expand_mode = 1
+
+[node name="LabelNomMemo" type="Label" parent="PanelMemo" unique_id=1185457077]
+texture_filter = 1
+layout_mode = 0
+offset_left = 400.0
+offset_top = 48.0
+offset_right = 480.0
+offset_bottom = 98.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Nom"
+
+[node name="LabelNomPokeMemo" type="Label" parent="PanelMemo" unique_id=2075060017]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.014
+offset_left = 816.0
+offset_top = 48.0
+offset_right = 1103.872
+offset_bottom = 96.0
+theme_override_colors/font_color = Color(0.19236407, 0.42222854, 1, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Bulbizarre"
+horizontal_alignment = 2
+
+[node name="LabelNumeroMemo" type="Label" parent="PanelMemo" unique_id=1871349485]
+texture_filter = 1
+layout_mode = 0
+offset_left = 400.0
+offset_top = 96.0
+offset_right = 496.0
+offset_bottom = 134.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "N°Pokedex"
+
+[node name="LabelNumeroPokeMemo" type="Label" parent="PanelMemo" unique_id=1199879789]
+texture_filter = 1
+layout_mode = 0
+offset_left = 624.0
+offset_top = 96.0
+offset_right = 716.0
+offset_bottom = 134.0
+theme_override_colors/font_color = Color(0.19215687, 0.42352942, 1, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "0000"
+
+[node name="LabelNiveauMemo" type="Label" parent="PanelMemo" unique_id=1113240682]
+layout_mode = 0
+offset_left = 1008.0
+offset_top = 96.0
+offset_right = 1046.0
+offset_bottom = 134.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "N."
+
+[node name="LabelNiveauPokeMemo" type="Label" parent="PanelMemo" unique_id=149393130]
+layout_mode = 0
+offset_left = 1040.0
+offset_top = 96.0
+offset_right = 1109.0
+offset_bottom = 134.0
+theme_override_colors/font_color = Color(0.19215687, 0.42352942, 1, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "100"
+
+[node name="LabelTypeMemo" type="Label" parent="PanelMemo" unique_id=1310167793]
+texture_filter = 1
+layout_mode = 0
+offset_left = 400.0
+offset_top = 140.0
+offset_right = 492.0
+offset_bottom = 188.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Type"
+
+[node name="IconeTypePokeMemo" type="TextureRect" parent="PanelMemo" unique_id=657500920]
+layout_mode = 0
+offset_left = 800.0
+offset_top = 136.0
+offset_right = 896.0
+offset_bottom = 178.0
+texture = ExtResource("4_inlo1")
+
+[node name="IconeTypePokeMemo2" type="TextureRect" parent="PanelMemo" unique_id=1985093903]
+layout_mode = 0
+offset_left = 900.0
+offset_top = 136.0
+offset_right = 996.0
+offset_bottom = 178.0
+texture = ExtResource("5_hvkhe")
+
+[node name="LabelDOMemo" type="Label" parent="PanelMemo" unique_id=1181083809]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 180.0
+offset_right = 480.0
+offset_bottom = 218.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "D.O."
+
+[node name="LabelDOPokeMemo" type="Label" parent="PanelMemo" unique_id=1436178179]
+layout_mode = 0
+offset_left = 496.0
+offset_top = 180.0
+offset_right = 739.0
+offset_bottom = 218.0
+theme_override_colors/font_color = Color(0.19215687, 0.42352942, 1, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Debug"
+horizontal_alignment = 2
+
+[node name="LabelNumeroIDMemo" type="Label" parent="PanelMemo" unique_id=1514325160]
+layout_mode = 0
+offset_left = 740.0
+offset_top = 180.0
+offset_right = 820.0
+offset_bottom = 218.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "N°ID"
+
+[node name="LabelNumeroIDPokeMemo" type="Label" parent="PanelMemo" unique_id=788852553]
+layout_mode = 0
+offset_left = 800.0
+offset_top = 190.0
+offset_right = 1113.0
+offset_bottom = 228.0
+theme_override_colors/font_color = Color(0.19215687, 0.42352942, 1, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 36
+text = "4125254567_294894"
+horizontal_alignment = 2
+
+[node name="LabelPointsEXPMemo" type="Label" parent="PanelMemo" unique_id=187452004]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 224.0
+offset_right = 480.0
+offset_bottom = 262.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Points Exp."
+
+[node name="LabelPointsEXPPokeMemo" type="Label" parent="PanelMemo" unique_id=2044456198]
+layout_mode = 0
+offset_left = 864.0
+offset_top = 224.0
+offset_right = 1107.0
+offset_bottom = 262.0
+theme_override_colors/font_color = Color(0.19215687, 0.42352942, 1, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "125487"
+horizontal_alignment = 2
+
+[node name="LabelNiveauSuivantMemo" type="Label" parent="PanelMemo" unique_id=169918822]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 272.0
+offset_right = 615.0
+offset_bottom = 310.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Niveau suivant"
+
+[node name="LabelNiveauSuivantPokeMemo" type="Label" parent="PanelMemo" unique_id=443860418]
+layout_mode = 0
+offset_left = 864.0
+offset_top = 272.0
+offset_right = 1107.0
+offset_bottom = 310.0
+theme_override_colors/font_color = Color(0.19215687, 0.42352942, 1, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Niveau Max."
+horizontal_alignment = 2
+
+[node name="LabelObjetMemo" type="Label" parent="PanelMemo" unique_id=1290076344]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 310.0
+offset_right = 676.0
+offset_bottom = 348.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Objet"
+
+[node name="IconeObjetPokeMemo" type="TextureRect" parent="PanelMemo" unique_id=905933853]
+layout_mode = 0
+offset_left = 768.0
+offset_top = 292.0
+offset_right = 828.0
+offset_bottom = 352.0
+texture = ExtResource("6_h2on5")
+expand_mode = 1
+
+[node name="LabelDateMemo" type="Label" parent="PanelMemo" unique_id=853650079]
+texture_filter = 1
+layout_mode = 0
+offset_left = 48.0
+offset_top = 368.0
+offset_right = 1088.0
+offset_bottom = 418.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Rencontré au N.5 le 31/05/2026."
+
+[node name="LabelProvenanceMemo" type="Label" parent="PanelMemo" unique_id=1456651115]
+texture_filter = 1
+layout_mode = 0
+offset_left = 48.0
+offset_top = 416.0
+offset_right = 1088.0
+offset_bottom = 466.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Provenance: Bourg Palette, KANTO."
+
+[node name="FondBarrePvMemo" type="ColorRect" parent="PanelMemo" unique_id=1316110474]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 336.0
+offset_right = 165.0
+offset_bottom = 340.0
+scale = Vector2(5, 5)
+color = Color(0.99116415, 0.99116427, 0.99116415, 1)
+
+[node name="BarrePVMemo" type="TextureProgressBar" parent="PanelMemo" unique_id=530237050]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 336.00003
+offset_right = 165.0
+offset_bottom = 340.00003
+scale = Vector2(5, 5)
+value = 50.0
+texture_progress = ExtResource("7_v1hno")
+
+[node name="LabelExpMemo" type="Label" parent="PanelMemo" unique_id=304597222]
+texture_filter = 1
+layout_mode = 0
+offset_left = 64.0
+offset_top = 336.0
+offset_right = 99.0
+offset_bottom = 359.0
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 27
+text = "EXP"
+
+[node name="PanelStats" type="Panel" parent="." unique_id=932009828]
+self_modulate = Color(1, 1, 1, 0)
+
+[node name="CadreStats" type="TextureRect" parent="PanelStats" unique_id=1569346152]
+layout_mode = 0
+offset_top = 80.0
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("2_qnwnp")
+expand_mode = 1
+
+[node name="LabelNatureStat" type="Label" parent="PanelStats" unique_id=336063926]
+texture_filter = 1
+layout_mode = 0
+offset_left = 400.0
+offset_top = 128.0
+offset_right = 480.0
+offset_bottom = 178.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Nom"
+
+[node name="LabelPVStat" type="Label" parent="PanelStats" unique_id=243143337]
+texture_filter = 1
+layout_mode = 0
+offset_left = 400.0
+offset_top = 176.0
+offset_right = 480.0
+offset_bottom = 226.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "PV"
+
+[node name="LabelAttaqueStat" type="Label" parent="PanelStats" unique_id=378396027]
+texture_filter = 1
+layout_mode = 0
+offset_left = 400.0
+offset_top = 220.0
+offset_right = 480.0
+offset_bottom = 270.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Attaque"
+
+[node name="LabelDefenseStat" type="Label" parent="PanelStats" unique_id=2103738795]
+texture_filter = 1
+layout_mode = 0
+offset_left = 400.0
+offset_top = 260.0
+offset_right = 480.0
+offset_bottom = 310.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Défense"
+
+[node name="LabelAttaqueSpeStat" type="Label" parent="PanelStats" unique_id=1679670660]
+texture_filter = 1
+layout_mode = 0
+offset_left = 400.0
+offset_top = 304.0
+offset_right = 480.0
+offset_bottom = 354.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Atq. Spé."
+
+[node name="LabelDefenseSpeStat" type="Label" parent="PanelStats" unique_id=878180535]
+texture_filter = 1
+layout_mode = 0
+offset_left = 400.0
+offset_top = 346.0
+offset_right = 480.0
+offset_bottom = 396.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Déf. Spe."
+
+[node name="LabelVitesseStat" type="Label" parent="PanelStats" unique_id=1274124189]
+texture_filter = 1
+layout_mode = 0
+offset_left = 400.0
+offset_top = 384.0
+offset_right = 480.0
+offset_bottom = 434.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Vitesse"
+
+[node name="LabelPVPokeStat" type="Label" parent="PanelStats" unique_id=1116176382]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.014
+offset_left = 496.0
+offset_top = 176.0
+offset_right = 783.87195
+offset_bottom = 224.0
+theme_override_colors/font_color = Color(0.19236407, 0.42222854, 1, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Bulbizarre"
+horizontal_alignment = 2
+
+[node name="LabelAttaquePokeStat" type="Label" parent="PanelStats" unique_id=1902570066]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.014
+offset_left = 496.0
+offset_top = 220.0
+offset_right = 783.87195
+offset_bottom = 268.0
+theme_override_colors/font_color = Color(0.19236407, 0.42222854, 1, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Bulbizarre"
+horizontal_alignment = 2
+
+[node name="LabelDefensePokeStat" type="Label" parent="PanelStats" unique_id=589575463]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.014
+offset_left = 496.0
+offset_top = 260.0
+offset_right = 783.87195
+offset_bottom = 308.0
+theme_override_colors/font_color = Color(0.19236407, 0.42222854, 1, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Bulbizarre"
+horizontal_alignment = 2
+
+[node name="LabelAttaqueSpePokeStat" type="Label" parent="PanelStats" unique_id=265216955]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.014
+offset_left = 496.0
+offset_top = 304.0
+offset_right = 783.87195
+offset_bottom = 352.0
+theme_override_colors/font_color = Color(0.19236407, 0.42222854, 1, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Bulbizarre"
+horizontal_alignment = 2
+
+[node name="LabelDefenseSpePokeStat" type="Label" parent="PanelStats" unique_id=472732843]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.014
+offset_left = 496.0
+offset_top = 346.0
+offset_right = 783.87195
+offset_bottom = 394.0
+theme_override_colors/font_color = Color(0.19236407, 0.42222854, 1, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Bulbizarre"
+horizontal_alignment = 2
+
+[node name="LabelVitessePokeStat" type="Label" parent="PanelStats" unique_id=791455064]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.014
+offset_left = 528.0
+offset_top = 384.0
+offset_right = 784.0
+offset_bottom = 432.0
+theme_override_colors/font_color = Color(0.19236407, 0.42222854, 1, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Bulbizarre"
+horizontal_alignment = 2
+
+[node name="LabelTalentStat" type="Label" parent="PanelStats" unique_id=1572278203]
+texture_filter = 1
+layout_mode = 0
+offset_left = 48.0
+offset_top = 448.0
+offset_right = 128.0
+offset_bottom = 498.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Talent:"
+
+[node name="LabelTalentPokeStat" type="Label" parent="PanelStats" unique_id=1793533009]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.014
+offset_left = 192.0
+offset_top = 448.0
+offset_right = 576.0
+offset_bottom = 496.0
+theme_override_colors/font_color = Color(0.19236407, 0.42222854, 1, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Bulbizarre"
+
+[node name="LabelDescriptionTalentStat" type="RichTextLabel" parent="PanelStats" unique_id=1486106919]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 496.0
+offset_right = 1104.0
+offset_bottom = 608.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("3_pfu6g")
+theme_override_font_sizes/normal_font_size = 47
+
+[node name="PanelAttaques" type="Panel" parent="." unique_id=1263860108]
+
+[node name="CadreAttaques" type="TextureRect" parent="PanelAttaques" unique_id=938558548]
+layout_mode = 0
+offset_top = 80.0
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("9_kwp1j")
+
+[node name="LabelTypeAttaques" type="Label" parent="PanelAttaques" unique_id=1970406792]
+texture_filter = 1
+layout_mode = 0
+offset_left = 400.0
+offset_top = 128.0
+offset_right = 480.0
+offset_bottom = 178.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Type"
+
+[node name="LabelCategorieAttaques" type="Label" parent="PanelAttaques" unique_id=638702953]
+texture_filter = 1
+layout_mode = 0
+offset_left = 400.0
+offset_top = 176.0
+offset_right = 492.0
+offset_bottom = 226.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Catégorie"
+
+[node name="LabelPuissanceAttaques" type="Label" parent="PanelAttaques" unique_id=1973687521]
+texture_filter = 1
+layout_mode = 0
+offset_left = 752.0
+offset_top = 128.0
+offset_right = 844.0
+offset_bottom = 178.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Puissance"
+
+[node name="LabelPrecisionAttaques" type="Label" parent="PanelAttaques" unique_id=1834455204]
+texture_filter = 1
+layout_mode = 0
+offset_left = 752.0
+offset_top = 176.0
+offset_right = 844.0
+offset_bottom = 226.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Précision"
+
+[node name="LabelNomAttaque1Attaques" type="Label" parent="PanelAttaques" unique_id=2062653500]
+texture_filter = 1
+layout_mode = 0
+offset_left = 208.0
+offset_top = 448.0
+offset_right = 384.0
+offset_bottom = 498.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Précision"
+
+[node name="LabelNomAttaque2Attaques" type="Label" parent="PanelAttaques" unique_id=1550900750]
+texture_filter = 1
+layout_mode = 0
+offset_left = 736.0
+offset_top = 448.0
+offset_right = 912.0
+offset_bottom = 498.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Précision"
+
+[node name="LabelNomAttaque3Attaques" type="Label" parent="PanelAttaques" unique_id=1279581865]
+texture_filter = 1
+layout_mode = 0
+offset_left = 208.0
+offset_top = 534.0
+offset_right = 384.0
+offset_bottom = 584.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Précision"
+
+[node name="LabelNomAttaque4Attaques" type="Label" parent="PanelAttaques" unique_id=1375271768]
+texture_filter = 1
+layout_mode = 0
+offset_left = 736.0
+offset_top = 534.0
+offset_right = 912.0
+offset_bottom = 584.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Précision"
+
+[node name="LabelPP1Attaques" type="Label" parent="PanelAttaques" unique_id=1741292632]
+texture_filter = 1
+layout_mode = 0
+offset_left = 208.0
+offset_top = 496.0
+offset_right = 384.0
+offset_bottom = 546.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "PP"
+
+[node name="LabelPP2Attaques" type="Label" parent="PanelAttaques" unique_id=1837464224]
+texture_filter = 1
+layout_mode = 0
+offset_left = 736.0
+offset_top = 496.0
+offset_right = 912.0
+offset_bottom = 546.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "PP"
+
+[node name="LabelPP3Attaques" type="Label" parent="PanelAttaques" unique_id=1874759124]
+texture_filter = 1
+layout_mode = 0
+offset_left = 208.0
+offset_top = 576.0
+offset_right = 384.0
+offset_bottom = 626.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "PP"
+
+[node name="LabelPP4Attaques" type="Label" parent="PanelAttaques" unique_id=1795380460]
+texture_filter = 1
+layout_mode = 0
+offset_left = 736.0
+offset_top = 576.0
+offset_right = 912.0
+offset_bottom = 626.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "PP"
+
+[node name="LabelPuissancePokeAttaques" type="Label" parent="PanelAttaques" unique_id=1858200579]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.014
+offset_left = 944.0
+offset_top = 128.0
+offset_right = 1119.8718
+offset_bottom = 176.0
+theme_override_colors/font_color = Color(0.19236407, 0.42222854, 1, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Bulbiz"
+horizontal_alignment = 2
+
+[node name="LabelPrecisionPokeAttaques" type="Label" parent="PanelAttaques" unique_id=323937700]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.014
+offset_left = 944.0
+offset_top = 176.0
+offset_right = 1119.8718
+offset_bottom = 224.0
+theme_override_colors/font_color = Color(0.19236407, 0.42222854, 1, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Bulbiz"
+horizontal_alignment = 2
+
+[node name="LabelDescriptonPokeAttaques" type="RichTextLabel" parent="PanelAttaques" unique_id=1753613837]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.014
+offset_left = 400.0
+offset_top = 224.0
+offset_right = 1103.44
+offset_bottom = 432.0
+theme_override_colors/default_color = Color(0.19215687, 0.42352942, 1, 1)
+theme_override_fonts/normal_font = ExtResource("3_pfu6g")
+theme_override_font_sizes/normal_font_size = 47
+text = "Bulbiz"
+
+[node name="LabelPP1PokeAttaques" type="Label" parent="PanelAttaques" unique_id=118981385]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.014
+offset_left = 256.0
+offset_top = 496.0
+offset_right = 431.8719
+offset_bottom = 544.0
+theme_override_colors/font_color = Color(0.19236407, 0.42222854, 1, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Bulbiz"
+horizontal_alignment = 2
+
+[node name="LabelPP2PokeAttaques" type="Label" parent="PanelAttaques" unique_id=1578120905]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.014
+offset_left = 784.0
+offset_top = 496.0
+offset_right = 959.8719
+offset_bottom = 544.0
+theme_override_colors/font_color = Color(0.19236407, 0.42222854, 1, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Bulbiz"
+horizontal_alignment = 2
+
+[node name="LabelPP3PokeAttaques" type="Label" parent="PanelAttaques" unique_id=1076613996]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.014
+offset_left = 256.0
+offset_top = 576.0
+offset_right = 431.8719
+offset_bottom = 624.0
+theme_override_colors/font_color = Color(0.19236407, 0.42222854, 1, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Bulbiz"
+horizontal_alignment = 2
+
+[node name="LabelPP4PokeAttaques" type="Label" parent="PanelAttaques" unique_id=1237577989]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.014
+offset_left = 784.0
+offset_top = 576.0
+offset_right = 959.8719
+offset_bottom = 624.0
+theme_override_colors/font_color = Color(0.19236407, 0.42222854, 1, 1)
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Bulbiz"
+horizontal_alignment = 2
+
+[node name="IconeTypeAttaques" type="TextureRect" parent="PanelAttaques" unique_id=1327793446]
+layout_mode = 0
+offset_left = 640.0
+offset_top = 128.0
+offset_right = 736.0
+offset_bottom = 170.0
+texture = ExtResource("10_h02em")
+
+[node name="IconeCategorieAttaques" type="TextureRect" parent="PanelAttaques" unique_id=1028036670]
+layout_mode = 0
+offset_left = 640.0
+offset_top = 176.0
+offset_right = 736.0
+offset_bottom = 218.0
+texture = ExtResource("11_h02em")
+
+[node name="IconeType1Attaques" type="TextureRect" parent="PanelAttaques" unique_id=434024967]
+layout_mode = 0
+offset_left = 104.0
+offset_top = 448.0
+offset_right = 200.0
+offset_bottom = 490.0
+texture = ExtResource("10_h02em")
+
+[node name="IconeType2Attaques" type="TextureRect" parent="PanelAttaques" unique_id=909280575]
+layout_mode = 0
+offset_left = 632.0
+offset_top = 448.0
+offset_right = 728.0
+offset_bottom = 490.0
+texture = ExtResource("10_h02em")
+
+[node name="IconeType3Attaques" type="TextureRect" parent="PanelAttaques" unique_id=815531614]
+layout_mode = 0
+offset_left = 104.0
+offset_top = 534.0
+offset_right = 200.0
+offset_bottom = 576.0
+texture = ExtResource("10_h02em")
+
+[node name="IconeType4Attaques" type="TextureRect" parent="PanelAttaques" unique_id=261898842]
+layout_mode = 0
+offset_left = 632.0
+offset_top = 534.0
+offset_right = 728.0
+offset_bottom = 576.0
+texture = ExtResource("10_h02em")
+
+[node name="Selecteur1Attaques" type="TextureRect" parent="PanelAttaques" unique_id=1013071218]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 444.0
+offset_right = 432.0
+offset_bottom = 540.0
+texture = ExtResource("12_v7axj")
+
+[node name="Selecteur2Attaques" type="TextureRect" parent="PanelAttaques" unique_id=473554746]
+layout_mode = 0
+offset_left = 624.0
+offset_top = 444.0
+offset_right = 960.0
+offset_bottom = 540.0
+texture = ExtResource("12_v7axj")
+
+[node name="Selecteur3Attaques" type="TextureRect" parent="PanelAttaques" unique_id=716515882]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 528.0
+offset_right = 432.0
+offset_bottom = 624.0
+texture = ExtResource("12_v7axj")
+
+[node name="Selecteur4Attaques" type="TextureRect" parent="PanelAttaques" unique_id=586154177]
+layout_mode = 0
+offset_left = 624.0
+offset_top = 528.0
+offset_right = 960.0
+offset_bottom = 624.0
+texture = ExtResource("12_v7axj")
+
+[node name="Bouton1Attaques" type="Button" parent="PanelAttaques" unique_id=2074985506]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 96.0
+offset_top = 448.0
+offset_right = 432.0
+offset_bottom = 528.0
+
+[node name="Bouton2Attaques" type="Button" parent="PanelAttaques" unique_id=1226424220]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 624.0
+offset_top = 448.0
+offset_right = 960.0
+offset_bottom = 528.0
+
+[node name="Bouton3Attaques" type="Button" parent="PanelAttaques" unique_id=1932436841]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 96.0
+offset_top = 534.0
+offset_right = 432.0
+offset_bottom = 614.0
+
+[node name="Bouton4Attaques" type="Button" parent="PanelAttaques" unique_id=1579540755]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 624.0
+offset_top = 534.0
+offset_right = 960.0
+offset_bottom = 614.0
+
+[node name="IconePoke" type="TextureRect" parent="." unique_id=1331534715]
+offset_left = 64.0
+offset_top = 144.0
+offset_right = 320.0
+offset_bottom = 400.0
+texture = ExtResource("3_scp4w")
+expand_mode = 1
+
+[node name="LabelNomPoke" type="Label" parent="." unique_id=1406425412]
+offset_left = 32.0
+offset_top = 96.0
+offset_right = 320.0
+offset_bottom = 144.0
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 50
+text = "Bulbi"
+
+[node name="IconeGenrePoke" type="TextureRect" parent="." unique_id=538041935]
+offset_left = 320.0
+offset_top = 96.0
+offset_right = 368.0
+offset_bottom = 144.0
+texture = ExtResource("7_h2on5")
+
+[node name="BoutonFermer" type="Button" parent="." unique_id=228912521]
+offset_right = 85.0
+offset_bottom = 88.0
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_73ulo")
+text = "X"
+
+[node name="BoutonMemo" type="Button" parent="." unique_id=1286201077]
+offset_left = 96.0
+offset_top = 16.0
+offset_right = 208.0
+offset_bottom = 80.0
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 47
+text = "Mémo"
+
+[node name="BoutonStat" type="Button" parent="." unique_id=1818367037]
+offset_left = 224.0
+offset_top = 16.0
+offset_right = 336.0
+offset_bottom = 80.0
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 47
+text = "Stat"
+
+[node name="BoutonAttaques" type="Button" parent="." unique_id=2137982604]
+offset_left = 352.0
+offset_top = 16.0
+offset_right = 464.0
+offset_bottom = 80.0
+theme_override_fonts/font = ExtResource("3_pfu6g")
+theme_override_font_sizes/font_size = 47
+text = "Attaques"

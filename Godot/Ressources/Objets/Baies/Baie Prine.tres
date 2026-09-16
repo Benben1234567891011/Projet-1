@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bwbi7vfggem77"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_lpnnj"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_1llcf"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_js5l7"]
+[ext_resource type="Script" uid="uid://s0mgbruc7225" path="res://Scripts/ActionItem/EffetSoinStatutTenu.gd" id="3_vb4ik"]
+[ext_resource type="Texture2D" uid="uid://74bgl67exsfv" path="res://Asset/Icones/Baies/Baie Prine.png" id="4_kly7o"]
+[ext_resource type="Script" uid="uid://dth43gcykuuos" path="res://Scripts/ActionItem/EffetSoinStatutVolatilTenu.gd" id="4_vb4ik"]
+
+[sub_resource type="Resource" id="Resource_xaluy"]
+script = ExtResource("2_js5l7")
+fermete = 4
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[sub_resource type="Resource" id="Resource_js5l7"]
+script = ExtResource("3_vb4ik")
+statuts_a_soigner = Array[int]([1, 2, 3, 4, 5, 6])
+declencheur = 3
+metadata/_custom_type_script = "uid://s0mgbruc7225"
+
+[sub_resource type="Resource" id="Resource_kly7o"]
+script = ExtResource("4_vb4ik")
+statut_volatil = "confusion"
+declencheur = 3
+metadata/_custom_type_script = "uid://dth43gcykuuos"
+
+[resource]
+script = ExtResource("2_1llcf")
+nom = "Baie Prine"
+description = "Pousse lentement. Si elle est cultivée avec amour, elle peut donner 2 BAIES."
+icone = ExtResource("4_kly7o")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_lpnnj")]([SubResource("Resource_xaluy"), SubResource("Resource_js5l7"), SubResource("Resource_kly7o")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

@@ -18,8 +18,8 @@ func executer_effet_special(lanceur: PokemonInstance, cible: PokemonInstance, _m
 	if statut_a_infliger == CapaciteData.StatutMajeur.SOMMEIL and cible.talent_actuel and cible.talent_actuel.nom == "Insomnia":
 		print("le pokemon ne peut pas etre endormie a cause de son talent")
 		return "ECHEC"
-	cible.statut = statut_a_infliger
+	var tours = 0
 	if statut_a_infliger == CapaciteData.StatutMajeur.SOMMEIL:
-		cible.nb_tours_statuts = randf_range(1, 3)
-	print("✨ ", cible.nom, " est maintenant sous l'effet : ", statut_a_infliger)
+		tours = randf_range(1, 3)
+	BattleManager.appliquer_statut(cible, statut_a_infliger, tours)
 	return "OK"

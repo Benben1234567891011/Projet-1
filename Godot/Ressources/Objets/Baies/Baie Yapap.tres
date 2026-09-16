@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b0hpqkd4ve8ny"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_hlqw4"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_852su"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_cxn2p"]
+[ext_resource type="Script" uid="uid://bkf8buqic3m8g" path="res://Scripts/ActionItem/EffetReductionDegatsType.gd" id="3_a3cnw"]
+[ext_resource type="Texture2D" uid="uid://b3a4lh0ej16na" path="res://Asset/Icones/Baies/Baie Yapap.png" id="4_5wl6w"]
+
+[sub_resource type="Resource" id="Resource_nhocm"]
+script = ExtResource("2_852su")
+epicee = false
+seche = false
+amere = false
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[sub_resource type="Resource" id="Resource_852su"]
+script = ExtResource("3_a3cnw")
+type_concerne = 10
+declencheur = 1
+metadata/_custom_type_script = "uid://bkf8buqic3m8g"
+
+[resource]
+script = ExtResource("2_cxn2p")
+nom = "Baie Yapap"
+description = "Comme cette Baie gonfle quand quelqu'un s'en approche, on suppose qu'elle ressent les émotions humaines."
+icone = ExtResource("4_5wl6w")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_hlqw4")]([SubResource("Resource_nhocm"), SubResource("Resource_852su")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

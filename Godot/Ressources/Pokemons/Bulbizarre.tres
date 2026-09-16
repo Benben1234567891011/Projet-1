@@ -140,7 +140,7 @@ metadata/_custom_type_script = "uid://yod110grxf8m"
 [resource]
 script = ExtResource("2_v2lwy")
 nom = "Bulbizarre"
-categorie = "Pokemon Graine"
+categorie = "Pokémon Graine"
 description = "Bulbizarre passe son temps à faire la sieste sous le soleil. Il y a une graine sur son dos. Il absorbe les rayons du soleil pour faire doucement pousser la graine."
 cri = ExtResource("2_db1au")
 types = Array[int]([3, 7])

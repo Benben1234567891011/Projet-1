@@ -55,7 +55,7 @@ func _generer_boutons():
 		
 		btn.add_theme_color_override("font_color", Color.WHITE)
 		btn.add_theme_font_size_override("font_size", 50)
-		btn.add_theme_font_override("font", load("res://pokemon-emerald.ttf"))
+		btn.add_theme_font_override("font", load("res://PokemonDS.ttf"))
 			
 		# Quand on clique, on charge ce perso précis
 		btn.pressed.connect(func(): _lancer_partie(perso))

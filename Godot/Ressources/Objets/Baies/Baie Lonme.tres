@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b0lna08hvrrcf"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_74rjb"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_exnry"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_kj8ig"]
+[ext_resource type="Texture2D" uid="uid://d6nutn05emdw" path="res://Asset/Icones/Baies/Baie Lonme.png" id="3_bhst3"]
+
+[sub_resource type="Resource" id="Resource_kj8ig"]
+script = ExtResource("2_kj8ig")
+sucree = false
+acide = false
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[resource]
+script = ExtResource("2_exnry")
+nom = "Baie Lonme"
+description = "Une BAIE très chère et très rare. Elle est délicieuse."
+icone = ExtResource("3_bhst3")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_74rjb")]([SubResource("Resource_kj8ig")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

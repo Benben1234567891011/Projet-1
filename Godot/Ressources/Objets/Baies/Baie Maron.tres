@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://c05n56ms6msj5"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_1aw1u"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_bj8kb"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_ox320"]
+[ext_resource type="Script" uid="uid://s0mgbruc7225" path="res://Scripts/ActionItem/EffetSoinStatutTenu.gd" id="3_isyvb"]
+[ext_resource type="Texture2D" uid="uid://b6asdxv3138mb" path="res://Asset/Icones/Baies/Baie Maron.png" id="4_ypus7"]
+
+[sub_resource type="Resource" id="Resource_cpsk8"]
+script = ExtResource("2_bj8kb")
+fermete = 4
+epicee = false
+sucree = false
+amere = false
+acide = false
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[sub_resource type="Resource" id="Resource_bj8kb"]
+script = ExtResource("3_isyvb")
+statuts_a_soigner = Array[int]([5])
+declencheur = 3
+metadata/_custom_type_script = "uid://s0mgbruc7225"
+
+[resource]
+script = ExtResource("2_ox320")
+nom = "Baie Maron"
+description = "L'épaisse peau et le fruit de cette Baie sont durs. Son goût est sec."
+icone = ExtResource("4_ypus7")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_1aw1u")]([SubResource("Resource_cpsk8"), SubResource("Resource_bj8kb")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

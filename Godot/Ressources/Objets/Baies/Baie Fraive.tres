@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b3qtkhildcmc6"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_i74yk"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_8lgyh"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_qeok8"]
+[ext_resource type="Script" uid="uid://s0mgbruc7225" path="res://Scripts/ActionItem/EffetSoinStatutTenu.gd" id="3_h04t7"]
+[ext_resource type="Texture2D" uid="uid://de5wubjiga8k0" path="res://Asset/Icones/Baies/Baie Fraive.png" id="4_bygel"]
+
+[sub_resource type="Resource" id="Resource_6cdtb"]
+script = ExtResource("2_8lgyh")
+epicee = false
+seche = false
+sucree = false
+acide = false
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[sub_resource type="Resource" id="Resource_8lgyh"]
+script = ExtResource("3_h04t7")
+statuts_a_soigner = Array[int]([4])
+declencheur = 3
+metadata/_custom_type_script = "uid://s0mgbruc7225"
+
+[resource]
+script = ExtResource("2_qeok8")
+nom = "Baie Fraive"
+description = "Si ses feuilles s'allongent quand elle pousse, la Baie devient très amère."
+icone = ExtResource("4_bygel")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_i74yk")]([SubResource("Resource_6cdtb"), SubResource("Resource_8lgyh")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

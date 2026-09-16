@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://i87qi80fn64"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_w38vd"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_oa752"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_qty55"]
+[ext_resource type="Script" uid="uid://bkf8buqic3m8g" path="res://Scripts/ActionItem/EffetReductionDegatsType.gd" id="3_0ie8a"]
+[ext_resource type="Texture2D" uid="uid://bru8dsidm15ud" path="res://Asset/Icones/Baies/Baie Kébia.png" id="3_fuwej"]
+
+[sub_resource type="Resource" id="Resource_qty55"]
+script = ExtResource("2_qty55")
+epicee = false
+sucree = false
+amere = false
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[sub_resource type="Resource" id="Resource_0ie8a"]
+script = ExtResource("3_0ie8a")
+type_concerne = 7
+declencheur = 1
+metadata/_custom_type_script = "uid://bkf8buqic3m8g"
+
+[resource]
+script = ExtResource("2_oa752")
+nom = "Baie Kébia"
+description = "La peau de cette Baie est d'un vert éclatant. Sa chair de couleur noire a un goût sec."
+icone = ExtResource("3_fuwej")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_w38vd")]([SubResource("Resource_qty55"), SubResource("Resource_0ie8a")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

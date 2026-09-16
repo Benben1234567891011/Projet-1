@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://bbw181hn7652r"]
+
+[ext_resource type="Texture2D" uid="uid://dqd5afirucnb6" path="res://Asset/Interface/Combat/bars_hp.png" id="1_uwm1h"]
+
+[resource]
+atlas = ExtResource("1_uwm1h")
+region = Rect2(0, 4, 92, 4)

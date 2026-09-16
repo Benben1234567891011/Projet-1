@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://baqqkxrbl8ion"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_qr5y8"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_rp522"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_w4i7q"]
+[ext_resource type="Script" uid="uid://qcnexy4i4bg6" path="res://Scripts/ActionItem/EffetBoostStatSurPV.gd" id="3_rro5l"]
+[ext_resource type="Script" uid="uid://bk6s1yy3nhtqm" path="res://Scripts/ModifStat.gd" id="4_cihwg"]
+[ext_resource type="Texture2D" uid="uid://claghkj7fuqtc" path="res://Asset/Icones/Baies/Baie Abriko.png" id="5_u24bd"]
+
+[sub_resource type="Resource" id="Resource_uuoan"]
+script = ExtResource("2_w4i7q")
+sucree = false
+amere = false
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[sub_resource type="Resource" id="Resource_w4i7q"]
+script = ExtResource("4_cihwg")
+statistique = 3
+metadata/_custom_type_script = "uid://bk6s1yy3nhtqm"
+
+[sub_resource type="Resource" id="Resource_ixu0d"]
+script = ExtResource("3_rro5l")
+stats_concernee = Array[ExtResource("4_cihwg")]([SubResource("Resource_w4i7q")])
+declencheur = 2
+metadata/_custom_type_script = "uid://qcnexy4i4bg6"
+
+[resource]
+script = ExtResource("2_rp522")
+nom = "Baie Abriko"
+description = "Une Baie particulièrement déconcertante. On ne sait pas comment l'utiliser ni quelles peuvent être les conséquences."
+icone = ExtResource("5_u24bd")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_qr5y8")]([SubResource("Resource_uuoan"), SubResource("Resource_ixu0d")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

@@ -120,7 +120,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_sj5re")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_bas",
 "speed": 5.0
 }, {
@@ -128,7 +128,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4h3xf")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_droite",
 "speed": 5.0
 }, {
@@ -136,7 +136,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_36v1r")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_gauche",
 "speed": 5.0
 }, {
@@ -144,7 +144,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_mr0b4")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_haut",
 "speed": 5.0
 }, {
@@ -161,7 +161,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_5glmv")
 }],
-"loop": true,
+"loop": 1,
 "name": &"marche_bas",
 "speed": 5.0
 }, {
@@ -178,7 +178,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_kqmsi")
 }],
-"loop": true,
+"loop": 1,
 "name": &"marche_droite",
 "speed": 5.0
 }, {
@@ -195,7 +195,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ha5lf")
 }],
-"loop": true,
+"loop": 1,
 "name": &"marche_gauche",
 "speed": 5.0
 }, {
@@ -212,7 +212,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4pa5d")
 }],
-"loop": true,
+"loop": 1,
 "name": &"marche_haut",
 "speed": 5.0
 }, {
@@ -223,7 +223,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4mthf")
 }],
-"loop": true,
+"loop": 1,
 "name": &"turn_bas",
 "speed": 5.0
 }, {
@@ -234,7 +234,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_a6xtc")
 }],
-"loop": true,
+"loop": 1,
 "name": &"turn_droite",
 "speed": 5.0
 }, {
@@ -245,7 +245,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_8sphb")
 }],
-"loop": true,
+"loop": 1,
 "name": &"turn_gauche",
 "speed": 5.0
 }, {
@@ -256,7 +256,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_xwhyv")
 }],
-"loop": true,
+"loop": 1,
 "name": &"turn_haut",
 "speed": 5.0
 }]

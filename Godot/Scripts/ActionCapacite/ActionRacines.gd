@@ -8,6 +8,5 @@ func executer_effet_special(lanceur: PokemonInstance, _cible: PokemonInstance, _
 	if lanceur.statuts_volatils.has("racines"):
 		print("❌ ", lanceur.nom, " est déjà enraciné !")
 		return "ECHEC"
-	lanceur.statuts_volatils["racines"] = true
-	print("🌱 ", lanceur.nom, " plante ses racines !")
+	BattleManager.appliquer_statut_volatil(lanceur, "racines", true)
 	return "OK"

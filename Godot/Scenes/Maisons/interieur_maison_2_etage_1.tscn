@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://6lbljihcvpy1"]
 
 [ext_resource type="Texture2D" uid="uid://7nke286rhl6q" path="res://Asset/DP_Interieur_part1.png" id="1_4yu6h"]
+[ext_resource type="Script" uid="uid://bamm1d4unfeu5" path="res://Scripts/DonneesMap.gd" id="1_pmokk"]
 [ext_resource type="TileSet" uid="uid://bel5nrksxpjso" path="res://Ressources/meubles_interieur_maison.tres" id="2_byhud"]
 [ext_resource type="TileSet" uid="uid://0ih8jdppl4yu" path="res://Ressources/lit.tres" id="3_41rqu"]
 [ext_resource type="TileSet" uid="uid://dn8keuup3a7i0" path="res://Ressources/plantes_interieur_maison.tres" id="4_avhlb"]
@@ -8,19 +9,19 @@
 [ext_resource type="PackedScene" uid="uid://cemuqc6eptvte" path="res://Scenes/scene_trigger.tscn" id="6_26dnk"]
 [ext_resource type="AudioStream" uid="uid://b3qfef1aeshtu" path="res://Audio/bgm/lyra.ogg" id="7_1uryu"]
 [ext_resource type="PackedScene" uid="uid://bys4vtjylsh5q" path="res://Scenes/joueur.tscn" id="7_mtsio"]
-[ext_resource type="PackedScene" uid="uid://kqxfoo7fc681" path="res://Scenes/PNJ/Objets/pc_1.tscn" id="8_1uryu"]
+[ext_resource type="PackedScene" uid="uid://kqxfoo7fc681" path="res://Scenes/Entitées/PNJ/Objets/pc_1.tscn" id="8_1uryu"]
 [ext_resource type="PackedScene" uid="uid://bcy0s2fm75nxf" path="res://Scenes/canvas_layer.tscn" id="8_52r81"]
-[ext_resource type="PackedScene" uid="uid://b8odvekqqdm3u" path="res://Scenes/PNJ/Objets/télé_1.tscn" id="9_26dnk"]
+[ext_resource type="PackedScene" uid="uid://b8odvekqqdm3u" path="res://Scenes/Entitées/PNJ/Objets/télé_1.tscn" id="9_26dnk"]
 [ext_resource type="PackedScene" uid="uid://b7tc2k648ws8o" path="res://Scenes/message_manager.tscn" id="9_yhlrb"]
-[ext_resource type="PackedScene" uid="uid://dqpbvmaqr8vck" path="res://Scenes/interface_pc.tscn" id="10_pmokk"]
-[ext_resource type="PackedScene" uid="uid://pc582xwmqarr" path="res://Scenes/interface_courrier.tscn" id="11_i4ruq"]
+[ext_resource type="PackedScene" uid="uid://dqpbvmaqr8vck" path="res://Scenes/Interfaces/interface_pc.tscn" id="10_pmokk"]
+[ext_resource type="PackedScene" uid="uid://pc582xwmqarr" path="res://Scenes/Interfaces/interface_courrier.tscn" id="11_i4ruq"]
 [ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="12_qhv3c"]
 [ext_resource type="Script" uid="uid://dlagk381i4bve" path="res://Scripts/precharge_scene.gd" id="13_6hs6i"]
-[ext_resource type="PackedScene" uid="uid://hoffda2xm6lq" path="res://Scenes/interface_son.tscn" id="13_41rqu"]
-[ext_resource type="PackedScene" uid="uid://cmltbq6hs2671" path="res://Scenes/interface_inventaire.tscn" id="14_avhlb"]
+[ext_resource type="PackedScene" uid="uid://hoffda2xm6lq" path="res://Scenes/Interfaces/interface_son.tscn" id="13_41rqu"]
+[ext_resource type="PackedScene" uid="uid://cmltbq6hs2671" path="res://Scenes/Interfaces/interface_inventaire.tscn" id="14_avhlb"]
 [ext_resource type="PackedScene" uid="uid://cp8rc4xmu4tju" path="res://Scenes/ClavierVirtuel/saisie_clavier_virtuel.tscn" id="17_mtsio"]
 [ext_resource type="PackedScene" uid="uid://b8ddvhdfis7j4" path="res://Scenes/Interfaces/interface_equipe.tscn" id="19_yhlrb"]
-[ext_resource type="PackedScene" uid="uid://cfedfjbcotlrj" path="res://Scenes/PNJ/pnj_rival.tscn" id="20_52r81"]
+[ext_resource type="PackedScene" uid="uid://cfedfjbcotlrj" path="res://Scenes/Entitées/PNJ/pnj_rival.tscn" id="20_52r81"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wb38y"]
 texture = ExtResource("1_4yu6h")
@@ -1427,6 +1428,9 @@ size = Vector2(448, 32)
 
 [node name="InterieurMaison2Etage1" type="Node2D" unique_id=1280037740]
 y_sort_enabled = true
+script = ExtResource("1_pmokk")
+nom_lieu = "Maison Bourg Serein"
+musique_bgm = ExtResource("7_1uryu")
 
 [node name="Tiles" type="Node2D" parent="." unique_id=1958358497]
 
@@ -1495,7 +1499,6 @@ y_sort_enabled = true
 position = Vector2(352, 96)
 
 [node name="Joueur" parent="." unique_id=403183130 instance=ExtResource("7_mtsio")]
-y_sort_enabled = true
 position = Vector2(64, 160)
 
 [node name="TouchControl" parent="." unique_id=963869488 instance=ExtResource("8_52r81")]

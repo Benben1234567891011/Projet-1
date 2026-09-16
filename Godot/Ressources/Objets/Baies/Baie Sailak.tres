@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://qtlv78i8rhy1"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_y6hcn"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_nbg1i"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_xhu66"]
+[ext_resource type="Script" uid="uid://qcnexy4i4bg6" path="res://Scripts/ActionItem/EffetBoostStatSurPV.gd" id="3_u2ggo"]
+[ext_resource type="Script" uid="uid://bk6s1yy3nhtqm" path="res://Scripts/ModifStat.gd" id="4_gr6p5"]
+[ext_resource type="Texture2D" uid="uid://chpjqd5hytuq3" path="res://Asset/Icones/Baies/Baie Sailak.png" id="5_qpont"]
+
+[sub_resource type="Resource" id="Resource_oyarh"]
+script = ExtResource("2_xhu66")
+fermete = 3
+epicee = false
+seche = false
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[sub_resource type="Resource" id="Resource_u2ggo"]
+script = ExtResource("4_gr6p5")
+statistique = 4
+metadata/_custom_type_script = "uid://bk6s1yy3nhtqm"
+
+[sub_resource type="Resource" id="Resource_xhu66"]
+script = ExtResource("3_u2ggo")
+stats_concernee = Array[ExtResource("4_gr6p5")]([SubResource("Resource_u2ggo")])
+declencheur = 2
+metadata/_custom_type_script = "uid://qcnexy4i4bg6"
+
+[resource]
+script = ExtResource("2_nbg1i")
+nom = "Baie Sailak"
+description = "Une BAIE mystérieuse, censée contenir le pouvoir du ciel."
+icone = ExtResource("5_qpont")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_y6hcn")]([SubResource("Resource_oyarh"), SubResource("Resource_xhu66")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

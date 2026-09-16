@@ -29,6 +29,12 @@ enum EmplacementType {
 @export var index_boite: int = 0 # 0 à 31 (si au PC)
 @export var index_slot: int = 0 # 0 à 5 (si équipe) ou 0 à 29 (si PC)
 
+@export_group("Données de capture")
+@export var ball_capture_path: String = "res://Ressources/Objets/PokeBall.tres"
+@export var date_capture: String = ""
+@export var lieu_capture: String = "Inconnu"
+@export var niveau_de_capture: int = 0
+
 # ======================================================
 # --- PROGRESSION ---
 # ======================================================
@@ -91,6 +97,7 @@ var emplacement_index: int = 0
 func generer_nouveau(p_espece: PokemonEspece, p_niveau: int):
 	espece = p_espece
 	niveau = p_niveau
+	niveau_de_capture = p_niveau
 	dresseur_d_origine = Global.personnage_actif.nom if Global.personnage_actif else "Joueur"
 	# 1. Génération de l'ID unique (Timestamp + Random)
 	id_unique = str(Time.get_unix_time_from_system()) + "_" + "%06d" % (randi() % 1000000)
@@ -110,6 +117,10 @@ func generer_nouveau(p_espece: PokemonEspece, p_niveau: int):
 		genre = Genre.MALE
 	else:
 		genre = Genre.FEMELLE
+	var d = Time.get_datetime_dict_from_system()
+	date_capture = "%02d/%02d/%04d" % [d.day, d.month, d.year]
+	if Global.get_tree().current_scene.has("nom_lieu"):
+		lieu_capture = Global.get_tree().current_scene.nom_lieu
 	# 5. Calcul initial
 	calculer_stats()
 	pv_actuels = stats_max["pv"]
@@ -146,6 +157,9 @@ func modifier_etage_stat(stat_type: ModifStat.Stat, montant: int):
 	if etages_stats.has(s_key):
 		etages_stats[s_key] = clampi(etages_stats[s_key] + montant, -6, 6)
 
+func modifier_taux_critique(montant: int):
+	statuts_volatils["taux_critique_stage"] = clampi(statuts_volatils["taux_critique_stage"] + montant, 0, 3)
+
 func reset_de_fin_de_tour():
 	if statuts_volatils.has("coup_d_main"):
 		statuts_volatils.erase("coup_d_main")
@@ -171,6 +185,13 @@ func est_au_sol() -> bool:
 	if talent_combat and talent_combat.nom == "Lévitation":
 		return false
 	return true
+
+func get_xp_manquante() -> int:
+	if niveau >= 100:
+		return 0
+	var xp_seuil_suivant = espece.get_xp_necessaire_pour_niveau(niveau +1)
+	var reste = xp_seuil_suivant - xp_actuelle
+	return max (0, reste)
 
 func _get_enum_from_string(s: String) -> ModifStat.Stat:
 	match s:
@@ -217,7 +238,11 @@ func to_dict() -> Dictionary:
 		"lieu_stockage": lieu_stockage,
 		"index_boite": index_boite,
 		"index_slot": index_slot,
-		"objet_tenu": objet_tenu.resource_path
+		"objet_tenu": objet_tenu.resource_path,
+		"ball_path": ball_capture_path,
+		"date_capture": date_capture,
+		"lieu_capture": lieu_capture,
+		"niveau_de_capture": niveau_de_capture
 	}
 
 static func from_dict(d: Dictionary) -> PokemonInstance:
@@ -256,6 +281,11 @@ static func from_dict(d: Dictionary) -> PokemonInstance:
 	p.lieu_stockage = d.get("lieu_stockage", EmplacementType.EQUIPE)
 	p.index_boite = d.get("index_boite", 0)
 	p.index_slot = d.get("index_slot", 0)
+	p.ball_capture_path = d.get("ball_path", "res://Ressources/Objets/PokeBall.tres")
+	p.date_capture = d.get("date_capture", "")
+	p.lieu_capture = d.get("lieu_capture", "")
+	p.niveau_de_capture = d.get("niveau_de_capture", 0)
+	p.dresseur_d_origine = d.get("dresseur_d_origine", "")
 	p.calculer_stats()
 	p.pv_actuels = d.get("pv_actuels", 10)
 	return p

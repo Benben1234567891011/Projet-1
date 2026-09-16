@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://cgt7xjty0ueqo"]
+
+[ext_resource type="Texture2D" uid="uid://ctupe6fpy0b3o" path="res://Asset/PokeIcone/0002.png" id="1_qya1h"]
+
+[resource]
+atlas = ExtResource("1_qya1h")
+region = Rect2(0, 0, 32, 32)

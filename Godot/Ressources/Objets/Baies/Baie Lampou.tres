@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bqjk0t0mwayum"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_idgv1"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_bt1vg"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_fsygp"]
+[ext_resource type="Script" uid="uid://bkf8buqic3m8g" path="res://Scripts/ActionItem/EffetReductionDegatsType.gd" id="3_g1cab"]
+[ext_resource type="Texture2D" uid="uid://bm7wlcp4png8r" path="res://Asset/Icones/Baies/Baie Lampou.png" id="4_eokk3"]
+
+[sub_resource type="Resource" id="Resource_5m26u"]
+script = ExtResource("2_fsygp")
+fermete = 4
+epicee = false
+seche = false
+sucree = false
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[sub_resource type="Resource" id="Resource_fsygp"]
+script = ExtResource("3_g1cab")
+type_concerne = 15
+declencheur = 1
+metadata/_custom_type_script = "uid://bkf8buqic3m8g"
+
+[resource]
+script = ExtResource("2_bt1vg")
+nom = "Baie Lampou"
+description = "De petits crochets poussent à la surface de cette Baie. Elle s'accroche aux Pokémon qui la transportent loin."
+icone = ExtResource("4_eokk3")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_idgv1")]([SubResource("Resource_5m26u"), SubResource("Resource_fsygp")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

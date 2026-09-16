@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://d21edksnurrbv"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_g6t6f"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_clhjs"]
+[ext_resource type="Texture2D" uid="uid://b6exceds4kats" path="res://Asset/Icones/Baies/Baie Oran.png" id="2_haxg7"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_pbkih"]
+[ext_resource type="Script" uid="uid://bnyccbu37p806" path="res://Scripts/ActionItem/EffetSoinSeuil.gd" id="3_clhjs"]
+
+[sub_resource type="Resource" id="Resource_nonvj"]
+script = ExtResource("2_clhjs")
+fermete = 4
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[sub_resource type="Resource" id="Resource_xtyf2"]
+script = ExtResource("3_clhjs")
+montant_soin = 10
+declencheur = 2
+metadata/_custom_type_script = "uid://bnyccbu37p806"
+
+[resource]
+script = ExtResource("2_pbkih")
+nom = "Baie Oran"
+description = "Objet tenu qui restaure 10 PV pendant un combat."
+icone = ExtResource("2_haxg7")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_g6t6f")]([SubResource("Resource_nonvj"), SubResource("Resource_xtyf2")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

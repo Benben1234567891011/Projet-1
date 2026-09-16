@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bswkhjj8kdhbe"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_g1vxd"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_4uvfs"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_lk3cg"]
+[ext_resource type="Texture2D" uid="uid://qt2c2fbmfm01" path="res://Asset/Icones/Baies/Baie Kiwan.png" id="3_0gh6w"]
+
+[sub_resource type="Resource" id="Resource_4uvfs"]
+script = ExtResource("2_4uvfs")
+fermete = 1
+sucree = false
+amere = false
+acide = false
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[resource]
+script = ExtResource("2_lk3cg")
+nom = "Baie Kiwan"
+description = "Cette BAIE rouge vif est très épicée. Ses bosses donnent un extrait épicé."
+icone = ExtResource("3_0gh6w")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_g1vxd")]([SubResource("Resource_4uvfs")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

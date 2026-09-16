@@ -1,0 +1,166 @@
+[gd_resource type="Resource" script_class="PokemonEspece" format=3 uid="uid://ccdd81bnfwl8q"]
+
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="1_3shsd"]
+[ext_resource type="Script" uid="uid://yod110grxf8m" path="res://Scripts/ApprentissageCapacite.gd" id="2_44ueb"]
+[ext_resource type="Resource" uid="uid://cpa60d4ta5rl6" path="res://Ressources/Pokemons/Capacités/Feuille Magik.tres" id="2_77in8"]
+[ext_resource type="Resource" uid="uid://bh8q2a1hf1whk" path="res://Ressources/Pokemons/Capacités/Lance-Soleil.tres" id="3_1akmo"]
+[ext_resource type="Script" uid="uid://bs3hl4kadx74h" path="res://Scripts/PokemonEspece.gd" id="3_u3yds"]
+[ext_resource type="Script" uid="uid://m0chbs4cnih6" path="res://Scripts/TalentData.gd" id="4_cv02v"]
+[ext_resource type="Resource" uid="uid://dycv4w28h5cjs" path="res://Ressources/Pokemons/Capacités/Mur Lumière.tres" id="4_l7im6"]
+[ext_resource type="Resource" uid="uid://biaoblfuiuklo" path="res://Ressources/Pokemons/Capacités/Rune Protect.tres" id="5_ejk70"]
+[ext_resource type="Resource" uid="uid://cg1kubex1jm8s" path="res://Ressources/Pokemons/Capacités/Repos.tres" id="6_1g7qq"]
+[ext_resource type="Resource" uid="uid://xtlctjj8most" path="res://Ressources/Pokemons/Capacités/Ronflement.tres" id="7_y60il"]
+[ext_resource type="Resource" uid="uid://c3h6jbxce7mgi" path="res://Ressources/Pokemons/Capacités/Abri.tres" id="8_6r4yp"]
+[ext_resource type="Resource" uid="uid://yisefb1w56ah" path="res://Ressources/Pokemons/Capacités/Giga-Sangsue.tres" id="9_jqavs"]
+[ext_resource type="Resource" uid="uid://dl7t27dpj0wvt" path="res://Ressources/Pokemons/Capacités/Charme.tres" id="10_uejow"]
+[ext_resource type="Resource" uid="uid://dapbftrjcf20c" path="res://Ressources/Pokemons/Capacités/Attraction.tres" id="11_1h5y3"]
+[ext_resource type="Resource" uid="uid://bbqst50svoijq" path="res://Ressources/Pokemons/Capacités/Zénith.tres" id="12_h3r5u"]
+[ext_resource type="Resource" uid="uid://bfq5ir2vnbf2e" path="res://Ressources/Pokemons/Capacités/Façade.tres" id="13_12s68"]
+[ext_resource type="Resource" uid="uid://mpqjrq01tcng" path="res://Ressources/Pokemons/Capacités/Coup d'Main.tres" id="14_e77sf"]
+[ext_resource type="Resource" uid="uid://bk60oy4wp8wja" path="res://Ressources/Pokemons/Capacités/Ball'Météo.tres" id="15_lup5l"]
+[ext_resource type="Resource" uid="uid://brnsymu5yku65" path="res://Ressources/Pokemons/Capacités/Balle Graine.tres" id="16_f85il"]
+[ext_resource type="Resource" uid="uid://bkq3bqy1tdfsa" path="res://Ressources/Pokemons/Capacités/Choc Venin.tres" id="17_dy6ac"]
+[ext_resource type="Resource" uid="uid://m1rbxqc5rsap" path="res://Ressources/Pokemons/Capacités/Chant Canon.tres" id="18_mk46x"]
+[ext_resource type="Resource" uid="uid://dhdbsv7i5ofp3" path="res://Ressources/Pokemons/Capacités/Champ Herbu.tres" id="19_n43uc"]
+[ext_resource type="Resource" uid="uid://i3aqj0xsibf2" path="res://Ressources/Pokemons/Capacités/Faux-Chage.tres" id="20_5i8rp"]
+[ext_resource type="Resource" uid="uid://c51bn7k5pwukq" path="res://Ressources/Pokemons/Capacités/Vampigraine.tres" id="22_dtnw5"]
+[ext_resource type="Resource" uid="uid://buvlwq6mjjdto" path="res://Ressources/Pokemons/Capacités/Tranch'Herbe.tres" id="23_mqdky"]
+[ext_resource type="Resource" uid="uid://d1bd3m1cxbsos" path="res://Ressources/Pokemons/Capacités/Poudre Dodo.tres" id="24_yvatu"]
+[ext_resource type="Resource" uid="uid://cjkdl36tl6w64" path="res://Ressources/Pokemons/Capacités/Poudre Toxik.tres" id="25_tetxy"]
+[ext_resource type="Resource" uid="uid://dxauw7jlogbba" path="res://Ressources/Pokemons/Capacités/Canon Graine.tres" id="26_n67q4"]
+[ext_resource type="Resource" uid="uid://qqgftoigr8qf" path="res://Ressources/Pokemons/Capacités/Bélier.tres" id="27_q32j1"]
+[ext_resource type="Resource" uid="uid://bihh71j84jnb5" path="res://Ressources/Pokemons/Capacités/Doux Parfum.tres" id="28_lvnvn"]
+[ext_resource type="Resource" uid="uid://whspdsxacw6i" path="res://Ressources/Pokemons/Capacités/Synthèse.tres" id="29_eduf5"]
+[ext_resource type="Resource" uid="uid://bnljpw0ax8djl" path="res://Ressources/Pokemons/Capacités/Soucigraine.tres" id="30_s07gx"]
+[ext_resource type="Resource" uid="uid://cs7nhcye6xghf" path="res://Ressources/Pokemons/Capacités/Damoclès.tres" id="31_yf3a8"]
+[ext_resource type="Resource" uid="uid://bju2e11n21c7q" path="res://Ressources/Pokemons/Capacités/Charge.tres" id="32_garns"]
+[ext_resource type="Resource" uid="uid://c7vmd48gy7r2v" path="res://Ressources/Pokemons/Capacités/Aire d'Herbe.tres" id="32_uejow"]
+[ext_resource type="Resource" uid="uid://bdr3micxm3rj" path="res://Ressources/Pokemons/Capacités/Gliss'Herbe.tres" id="33_1h5y3"]
+[ext_resource type="Resource" uid="uid://um1sljdqcww8" path="res://Ressources/Pokemons/Capacités/Croissance.tres" id="33_ia8ng"]
+[ext_resource type="Resource" uid="uid://hsrj62hvwwum" path="res://Ressources/Pokemons/Capacités/Fouet Lianes.tres" id="34_6ku27"]
+[ext_resource type="Resource" uid="uid://bst4rp6qba1fj" path="res://Ressources/Pokemons/Capacités/Rugissement.tres" id="35_v6siv"]
+[ext_resource type="AudioStream" uid="uid://cuc133mwpq7jf" path="res://Audio/se/Cris/002-system02.ogg" id="36_nfwok"]
+[ext_resource type="Resource" uid="uid://icumucu4pqys" path="res://Ressources/Pokemons/Talents/Chlorophylle.tres" id="38_hqkf0"]
+[ext_resource type="Resource" uid="uid://caeddpbqx5v6x" path="res://Ressources/Pokemons/Capacités/Coud'Krâne.tres" id="39_h3r5u"]
+[ext_resource type="Resource" uid="uid://cog1ob8y3tm1d" path="res://Ressources/Pokemons/Talents/Engrais.tres" id="40_7frys"]
+[ext_resource type="Resource" uid="uid://bffduh4xx2kmy" path="res://Ressources/Pokemons/Capacités/Danse Fleurs.tres" id="40_12s68"]
+[ext_resource type="Resource" uid="uid://f6y0nygj4jx3" path="res://Ressources/Pokemons/Capacités/Malédiction.tres" id="41_e77sf"]
+[ext_resource type="Resource" uid="uid://ciu6yjgjdrh62" path="res://Ressources/Pokemons/Capacités/Racines.tres" id="42_lup5l"]
+[ext_resource type="Resource" uid="uid://d2jxy2iq3ojtr" path="res://Ressources/Pokemons/Capacités/Force Nature.tres" id="43_f85il"]
+[ext_resource type="Resource" uid="uid://baiuokoik7eum" path="res://Ressources/Pokemons/Capacités/Toxik.tres" id="44_dy6ac"]
+[ext_resource type="Texture2D" uid="uid://c80loyd3mykln" path="res://Asset/PokeIcone/Femelle/0002_Icone_Femelle.tres" id="45_5i8rp"]
+[ext_resource type="Texture2D" uid="uid://c75wm3fh5tekr" path="res://Asset/PokeIconeShiny/Femelle/0002_Icone_Femelle_Shiny.tres" id="46_dtnw5"]
+[ext_resource type="Texture2D" uid="uid://cgt7xjty0ueqo" path="res://Asset/PokeIcone/Male/0002_Icone_Male.tres" id="47_mqdky"]
+[ext_resource type="Texture2D" uid="uid://bhswqheibgijn" path="res://Asset/PokeIconeShiny/Male/0002_Icone_Male_Shiny.tres" id="48_yvatu"]
+[ext_resource type="Texture2D" uid="uid://bmvitv5vte2y" path="res://Asset/PokeBack/0002.png" id="50_tetxy"]
+[ext_resource type="Texture2D" uid="uid://cujjfin5exwls" path="res://Asset/PokeBackShiny/0002s.png" id="51_n67q4"]
+[ext_resource type="SpriteFrames" uid="uid://bftg0cpue3rf3" path="res://Ressources/SpriteFrames/Pokemons/Normal/0002_SpriteFrames_Normal.tres" id="52_q32j1"]
+[ext_resource type="SpriteFrames" uid="uid://d33qavskes27u" path="res://Ressources/SpriteFrames/Pokemons/Shiny/0002_SpriteFrames_Shiny.tres" id="53_lvnvn"]
+[ext_resource type="Texture2D" uid="uid://dcopufoqlkhsq" path="res://Asset/PokeFront/0002.png" id="54_eduf5"]
+[ext_resource type="Texture2D" uid="uid://c6sk8sqmh3hw1" path="res://Asset/PokeFrontShiny/0002s.png" id="55_s07gx"]
+
+[sub_resource type="Resource" id="Resource_wmb3w"]
+script = ExtResource("2_44ueb")
+niveau = 9
+capacite = ExtResource("22_dtnw5")
+metadata/_custom_type_script = "uid://yod110grxf8m"
+
+[sub_resource type="Resource" id="Resource_0qcvm"]
+script = ExtResource("2_44ueb")
+niveau = 12
+capacite = ExtResource("23_mqdky")
+metadata/_custom_type_script = "uid://yod110grxf8m"
+
+[sub_resource type="Resource" id="Resource_uvvxe"]
+script = ExtResource("2_44ueb")
+niveau = 15
+capacite = ExtResource("24_yvatu")
+metadata/_custom_type_script = "uid://yod110grxf8m"
+
+[sub_resource type="Resource" id="Resource_junk1"]
+script = ExtResource("2_44ueb")
+capacite = ExtResource("25_tetxy")
+metadata/_custom_type_script = "uid://yod110grxf8m"
+
+[sub_resource type="Resource" id="Resource_kww5u"]
+script = ExtResource("2_44ueb")
+niveau = 20
+capacite = ExtResource("26_n67q4")
+metadata/_custom_type_script = "uid://yod110grxf8m"
+
+[sub_resource type="Resource" id="Resource_c68xe"]
+script = ExtResource("2_44ueb")
+niveau = 25
+capacite = ExtResource("27_q32j1")
+metadata/_custom_type_script = "uid://yod110grxf8m"
+
+[sub_resource type="Resource" id="Resource_rxjx7"]
+script = ExtResource("2_44ueb")
+niveau = 30
+capacite = ExtResource("28_lvnvn")
+metadata/_custom_type_script = "uid://yod110grxf8m"
+
+[sub_resource type="Resource" id="Resource_pmdna"]
+script = ExtResource("2_44ueb")
+niveau = 35
+capacite = ExtResource("29_eduf5")
+metadata/_custom_type_script = "uid://yod110grxf8m"
+
+[sub_resource type="Resource" id="Resource_s80jc"]
+script = ExtResource("2_44ueb")
+niveau = 40
+capacite = ExtResource("30_s07gx")
+metadata/_custom_type_script = "uid://yod110grxf8m"
+
+[sub_resource type="Resource" id="Resource_8fqww"]
+script = ExtResource("2_44ueb")
+niveau = 45
+capacite = ExtResource("31_yf3a8")
+metadata/_custom_type_script = "uid://yod110grxf8m"
+
+[sub_resource type="Resource" id="Resource_6drpi"]
+script = ExtResource("2_44ueb")
+niveau = 50
+capacite = ExtResource("3_1akmo")
+metadata/_custom_type_script = "uid://yod110grxf8m"
+
+[resource]
+script = ExtResource("3_u3yds")
+id_pokedex = 2
+nom = "Herbizarre"
+categorie = "Pokémon Graine"
+description = "Un bourgeon a poussé sur le dos de ce Pokémon. Pour en supporter le poids, Herbizarre a dû se muscler les pattes. Lorsqu'il commence à se prélasser au soleil, ça signifie que son bourgeon va éclore, donnant naissance à une fleur."
+cri = ExtResource("36_nfwok")
+types = Array[int]([3, 7])
+taille_m = 1.0
+poids_kg = 13.0
+ratio_male = 87.5
+pv_base = 60
+attaque_base = 62
+defense_base = 63
+attaque_spe_base = 80
+defense_spe_base = 80
+vitesse_base = 60
+taux_capture = 45
+exp_de_base = 141
+courbe_experience = 3
+ev_atq_spe = 1
+ev_def_spe = 1
+attques_de_depart = Array[ExtResource("1_3shsd")]([ExtResource("32_garns"), ExtResource("33_ia8ng"), ExtResource("34_6ku27"), ExtResource("35_v6siv")])
+attaques_par_niveau = Array[ExtResource("2_44ueb")]([SubResource("Resource_wmb3w"), SubResource("Resource_0qcvm"), SubResource("Resource_uvvxe"), SubResource("Resource_junk1"), SubResource("Resource_kww5u"), SubResource("Resource_c68xe"), SubResource("Resource_rxjx7"), SubResource("Resource_pmdna"), SubResource("Resource_s80jc"), SubResource("Resource_8fqww"), SubResource("Resource_6drpi")])
+attaques_ct_cs = Array[ExtResource("1_3shsd")]([ExtResource("2_77in8"), ExtResource("3_1akmo"), ExtResource("4_l7im6"), ExtResource("5_ejk70"), ExtResource("6_1g7qq"), ExtResource("7_y60il"), ExtResource("8_6r4yp"), ExtResource("9_jqavs"), ExtResource("10_uejow"), ExtResource("11_1h5y3"), ExtResource("12_h3r5u"), ExtResource("13_12s68"), ExtResource("14_e77sf"), ExtResource("15_lup5l"), ExtResource("16_f85il"), ExtResource("17_dy6ac"), ExtResource("18_mk46x"), ExtResource("19_n43uc"), ExtResource("20_5i8rp")])
+egg_moves = Array[ExtResource("1_3shsd")]([ExtResource("39_h3r5u"), ExtResource("40_12s68"), ExtResource("41_e77sf"), ExtResource("42_lup5l"), ExtResource("43_f85il"), ExtResource("44_dy6ac")])
+attaques_tuteur = Array[ExtResource("1_3shsd")]([ExtResource("32_uejow"), ExtResource("33_1h5y3")])
+talent_possibles = Array[ExtResource("4_cv02v")]([ExtResource("40_7frys")])
+talent_cache = ExtResource("38_hqkf0")
+sprite_front = ExtResource("54_eduf5")
+sprite_back = ExtResource("50_tetxy")
+icone_male = ExtResource("47_mqdky")
+icone_femelle = ExtResource("45_5i8rp")
+sprite_front_shiny = ExtResource("55_s07gx")
+sprite_back_shiny = ExtResource("51_n67q4")
+icone_male_shiny = ExtResource("48_yvatu")
+icone_femelle_shiny = ExtResource("46_dtnw5")
+sprite_frames_map_normal = ExtResource("52_q32j1")
+sprite_frames_map_shiny = ExtResource("53_lvnvn")
+metadata/_custom_type_script = "uid://bs3hl4kadx74h"

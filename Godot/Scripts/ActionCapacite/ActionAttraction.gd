@@ -14,6 +14,5 @@ func executer_effet_special(lanceur: PokemonInstance, cible: PokemonInstance, _m
 	if cible.statut_volatilis.has("attraction"):
 		print("❌ ", cible.nom, " est déjà sous le charme !")
 		return "ECHEC"
-	cible.statut_volatilis["attraction"] = true
-	print("💓 ", cible.nom, " est tombé amoureux de ", lanceur.nom, " !")
+	BattleManager.appliquer_statut_volatil(cible, "attraction", true)
 	return "OK"

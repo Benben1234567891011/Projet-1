@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b8o53mwn2fklo"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_7y0uv"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_ipq1p"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_r1rkc"]
+[ext_resource type="Script" uid="uid://wxe77prrjnw" path="res://Scripts/ActionItem/EffetSoinPP.gd" id="3_eade7"]
+[ext_resource type="Texture2D" uid="uid://cfm1dfmykicls" path="res://Asset/Icones/Baies/Baie Mepo.png" id="3_ipq1p"]
+
+[sub_resource type="Resource" id="Resource_divl1"]
+script = ExtResource("2_ipq1p")
+fermete = 3
+seche = false
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[sub_resource type="Resource" id="Resource_nonvj"]
+script = ExtResource("3_eade7")
+declencheur = 6
+metadata/_custom_type_script = "uid://wxe77prrjnw"
+
+[resource]
+script = ExtResource("2_r1rkc")
+nom = "Baie Mepo"
+description = "Pousse plus lentement que la CERIZ. Plus elle est petite, meilleure elle est."
+icone = ExtResource("3_ipq1p")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_7y0uv")]([SubResource("Resource_divl1"), SubResource("Resource_nonvj")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

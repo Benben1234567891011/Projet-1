@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bmrt26v3aql78"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_vc1m1"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_5a87e"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_gb7o7"]
+[ext_resource type="Script" uid="uid://l1ef863he3tt" path="res://Scripts/ActionItem/EffetSoinGoutTenu.gd" id="3_352ex"]
+[ext_resource type="Texture2D" uid="uid://5v6d0gtqrjfm" path="res://Asset/Icones/Baies/Baie Gowav.png" id="4_sqa1h"]
+
+[sub_resource type="Resource" id="Resource_a7y23"]
+script = ExtResource("2_gb7o7")
+fermete = 4
+epicee = false
+seche = false
+sucree = false
+acide = false
+metadata/_custom_type_script = "uid://b8kidfc60s2k"
+
+[sub_resource type="Resource" id="Resource_gb7o7"]
+script = ExtResource("3_352ex")
+saveur_baie = 3
+declencheur = 2
+metadata/_custom_type_script = "uid://l1ef863he3tt"
+
+[resource]
+script = ExtResource("2_5a87e")
+nom = "Baie Gowav"
+description = "Sa fleur est un mets délicat. Elle peut pousser sans lumière."
+icone = ExtResource("4_sqa1h")
+poche = "Baies"
+prix_achat = 0
+prix_revente = 0
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_vc1m1")]([SubResource("Resource_a7y23"), SubResource("Resource_gb7o7")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

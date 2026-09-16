@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bfe7k6b0yyqpn"]
 
 [ext_resource type="Script" uid="uid://c02vrm5mxqaa5" path="res://Scripts/selection_personnage.gd" id="1_0u8t2"]
-[ext_resource type="FontFile" uid="uid://cvh0raoov4slx" path="res://pokemon-emerald.ttf" id="2_alqx1"]
+[ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://PokemonDS.ttf" id="2_hcao7"]
 [ext_resource type="Texture2D" uid="uid://cwhguhjjaqt26" path="res://Asset/SpriteSheets/Joueur/ethan.png" id="3_hcao7"]
 [ext_resource type="Texture2D" uid="uid://b8l1ulexmljk8" path="res://Asset/SpriteSheets/Joueur/lyra.png" id="4_2wm48"]
 [ext_resource type="StyleBox" uid="uid://bkfjtmbbtpi1m" path="res://Ressources/red_style_box_flat.tres" id="5_hcao7"]
@@ -33,7 +33,7 @@ color = Color(0, 0, 0, 1)
 layout_mode = 0
 offset_right = 1152.0
 offset_bottom = 96.0
-theme_override_fonts/font = ExtResource("2_alqx1")
+theme_override_fonts/font = ExtResource("2_hcao7")
 theme_override_font_sizes/font_size = 50
 text = "CHOISIS TON PERSONNAGE"
 horizontal_alignment = 1
@@ -79,7 +79,7 @@ offset_left = 255.99998
 offset_top = 384.0
 offset_right = 512.0
 offset_bottom = 512.0
-theme_override_fonts/font = ExtResource("2_alqx1")
+theme_override_fonts/font = ExtResource("2_hcao7")
 theme_override_font_sizes/font_size = 90
 text = "Garçon"
 horizontal_alignment = 1
@@ -97,7 +97,7 @@ offset_left = 640.0
 offset_top = 384.0
 offset_right = 896.0
 offset_bottom = 512.0
-theme_override_fonts/font = ExtResource("2_alqx1")
+theme_override_fonts/font = ExtResource("2_hcao7")
 theme_override_font_sizes/font_size = 90
 text = "Fille"
 horizontal_alignment = 1
@@ -117,7 +117,7 @@ layout_mode = 0
 offset_top = 512.0
 offset_right = 1152.0
 offset_bottom = 648.0
-theme_override_fonts/font = ExtResource("2_alqx1")
+theme_override_fonts/font = ExtResource("2_hcao7")
 theme_override_font_sizes/font_size = 50
 theme_override_styles/normal = SubResource("StyleBoxFlat_py4wa")
 placeholder_text = "Entrez un pseudo pour votre personnage"
@@ -130,7 +130,7 @@ offset_top = 384.0
 offset_right = 1152.0
 offset_bottom = 512.0
 theme_override_colors/icon_normal_color = Color(1, 0.93333334, 1, 1)
-theme_override_fonts/font = ExtResource("2_alqx1")
+theme_override_fonts/font = ExtResource("2_hcao7")
 theme_override_font_sizes/font_size = 70
 theme_override_styles/normal = ExtResource("5_hcao7")
 text = "Valider"
