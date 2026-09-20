@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bynd1i65fixg5"]
 
-[ext_resource type="Texture2D" uid="uid://cbikvcj7nucep" path="res://Asset/Interface/battlebacks/back_sand.png" id="1_ha5or"]
+[ext_resource type="Texture2D" uid="uid://catvh4fo600wh" path="res://Asset/Interface/battlebacks/back_grass.png" id="1_nonvj"]
 [ext_resource type="Texture2D" uid="uid://5qal13ekrrmm" path="res://Asset/Interface/Combat/message_box.png" id="2_24hxr"]
 [ext_resource type="Texture2D" uid="uid://deaj4jf2dhql0" path="res://Asset/Interface/pause2.png" id="3_66amy"]
 [ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://PokemonDS.ttf" id="4_kgedm"]
@@ -51,7 +51,7 @@ animations = [{
 [node name="SceneCombat" type="TextureRect" unique_id=392005516]
 offset_right = 1152.0
 offset_bottom = 648.0
-texture = ExtResource("1_ha5or")
+texture = ExtResource("1_nonvj")
 
 [node name="PanelInfosCombatJoueur" type="Panel" parent="." unique_id=89851417]
 layout_mode = 0

@@ -19,14 +19,16 @@ func calculer_boost_puissance(lanceur: PokemonInstance, _cible: PokemonInstance,
 	return 1.0
 
 func executer_effet_special(lanceur: PokemonInstance, _cible: PokemonInstance, meteo_actuelle: String) -> String:
-	var a_herbe_pouvoir = (lanceur.objet_tenu and lanceur.objet_tenu.nom == "Herbe Pouvoir")
 	if lanceur.statut_combat_charge == true:
 		lanceur.statut_combat_charge = false
 		return "OK"
-	if a_herbe_pouvoir:
-		print("🌿 L'Herbe Pouvoir se consume !")
-		lanceur.objet_tenu = null
-		return "OK"
+	if lanceur.objet_tenu:
+		for effet in lanceur.objet_tenu.effets:
+			if effet is EffetConsommationCharge:
+				if effet.appliquer_effet(lanceur):
+					if lanceur.objet_tenu.est_consommable:
+						lanceur.objet_tenu = null
+					return "OK"
 	if meteo_actuelle == meteo_qui_annule_charge:
 		print("☀️ La météo est bonne ! Pas besoin de charger.")
 		return "OK"

@@ -3,7 +3,7 @@ extends CanvasLayer
 @onready var panel_menu: Panel = $PanelMenu
 @onready var bouton_courrier: TouchScreenButton = $PanelMenu/Bouton_courrier
 @onready var bouton_son: TouchScreenButton = $PanelMenu/Bouton_son
-@onready var bouton_menu_sac: TouchScreenButton = $PanelMenu/Bouton_sac
+@onready var bouton_menu_sac: TouchScreenButton = $PanelMenu/bouton_sac
 @onready var bouton_sac: TouchScreenButton = $bouton_sac
 @onready var label_argent: Label = $LabelArgent
 

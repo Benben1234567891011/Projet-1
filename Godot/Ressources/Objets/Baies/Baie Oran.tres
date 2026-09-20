@@ -1,10 +1,10 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://d21edksnurrbv"]
 
 [ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_g6t6f"]
-[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_clhjs"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/Baies/EffetBaie.gd" id="2_clhjs"]
 [ext_resource type="Texture2D" uid="uid://b6exceds4kats" path="res://Asset/Icones/Baies/Baie Oran.png" id="2_haxg7"]
 [ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_pbkih"]
-[ext_resource type="Script" uid="uid://bnyccbu37p806" path="res://Scripts/ActionItem/EffetSoinSeuil.gd" id="3_clhjs"]
+[ext_resource type="Script" uid="uid://bnyccbu37p806" path="res://Scripts/ActionItem/Baies/EffetSoinSeuil.gd" id="3_clhjs"]
 
 [sub_resource type="Resource" id="Resource_nonvj"]
 script = ExtResource("2_clhjs")

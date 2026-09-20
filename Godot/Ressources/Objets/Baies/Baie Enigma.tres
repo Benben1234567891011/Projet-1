@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dkqhpawe0n4sg"]
 
 [ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_taa8m"]
-[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_ja8w6"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/Baies/EffetBaie.gd" id="2_ja8w6"]
 [ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_s2ls4"]
-[ext_resource type="Script" uid="uid://c2ciq2wsiksva" path="res://Scripts/ActionItem/EffetSoinDegatsSuperEfficaces.gd" id="3_kpk10"]
+[ext_resource type="Script" uid="uid://c2ciq2wsiksva" path="res://Scripts/ActionItem/Baies/EffetSoinDegatsSuperEfficaces.gd" id="3_kpk10"]
 [ext_resource type="Texture2D" uid="uid://b5omrpbvaqb6n" path="res://Asset/Icones/Baies/Baie Enigma.png" id="3_tsf3b"]
 
 [sub_resource type="Resource" id="Resource_ja8w6"]

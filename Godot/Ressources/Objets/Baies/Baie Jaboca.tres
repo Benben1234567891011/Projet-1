@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_yc5xd"]
 [ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_2oaxf"]
-[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_3y61s"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/Baies/EffetBaie.gd" id="2_3y61s"]
 [ext_resource type="Texture2D" uid="uid://dmjteqsop3608" path="res://Asset/Icones/Baies/Baie Jaboca.png" id="3_51svd"]
-[ext_resource type="Script" uid="uid://ddk8uut30411x" path="res://Scripts/ActionItem/EffetContrecoup.gd" id="3_lwsfc"]
+[ext_resource type="Script" uid="uid://ddk8uut30411x" path="res://Scripts/ActionItem/Baies/EffetContrecoup.gd" id="3_lwsfc"]
 
 [sub_resource type="Resource" id="Resource_3y61s"]
 script = ExtResource("2_3y61s")

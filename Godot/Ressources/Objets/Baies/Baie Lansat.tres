@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://c5x437ejgwb6d"]
 
 [ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_2daa1"]
-[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_8wlvm"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/Baies/EffetBaie.gd" id="2_8wlvm"]
 [ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_tb6w3"]
-[ext_resource type="Script" uid="uid://bw78jfj4r0wia" path="res://Scripts/ActionItem/EffetBoostCritiqueSurPV.gd" id="3_hvb1t"]
+[ext_resource type="Script" uid="uid://bw78jfj4r0wia" path="res://Scripts/ActionItem/Baies/EffetBoostCritiqueSurPV.gd" id="3_hvb1t"]
 [ext_resource type="Texture2D" uid="uid://d1nvxqoc8flq5" path="res://Asset/Icones/Baies/Baie Lansat.png" id="5_0fqcd"]
 
 [sub_resource type="Resource" id="Resource_51pgp"]

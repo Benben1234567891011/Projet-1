@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_8ogax"]
 [ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_1ehyi"]
-[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_wsvy0"]
-[ext_resource type="Script" uid="uid://bkf8buqic3m8g" path="res://Scripts/ActionItem/EffetReductionDegatsType.gd" id="3_3uys1"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/Baies/EffetBaie.gd" id="2_wsvy0"]
+[ext_resource type="Script" uid="uid://bkf8buqic3m8g" path="res://Scripts/ActionItem/Baies/EffetReductionDegatsType.gd" id="3_3uys1"]
 [ext_resource type="Texture2D" uid="uid://dqi3vgfdw6brd" path="res://Asset/Icones/Baies/Baie Jouca.png" id="4_gll4h"]
 
 [sub_resource type="Resource" id="Resource_f1vun"]

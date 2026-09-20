@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_kvdtr"]
 [ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_asluu"]
-[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_dwxlg"]
-[ext_resource type="Script" uid="uid://s0mgbruc7225" path="res://Scripts/ActionItem/EffetSoinStatutTenu.gd" id="3_43gcv"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/Baies/EffetBaie.gd" id="2_dwxlg"]
+[ext_resource type="Script" uid="uid://s0mgbruc7225" path="res://Scripts/ActionItem/Baies/EffetSoinStatutTenu.gd" id="3_43gcv"]
 [ext_resource type="Texture2D" uid="uid://c103760c0vftb" path="res://Asset/Icones/Baies/Baie Pêcha.png" id="4_awyf6"]
 
 [sub_resource type="Resource" id="Resource_rj3jb"]

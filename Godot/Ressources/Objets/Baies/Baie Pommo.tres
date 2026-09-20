@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://yev1ek3iras2"]
 
 [ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_t1p36"]
-[ext_resource type="Script" uid="uid://ddk8uut30411x" path="res://Scripts/ActionItem/EffetContrecoup.gd" id="2_a70qh"]
+[ext_resource type="Script" uid="uid://ddk8uut30411x" path="res://Scripts/ActionItem/Baies/EffetContrecoup.gd" id="2_a70qh"]
 [ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_h6iei"]
-[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_l13wv"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/Baies/EffetBaie.gd" id="2_l13wv"]
 [ext_resource type="Texture2D" uid="uid://b5rhhnhbsydjd" path="res://Asset/Icones/Baies/Baie Pommo.png" id="3_l13wv"]
 
 [sub_resource type="Resource" id="Resource_nonvj"]

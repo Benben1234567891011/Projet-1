@@ -10,6 +10,9 @@ class_name EffetSoinSeuil
 @export_group("Pourcentage")
 @export var pourcentage_soin: float = 0.25
 
+func _init() -> void:
+	self.declencheur = Trigger.SUR_PV_CHANGES
+
 func appliquer_effet(_cible: PokemonInstance, _contexte: Dictionary = {}) -> bool:
 	var ratio_actuel = float(_cible.pv_actuels) / float(_cible.stats_max["pv"])
 	if ratio_actuel < seuil_pv_ratio:

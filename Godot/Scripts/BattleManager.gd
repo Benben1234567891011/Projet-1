@@ -2,6 +2,166 @@ extends Node
 
 # --- ÉTATS DU COMBAT ---
 enum BattleState { START, WAITING_FOR_INPUT, ACTION_PHASE, CHECK_KO, END }
+
+const TABLE_TYPES = {
+	PokemonEspece.PokemonType.NORMAL: {
+		PokemonEspece.PokemonType.ACIER: 0.5,
+		PokemonEspece.PokemonType.ROCHE: 0.5,
+		PokemonEspece.PokemonType.SPECTRE: 0
+	},
+	PokemonEspece.PokemonType.FEU: {
+		PokemonEspece.PokemonType.ACIER: 2.0,
+		PokemonEspece.PokemonType.GLACE: 2.0,
+		PokemonEspece.PokemonType.INSECTE: 2.0,
+		PokemonEspece.PokemonType.PLANTE: 2.0,
+		PokemonEspece.PokemonType.DRAGON: 0.5,
+		PokemonEspece.PokemonType.EAU: 0.5,
+		PokemonEspece.PokemonType.FEU: 0.5,
+		PokemonEspece.PokemonType.ROCHE: 0.5
+	},
+	PokemonEspece.PokemonType.EAU: {
+		PokemonEspece.PokemonType.FEU: 2.0,
+		PokemonEspece.PokemonType.ROCHE: 2.0,
+		PokemonEspece.PokemonType.SOL: 2.0,
+		PokemonEspece.PokemonType.DRAGON: 0.5,
+		PokemonEspece.PokemonType.EAU: 0.5,
+		PokemonEspece.PokemonType.PLANTE: 0.5
+	},
+	PokemonEspece.PokemonType.PLANTE: {
+		PokemonEspece.PokemonType.EAU: 2.0,
+		PokemonEspece.PokemonType.ROCHE: 2.0,
+		PokemonEspece.PokemonType.SOL: 2.0,
+		PokemonEspece.PokemonType.ACIER: 0.5,
+		PokemonEspece.PokemonType.DRAGON: 0.5,
+		PokemonEspece.PokemonType.FEU: 0.5,
+		PokemonEspece.PokemonType.INSECTE: 0.5,
+		PokemonEspece.PokemonType.PLANTE: 0.5,
+		PokemonEspece.PokemonType.POISON: 0.5,
+		PokemonEspece.PokemonType.VOL: 0.5
+	},
+	PokemonEspece.PokemonType.ELECTRIK: {
+		PokemonEspece.PokemonType.EAU: 2.0,
+		PokemonEspece.PokemonType.VOL: 2.0,
+		PokemonEspece.PokemonType.DRAGON: 0.5,
+		PokemonEspece.PokemonType.ELECTRIK: 0.5,
+		PokemonEspece.PokemonType.PLANTE: 0.5,
+		PokemonEspece.PokemonType.SOL: 0
+	},
+	PokemonEspece.PokemonType.GLACE: {
+		PokemonEspece.PokemonType.DRAGON: 2.0,
+		PokemonEspece.PokemonType.PLANTE: 2.0,
+		PokemonEspece.PokemonType.SOL: 2.0,
+		PokemonEspece.PokemonType.VOL: 2.0,
+		PokemonEspece.PokemonType.ACIER: 0.5,
+		PokemonEspece.PokemonType.EAU: 0.5,
+		PokemonEspece.PokemonType.FEU: 0.5,
+		PokemonEspece.PokemonType.GLACE: 0.5
+	},
+	PokemonEspece.PokemonType.COMBAT: {
+		PokemonEspece.PokemonType.ACIER: 2.0,
+		PokemonEspece.PokemonType.GLACE: 2.0,
+		PokemonEspece.PokemonType.NORMAL: 2.0,
+		PokemonEspece.PokemonType.ROCHE: 2.0,
+		PokemonEspece.PokemonType.TENEBRES: 2.0,
+		PokemonEspece.PokemonType.FEE: 0.5,
+		PokemonEspece.PokemonType.INSECTE: 0.5,
+		PokemonEspece.PokemonType.POISON: 0.5,
+		PokemonEspece.PokemonType.PSY: 0.5,
+		PokemonEspece.PokemonType.VOL: 0.5,
+		PokemonEspece.PokemonType.SPECTRE: 0
+	},
+	PokemonEspece.PokemonType.POISON: {
+		PokemonEspece.PokemonType.FEE: 2.0,
+		PokemonEspece.PokemonType.PLANTE: 2.0,
+		PokemonEspece.PokemonType.POISON: 0.5,
+		PokemonEspece.PokemonType.ROCHE: 0.5,
+		PokemonEspece.PokemonType.SOL: 0.5,
+		PokemonEspece.PokemonType.SPECTRE: 0.5,
+		PokemonEspece.PokemonType.ACIER: 0
+	},
+	PokemonEspece.PokemonType.SOL: {
+		PokemonEspece.PokemonType.ACIER: 2.0,
+		PokemonEspece.PokemonType.ELECTRIK: 2.0,
+		PokemonEspece.PokemonType.FEU: 2.0,
+		PokemonEspece.PokemonType.POISON: 2.0,
+		PokemonEspece.PokemonType.ROCHE: 2.0,
+		PokemonEspece.PokemonType.INSECTE: 0.5,
+		PokemonEspece.PokemonType.PLANTE: 0.5,
+		PokemonEspece.PokemonType.VOL: 0
+	},
+	PokemonEspece.PokemonType.VOL: {
+		PokemonEspece.PokemonType.COMBAT: 2.0,
+		PokemonEspece.PokemonType.INSECTE: 2.0,
+		PokemonEspece.PokemonType.PLANTE: 2.0,
+		PokemonEspece.PokemonType.ACIER: 0.5,
+		PokemonEspece.PokemonType.ELECTRIK: 0.5,
+		PokemonEspece.PokemonType.ROCHE: 0.5
+	},
+	PokemonEspece.PokemonType.PSY: {
+		PokemonEspece.PokemonType.COMBAT: 2.0,
+		PokemonEspece.PokemonType.POISON: 2.0,
+		PokemonEspece.PokemonType.ACIER: 0.5,
+		PokemonEspece.PokemonType.PSY: 0.5,
+		PokemonEspece.PokemonType.TENEBRES: 0
+	},
+	PokemonEspece.PokemonType.INSECTE: {
+		PokemonEspece.PokemonType.PLANTE: 2.0,
+		PokemonEspece.PokemonType.PSY: 2.0,
+		PokemonEspece.PokemonType.TENEBRES: 2.0,
+		PokemonEspece.PokemonType.ACIER: 0.5,
+		PokemonEspece.PokemonType.COMBAT: 0.5,
+		PokemonEspece.PokemonType.FEE: 0.5,
+		PokemonEspece.PokemonType.FEU: 0.5,
+		PokemonEspece.PokemonType.POISON: 0.5,
+		PokemonEspece.PokemonType.SPECTRE: 0.5,
+		PokemonEspece.PokemonType.VOL: 0.5
+	},
+	PokemonEspece.PokemonType.ROCHE: {
+		PokemonEspece.PokemonType.FEU: 2.0,
+		PokemonEspece.PokemonType.GLACE: 2.0,
+		PokemonEspece.PokemonType.INSECTE: 2.0,
+		PokemonEspece.PokemonType.VOL: 2.0,
+		PokemonEspece.PokemonType.ACIER: 0.5,
+		PokemonEspece.PokemonType.COMBAT: 0.5,
+		PokemonEspece.PokemonType.SOL: 0.5
+	},
+	PokemonEspece.PokemonType.SPECTRE: {
+		PokemonEspece.PokemonType.PSY: 2.0,
+		PokemonEspece.PokemonType.SPECTRE: 2.0,
+		PokemonEspece.PokemonType.TENEBRES: 0.5,
+		PokemonEspece.PokemonType.NORMAL: 0
+	},
+	PokemonEspece.PokemonType.DRAGON: {
+		PokemonEspece.PokemonType.DRAGON: 2.0,
+		PokemonEspece.PokemonType.ACIER: 0.5,
+		PokemonEspece.PokemonType.FEE: 0
+	},
+	PokemonEspece.PokemonType.TENEBRES: {
+		PokemonEspece.PokemonType.PSY: 2.0,
+		PokemonEspece.PokemonType.SPECTRE: 2.0,
+		PokemonEspece.PokemonType.COMBAT: 0.5,
+		PokemonEspece.PokemonType.FEE: 0.5,
+		PokemonEspece.PokemonType.TENEBRES: 0.5
+	},
+	PokemonEspece.PokemonType.ACIER: {
+		PokemonEspece.PokemonType.FEE: 2.0,
+		PokemonEspece.PokemonType.GLACE: 2.0,
+		PokemonEspece.PokemonType.ROCHE: 2.0,
+		PokemonEspece.PokemonType.ACIER: 0.5,
+		PokemonEspece.PokemonType.EAU: 0.5,
+		PokemonEspece.PokemonType.ELECTRIK: 0.5,
+		PokemonEspece.PokemonType.FEU: 0.5
+	},
+	PokemonEspece.PokemonType.FEE: {
+		PokemonEspece.PokemonType.COMBAT: 2.0,
+		PokemonEspece.PokemonType.DRAGON: 2.0,
+		PokemonEspece.PokemonType.TENEBRES: 2.0,
+		PokemonEspece.PokemonType.ACIER: 0.5,
+		PokemonEspece.PokemonType.FEU: 0.5,
+		PokemonEspece.PokemonType.POISON: 0.5
+	}
+}
+
 var etat_actuel = BattleState.START
 
 # --- DONNÉES DU DUEL ---
@@ -120,6 +280,7 @@ func _executer_attaque_complete(lanceur: PokemonInstance, cible_choisie: Pokemon
 			if action.declencheur == ActionItem.Trigger.SUR_PP_EPUISE:
 				var est_consomme = action.appliquer_effet(lanceur)
 				if est_consomme: lanceur.objet_tenu = null
+	_verifier_objets_fin_action(lanceur)
 
 func _calculer_si_attaque_touche(lanceur: PokemonInstance, cible: PokemonInstance, capa: CapaciteData) -> bool:
 	if capa.precision == 0: return true
@@ -194,10 +355,29 @@ func _calculer_et_appliquer_degats(lanceur: PokemonInstance, cible: PokemonInsta
 	var stab = 1.5 if lanceur.espece.types.has(capacite.type) else 1.0
 	var rnd = randf_range(0.85, 1.0)
 	var total = floor(degats * stab * rnd * mult_zone)
+	var est_super_efficace = _verifier_si_super_efficace(capacite.type, cible.espece.types)
+	if cible.objet_tenu:
+		var contexte_degats = {
+			"moment": "SUR_CALCUL_DEGATS",
+			"type_attaque": capacite.type,
+			"categorie": capacite.categorie,
+			"lanceur": lanceur,
+			"est_super_efficace": est_super_efficace,
+			"degats": total
+		}
+		for action in  cible.objet_tenu.effets:
+			if action.declencheur == ActionItem.Trigger.SUR_CALCUL_DEGATS:
+				if action.appliquer_effet(cible, contexte_degats):
+					if "degats" in contexte_degats:
+						total = contexte_degats["degats"]
+					if cible.objet_tenu.est_consommable:
+						cible.objet_tenu = null
+					break
 	var survie_garantie = false
 	for action in capacite.actions_speciales: if action is ActionFauxChage: survie_garantie = true
 	if survie_garantie: cible.pv_actuels = max(1, cible.pv_actuels - int(total))
 	else: cible.pv_actuels -= int(total)
+	_verifier_objets_sur_pv(cible)
 	if capacite.ratio_drain > 0:
 		var d_drain = clampi(lanceur.pv_actuels + floor(total * capacite.ratio_drain), 0, lanceur.stats_max["pv"]) - lanceur.pv_actuels
 		lanceur.pv_actuels = clampi(lanceur.pv_actuels + floor(total * capacite.ratio_drain), 0, lanceur.stats_max["pv"])
@@ -208,6 +388,36 @@ func _calculer_et_appliquer_degats(lanceur: PokemonInstance, cible: PokemonInsta
 			lanceur.pv_actuels -= d_recul
 			print("💥 Recul : -", d_recul, " PV")
 	print("💥 ", total, " dégâts infligés !")
+
+func _verifier_objets_sur_pv(pokemon: PokemonInstance):
+	if pokemon.est_ko: return
+	if pokemon.objet_tenu:
+		var contexte_pv = { "moment": "SUR_PV_CHANGES" }
+		for action in pokemon.objet_tenu.effets:
+			if action.declencheur == ActionItem.Trigger.SUR_PV_CHANGES:
+				if action.appliquer_effet(pokemon, contexte_pv):
+					if pokemon.objet_tenu.est_consommable:
+						pokemon.objet_tenu = null
+					break
+
+func _verifier_objets_fin_action(pokemon: PokemonInstance):
+	if pokemon.est_ko: return
+	if pokemon.objet_tenu:
+		for action in pokemon.objet_tenu.effets:
+			if action.declencheur == ActionItem.Trigger.FIN_DE_TOUR or action.declencheur == ActionItem.Trigger.SUR_PP_EPUISE:
+				if action.appliquer_effet(pokemon):
+					if pokemon.objet_tenu.est_consommable:
+						pokemon.objet_tenu = null
+					break
+
+func _verifier_si_super_efficace(type_cap, types_cible) -> bool:
+	var multiplicateur_total = 1.0
+	if TABLE_TYPES.has(type_cap):
+		var resistances_attaquant = TABLE_TYPES[type_cap]
+		for type_c in types_cible:
+			if resistances_attaquant.has(type_c):
+				multiplicateur_total *= resistances_attaquant[type_c]
+	return multiplicateur_total > 1.0
 
 func appliquer_statut(cible: PokemonInstance, nouveau_statut: CapaciteData.StatutMajeur, nb_tours: int = 0):
 	cible.statut = nouveau_statut
@@ -246,6 +456,22 @@ func _verifier_morts_sur_le_terrain():
 
 func _trier_les_actions(a: BattleAction, b: BattleAction) -> bool:
 	var poids = {"FUITE": 100, "OBJET": 90, "SWITCH": 80, "ATTAQUE": 0}
+	var a_custap = a.type_action == "ATTAQUE" and a.lanceur.statuts_volatils.get("priorite", false)
+	var b_custap = b.type_action == "ATTAQUE" and b.lanceur.statuts_volatils.get("priorite", false)
+	if a_custap and not b_custap:
+		a.lanceur.statuts_volatils.erase("priorite")
+		if a.lanceur.objet_tenu and a.lanceur.objet_tenu.est_consommable: a.lanceur.objet_tenu = null
+		return true
+	if b_custap and not a_custap:
+		b.lanceur.statuts_volatils.erase("priorite")
+		if b.lanceur.objet_tenu and b.lanceur.objet_tenu.est_consommable: b.lanceur.objet_tenu = null
+		return false
+	if a_custap and b_custap:
+		a.lanceur.statuts_volatils.erase("priorite")
+		b.lanceur.statuts_volatils.erase("priorite")
+		if a.lanceur.objet_tenu and a.lanceur.objet_tenu.est_consommable: a.lanceur.objet_tenu = null
+		if b.lanceur.objet_tenu and b.lanceur.objet_tenu.est_consommable: b.lanceur.objet_tenu = null
+		return a.lanceur.stats_max["vit"] > b.lanceur.stats_max["vit"]
 	if poids[a.type_action] != poids[b.type_action]:
 		return poids[a.type_action] > poids[b.type_action]
 	if a.type_action == "ATTAQUE" and b.type_action == "ATTAQUE":
