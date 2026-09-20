@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_j24ue"]
 [ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_hmtpc"]
-[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_topdx"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/Baies/EffetBaie.gd" id="2_topdx"]
 [ext_resource type="Texture2D" uid="uid://cmwblpsej4uc1" path="res://Asset/Icones/Baies/Baie Framby.png" id="3_4ie2i"]
 
 [sub_resource type="Resource" id="Resource_topdx"]

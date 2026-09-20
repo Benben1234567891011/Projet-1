@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_oflsc"]
 [ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_ddo3k"]
-[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_hmx8r"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/Baies/EffetBaie.gd" id="2_hmx8r"]
 [ext_resource type="Texture2D" uid="uid://b70ke7w61t8yh" path="res://Asset/Icones/Baies/Baie Myrte.png" id="3_idbru"]
 
 [sub_resource type="Resource" id="Resource_hmx8r"]

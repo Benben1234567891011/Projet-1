@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_jfjxk"]
 [ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_b4vg5"]
-[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_gx4hk"]
-[ext_resource type="Script" uid="uid://qcnexy4i4bg6" path="res://Scripts/ActionItem/EffetBoostStatSurPV.gd" id="3_xduxl"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/Baies/EffetBaie.gd" id="2_gx4hk"]
+[ext_resource type="Script" uid="uid://qcnexy4i4bg6" path="res://Scripts/ActionItem/Baies/EffetBoostStatSurPV.gd" id="3_xduxl"]
 [ext_resource type="Script" uid="uid://bk6s1yy3nhtqm" path="res://Scripts/ModifStat.gd" id="4_jr6dj"]
 [ext_resource type="Texture2D" uid="uid://dys8fbujlmwpl" path="res://Asset/Icones/Baies/Baie Lingan.png" id="5_g8k64"]
 

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://di8musnjj1he4"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_6vllf"]
+[ext_resource type="Script" uid="uid://cj5a6bj0wkw7o" path="res://Scripts/ActionItem/Objets/EffetExtensionDuree.gd" id="2_3e2cu"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_d1gjb"]
+[ext_resource type="Texture2D" uid="uid://c5vwhi6wntjrr" path="res://Asset/Icones/Objets/Lumargile.png" id="2_n45hy"]
+
+[sub_resource type="Resource" id="Resource_3e2cu"]
+script = ExtResource("2_3e2cu")
+type_concerne = "PROTECTION"
+metadata/_custom_type_script = "uid://cj5a6bj0wkw7o"
+
+[resource]
+script = ExtResource("2_d1gjb")
+nom = "Lumargile"
+description = "Objet à tenir. Augmente la durée des capacités barrières telles que Mur Lumière et Protection."
+icone = ExtResource("2_n45hy")
+prix_achat = 20000
+prix_revente = 5000
+est_consommable = false
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_6vllf")]([SubResource("Resource_3e2cu")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

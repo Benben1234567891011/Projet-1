@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bec41f5o6i2f"]
+
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_naobk"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_681ul"]
+[ext_resource type="Texture2D" uid="uid://btrclyo3atqfg" path="res://Asset/Icones/Objets/Herbe Pouvoir.png" id="2_k0rya"]
+[ext_resource type="Script" uid="uid://bmlyggnb7l8gh" path="res://Scripts/ActionItem/Objets/EffetConsommationCharge.gd" id="2_rcva4"]
+
+[sub_resource type="Resource" id="Resource_nonvj"]
+script = ExtResource("2_rcva4")
+metadata/_custom_type_script = "uid://bmlyggnb7l8gh"
+
+[resource]
+script = ExtResource("2_681ul")
+nom = "Herbe Pouvoir"
+description = "Objet à tenir et à usage unique. Permet d'utiliser immédiatement une capacité qui devrait se charger au premier tour."
+icone = ExtResource("2_k0rya")
+prix_achat = 30000
+prix_revente = 7500
+utilisable_en_combat = false
+utilisable_hors_combat = false
+effets = Array[ExtResource("1_naobk")]([SubResource("Resource_nonvj")])
+metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

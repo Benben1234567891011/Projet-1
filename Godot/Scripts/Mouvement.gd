@@ -1,6 +1,6 @@
 extends Node
 
-@onready var Joueur = $".."
+@onready var Joueur: CharacterBody2D = $".."
 @onready var anim = $"../AnimatedSprite2D"
 @onready var ray = $"../RayCast2D"
 
@@ -99,6 +99,53 @@ func sauter(vecteur):
 	est_en_train_de_sauter = false
 	est_en_marche = false
 
+func verifier_hautes_herbes():
+	var scene_actuelle = get_tree().current_scene
+	if not scene_actuelle: return
+	var donnees_map = null
+	if scene_actuelle.get_script() and scene_actuelle.get_script() == DonneesMap:
+		donnees_map = scene_actuelle
+	if not donnees_map:
+		return
+	for noeud in scene_actuelle.get_children():
+		for enfant in noeud.get_children():
+			if enfant is TileMapLayer:
+				var tilemap: TileMapLayer = enfant
+				if tilemap.tile_set and tilemap.tile_set.get_custom_data_layers_count() > 0:
+					var coords = tilemap.local_to_map(tilemap.to_local(Joueur.global_position))
+					coords = Vector2(coords.x, coords.y + 1)
+					var data = tilemap.get_cell_tile_data(coords)
+					if data:
+						var valeur_herbes = data.get_custom_data("hautes_herbes")
+						if valeur_herbes != null and int(valeur_herbes) > 0:
+							tenter_apparition_sauvage(donnees_map, int(valeur_herbes))
+							return
+
+func tenter_apparition_sauvage(donnees_map: DonneesMap, id_table: int):
+	if not "tables_rencontres" in donnees_map: return
+	var table_cible: TableRencontreData = null
+	for table in donnees_map.tables_rencontres:
+		if table and table.id_table == id_table:
+			table_cible = table
+			break
+	if not table_cible or table_cible.slots.is_empty(): return
+	var jet_de_de = randf_range(0.0, 100.0)
+	var cumul = 0.0
+	for slot in table_cible.slots:
+		if not slot: continue
+		cumul += slot.pourcentage
+		if jet_de_de <= cumul:
+			var espece = slot.pokemon
+			var niveau = randi_range(slot.niveau_min, slot.niveau_max)
+			if espece:
+				declencher_combat_sauvage(espece, niveau)
+			break
+
+func declencher_combat_sauvage(espece: PokemonEspece, niveau: int):
+	est_en_marche = true
+	print("caca")
+	get_tree().change_scene_to_file("res://Scenes/Interfaces/SceneCombat.tscn")
+
 func _on_collision_maj(est_bloque):
 	collision_detectee = est_bloque
 
@@ -116,6 +163,7 @@ func marcher(vecteur):
 		suiveur.visible = true
 	await tween.finished
 	est_en_marche = false
+	verifier_hautes_herbes()
 
 func est_a_l_arret():
 	if est_en_marche : return

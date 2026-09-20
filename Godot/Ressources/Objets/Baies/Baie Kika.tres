@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_ub7xp"]
 [ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_hnmvx"]
-[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_wql3i"]
-[ext_resource type="Script" uid="uid://dth43gcykuuos" path="res://Scripts/ActionItem/EffetSoinStatutVolatilTenu.gd" id="3_mhtj4"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/Baies/EffetBaie.gd" id="2_wql3i"]
+[ext_resource type="Script" uid="uid://dth43gcykuuos" path="res://Scripts/ActionItem/Baies/EffetSoinStatutVolatilTenu.gd" id="3_mhtj4"]
 [ext_resource type="Texture2D" uid="uid://cn4o2pkx0epup" path="res://Asset/Icones/Baies/Baie Kika.png" id="3_qeanr"]
 
 [sub_resource type="Resource" id="Resource_wql3i"]

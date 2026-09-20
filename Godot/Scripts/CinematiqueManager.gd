@@ -37,6 +37,7 @@ func _etape_dialogue(nom: String, texte: String):
 	if not manager: return
 	manager.ouvrir_fenetre()
 	manager.play_text(nom, ":", texte)
+	
 	await get_tree().process_frame
 	if manager.has_method("forcer_fin_defilement") and manager.est_en_train_de_defiler:
 		while manager.est_en_train_de_defiler:

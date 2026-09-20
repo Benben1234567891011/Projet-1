@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bnm3b7rw55gn3"]
 
 [ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_e0vex"]
-[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/EffetBaie.gd" id="2_3moo3"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/Baies/EffetBaie.gd" id="2_3moo3"]
 [ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_p3wem"]
-[ext_resource type="Script" uid="uid://dblaefbq8vmcu" path="res://Scripts/ActionItem/EffetBoostStatAleatoireSurPV.gd" id="3_37q3s"]
+[ext_resource type="Script" uid="uid://dblaefbq8vmcu" path="res://Scripts/ActionItem/Baies/EffetBoostStatAleatoireSurPV.gd" id="3_37q3s"]
 [ext_resource type="Texture2D" uid="uid://b2mbu6trspksl" path="res://Asset/Icones/Baies/Baie Frista.png" id="3_60dnk"]
 
 [sub_resource type="Resource" id="Resource_3moo3"]
