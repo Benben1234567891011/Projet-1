@@ -197,6 +197,7 @@ func lancer_le_tour(actions_choisies: Array[BattleAction]):
 	actions_choisies.sort_custom(_trier_les_actions)
 	for action in actions_choisies:
 		if action.lanceur.pv_actuels <= 0: continue # [!] Sécurité KO
+		if etat_actuel == BattleState.END: return
 		match action.type_action:
 			"FUITE": await _tenter_fuite(action.lanceur)
 			"OBJET": await _utiliser_objet_en_combat(action.lanceur, action.ressource)
@@ -218,7 +219,7 @@ func _tenter_fuite(lanceur: PokemonInstance):
 	var f = floor((lanceur.stats_max["vit"] * 128) / v_ennemi) + (30 * nb_tentatives_fuite)
 	if( randi() % 256) < f:
 		print("✅ Fuite réussie !")
-		_finir_combat("FUITE")
+		await _finir_combat("FUITE")
 	else:
 		print("❌ Échec de la fuite !")
 
@@ -237,6 +238,9 @@ func _gerer_switch(sortant: PokemonInstance, entrant: PokemonInstance):
 
 func _finir_combat(resultat: String):
 	print("🏁 FIN DU COMBAT : ", resultat)
+	if SceneCombat.instance:
+		await SceneCombat.instance.afficher_message_combat("🏁 FIN DU COMBAT : " + resultat)
+	TransitionManager.instance.changer_scene(Global.dernier_lieu_visite, "POSITION_JOUEUR")
 	etat_actuel = BattleState.END
 	nb_tentatives_fuite = 0
 
@@ -255,6 +259,7 @@ func _executer_attaque_complete(lanceur: PokemonInstance, cible_choisie: Pokemon
 		print("💨 L'attaque échoue, il n'y a plus de cible !")
 		return
 	print("📢 ", lanceur.nom, " utilise ", capa.nom, " sur ", cible_choisie.nom, " !")
+	await executer_message(lanceur, cible_choisie, capa)
 	for action in capa.actions_speciales:
 		if action.moment == ActionCapacite.MomentExecution.AVANT_ATTAQUE:
 			var res = await action.executer_effet_special(lanceur, cible_choisie, meteo_actuelle)
@@ -270,7 +275,7 @@ func _executer_attaque_complete(lanceur: PokemonInstance, cible_choisie: Pokemon
 				print(cible.nom, "se protège !")
 				continue
 			var multiplicateur_de_zone = 0.75 if liste_des_cibles.size() > 1 else 1.0
-			_calculer_et_appliquer_degats(lanceur, cible, capa, multiplicateur_de_zone)
+			await _calculer_et_appliquer_degats(lanceur, cible, capa, multiplicateur_de_zone)
 	for action in capa.actions_speciales:
 		if action.moment == ActionCapacite.MomentExecution.APRES_ATTAQUE:
 			for cible in liste_des_cibles:
@@ -281,6 +286,25 @@ func _executer_attaque_complete(lanceur: PokemonInstance, cible_choisie: Pokemon
 				var est_consomme = action.appliquer_effet(lanceur)
 				if est_consomme: lanceur.objet_tenu = null
 	_verifier_objets_fin_action(lanceur)
+
+func executer_message(lanceur: PokemonInstance, cible: PokemonInstance, capacite: CapaciteData):
+	var modele_texte = capacite.message_utilisation if not capacite.message_utilisation.is_empty() else "{lanceur} utilise {capacite} !"
+	var contexte = {
+		"lanceur": lanceur.nom,
+		"cible": cible.nom,
+		"capacite": capacite.nom,
+		"camp_lanceur": _get_camp(lanceur in camp_joueur),
+		"camp_cible": _get_camp(cible in camp_joueur)
+	}
+	var messsage_final = modele_texte.format(contexte)
+	if SceneCombat.instance:
+		await SceneCombat.instance.afficher_message_combat(messsage_final)
+
+func _get_camp(camp: bool) -> String:
+	var camp_final: String = "adverse"
+	if camp == true:
+		camp_final = "allié"
+	return camp_final
 
 func _calculer_si_attaque_touche(lanceur: PokemonInstance, cible: PokemonInstance, capa: CapaciteData) -> bool:
 	if capa.precision == 0: return true
@@ -350,12 +374,13 @@ func _calculer_et_appliquer_degats(lanceur: PokemonInstance, cible: PokemonInsta
 			var alt = action.get_stat_defense_alternative()
 			if alt != -1: stat_def_type = alt
 	var a = float(lanceur.stats_max["atq_spe"] if capacite.categorie == CapaciteData.Categorie.SPECIALE else lanceur.stats_max["atq"])
-	var d = float(cible.get_valeur_stat_reelle(stat_def_type))
+	var d = float(cible.stats_max["def_spe"]) if capacite.categorie == CapaciteData.Categorie.SPECIALE else cible.stats_max["def"]
 	var degats = floor(floor(floor(2 * lanceur.niveau / 5.0 + 2) * p * a / d) / 50.0) + 2
 	var stab = 1.5 if lanceur.espece.types.has(capacite.type) else 1.0
 	var rnd = randf_range(0.85, 1.0)
-	var total = floor(degats * stab * rnd * mult_zone)
-	var est_super_efficace = _verifier_si_super_efficace(capacite.type, cible.espece.types)
+	var efficacite = _verifier_si_super_efficace(capacite.type, cible.espece.types)
+	var total = floor(degats * stab * rnd * mult_zone * efficacite)
+	var est_super_efficace = efficacite > 1
 	if cible.objet_tenu:
 		var contexte_degats = {
 			"moment": "SUR_CALCUL_DEGATS",
@@ -377,6 +402,24 @@ func _calculer_et_appliquer_degats(lanceur: PokemonInstance, cible: PokemonInsta
 	for action in capacite.actions_speciales: if action is ActionFauxChage: survie_garantie = true
 	if survie_garantie: cible.pv_actuels = max(1, cible.pv_actuels - int(total))
 	else: cible.pv_actuels -= int(total)
+	var message_efficacite: String = ""
+	if efficacite == 0:
+		message_efficacite = "Ca n'affecte pas le " + cible.nom + " " + _get_camp(cible in camp_joueur) + " !"
+	if efficacite == 0.25:
+		message_efficacite = "Ce n'est variment pas très efficace sur le " + cible.nom + " " + _get_camp(cible in camp_joueur) + " !"
+	if efficacite == 0.5:
+		message_efficacite = "Ce n'est pas très efficace sur le " + cible.nom + " " + _get_camp(cible in camp_joueur) + " !"
+	if efficacite == 2:
+		message_efficacite = "C'est très efficace sur le " + cible.nom + " " + _get_camp(cible in camp_joueur) + " !"
+	if efficacite == 4:
+		message_efficacite = "C'est variment très efficace sur le " + cible.nom + " " + _get_camp(cible in camp_joueur) + " !"
+	if SceneCombat.instance:
+		if cible in camp_joueur:
+			await SceneCombat.instance.mettre_a_jour_pv_joueur()
+		else:
+			await SceneCombat.instance.mettre_a_jour_pv_adverses()
+		if efficacite != 1:
+			await SceneCombat.instance.afficher_message_combat(message_efficacite)
 	_verifier_objets_sur_pv(cible)
 	if capacite.ratio_drain > 0:
 		var d_drain = clampi(lanceur.pv_actuels + floor(total * capacite.ratio_drain), 0, lanceur.stats_max["pv"]) - lanceur.pv_actuels
@@ -387,7 +430,7 @@ func _calculer_et_appliquer_degats(lanceur: PokemonInstance, cible: PokemonInsta
 			var d_recul = clampi(floor(total * capacite.ratio_recul), 1, lanceur.pv_actuels)
 			lanceur.pv_actuels -= d_recul
 			print("💥 Recul : -", d_recul, " PV")
-	print("💥 ", total, " dégâts infligés !")
+	
 
 func _verifier_objets_sur_pv(pokemon: PokemonInstance):
 	if pokemon.est_ko: return
@@ -410,14 +453,14 @@ func _verifier_objets_fin_action(pokemon: PokemonInstance):
 						pokemon.objet_tenu = null
 					break
 
-func _verifier_si_super_efficace(type_cap, types_cible) -> bool:
+func _verifier_si_super_efficace(type_cap, types_cible) -> float:
 	var multiplicateur_total = 1.0
 	if TABLE_TYPES.has(type_cap):
 		var resistances_attaquant = TABLE_TYPES[type_cap]
 		for type_c in types_cible:
 			if resistances_attaquant.has(type_c):
 				multiplicateur_total *= resistances_attaquant[type_c]
-	return multiplicateur_total > 1.0
+	return multiplicateur_total
 
 func appliquer_statut(cible: PokemonInstance, nouveau_statut: CapaciteData.StatutMajeur, nb_tours: int = 0):
 	cible.statut = nouveau_statut

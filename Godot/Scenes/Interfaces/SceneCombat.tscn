@@ -1,16 +1,39 @@
 [gd_scene format=3 uid="uid://bynd1i65fixg5"]
 
 [ext_resource type="Texture2D" uid="uid://catvh4fo600wh" path="res://Asset/Interface/battlebacks/back_grass.png" id="1_nonvj"]
+[ext_resource type="Script" uid="uid://beor8amhfg02" path="res://Scripts/scene_combat.gd" id="2_7n5ee"]
 [ext_resource type="Texture2D" uid="uid://5qal13ekrrmm" path="res://Asset/Interface/Combat/message_box.png" id="2_24hxr"]
 [ext_resource type="Texture2D" uid="uid://deaj4jf2dhql0" path="res://Asset/Interface/pause2.png" id="3_66amy"]
+[ext_resource type="Texture2D" uid="uid://cd7kkp8wic7tp" path="res://Asset/Interface/Combat/PPBoxRouge.tres" id="3_xv4v8"]
+[ext_resource type="Texture2D" uid="uid://yjonfjk6vybh" path="res://Asset/Interface/Combat/PPBoxJaune.tres" id="4_ehy6h"]
 [ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://PokemonDS.ttf" id="4_kgedm"]
 [ext_resource type="Texture2D" uid="uid://diis3rs2ksvte" path="res://Asset/Interface/Combat/battlebar_actor.png" id="5_h3exa"]
+[ext_resource type="Texture2D" uid="uid://dadbmris2ihwg" path="res://Asset/Interface/Combat/ball_null.png" id="6_hknb0"]
 [ext_resource type="Texture2D" uid="uid://dlcx2aiji7ce" path="res://Asset/Interface/Combat/battlebar_exp.png" id="6_nonvj"]
 [ext_resource type="Texture2D" uid="uid://cl311ysvj10ps" path="res://Asset/Interface/Combat/bar_exp_bleue.tres" id="7_66amy"]
 [ext_resource type="Texture2D" uid="uid://coq35ypd0drb0" path="res://Asset/Interface/Resume/Gender_female.tres" id="8_h3exa"]
+[ext_resource type="Texture2D" uid="uid://bbw181hn7652r" path="res://Asset/Interface/Combat/barre_hp_rouge.tres" id="8_hknb0"]
 [ext_resource type="Texture2D" uid="uid://yukulgfu756b" path="res://Asset/Interface/Combat/battlebar_fr.png" id="8_kgedm"]
 [ext_resource type="Texture2D" uid="uid://dxkvuxkxtcjls" path="res://Asset/Interface/Combat/barrre_hp_verte.tres" id="9_kgedm"]
 [ext_resource type="Texture2D" uid="uid://djkeolbtdm01u" path="res://Asset/Interface/Combat/battlebar_enemy.png" id="9_nonvj"]
+[ext_resource type="Texture2D" uid="uid://cv61yma62cfh3" path="res://Asset/Interface/Combat/barre_hp_jaune.tres" id="9_vjiag"]
+[ext_resource type="Texture2D" uid="uid://c7r1tpvibfmeo" path="res://Asset/Interface/battlebacks/ground_grass_back.png" id="10_x886x"]
+[ext_resource type="Texture2D" uid="uid://bmvitv5vte2y" path="res://Asset/PokeBack/0002.png" id="11_geirh"]
+[ext_resource type="Texture2D" uid="uid://ussyfxxuift1" path="res://Asset/Interface/Combat/ball_win_actor.png" id="12_ug80o"]
+[ext_resource type="Texture2D" uid="uid://catheagbrgu34" path="res://Asset/Interface/Resume/Gender_male.tres" id="12_uxg5f"]
+[ext_resource type="Texture2D" uid="uid://cq1771x38xnlr" path="res://Asset/Interface/Resume/Gender_none.tres" id="13_2rnqf"]
+[ext_resource type="Texture2D" uid="uid://knw0f3hs5wjk" path="res://Asset/Interface/Combat/ball_normal.png" id="13_fkowi"]
+[ext_resource type="Texture2D" uid="uid://bya2yfu7mhqvl" path="res://Asset/Interface/battlebacks/ground_grass.png" id="13_p8egg"]
+[ext_resource type="Texture2D" uid="uid://dcopufoqlkhsq" path="res://Asset/PokeFront/0002.png" id="14_2ayic"]
+[ext_resource type="Texture2D" uid="uid://bek5ykr5dioex" path="res://Asset/Interface/Combat/ball_win_enemy.png" id="17_50ha7"]
+[ext_resource type="Texture2D" uid="uid://chki5iiglyrac" path="res://Asset/Interface/Combat/action_attaque.tres" id="17_geirh"]
+[ext_resource type="Texture2D" uid="uid://qwx3pcgpgkte" path="res://Asset/Interface/Combat/action_sac.tres" id="18_p8egg"]
+[ext_resource type="Texture2D" uid="uid://csyyybut1vuux" path="res://Asset/Interface/Combat/action_pokemon.tres" id="19_2ayic"]
+[ext_resource type="Texture2D" uid="uid://ca1bqh8kbqunx" path="res://Asset/Interface/Combat/action_fuite.tres" id="19_ee086"]
+[ext_resource type="Texture2D" uid="uid://ftknjr8w5el0" path="res://Asset/Interface/Combat/attaque.png" id="22_50ha7"]
+[ext_resource type="Texture2D" uid="uid://dab7shr266pym" path="res://Asset/Interface/Combat/PPBoxVerte.tres" id="23_wxw13"]
+[ext_resource type="Texture2D" uid="uid://cbtr3gkok6ia3" path="res://Asset/Interface/left.png" id="31_2rnqf"]
+[ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="34_al56b"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7n5ee"]
 atlas = ExtResource("3_66amy")
@@ -52,33 +75,47 @@ animations = [{
 offset_right = 1152.0
 offset_bottom = 648.0
 texture = ExtResource("1_nonvj")
+script = ExtResource("2_7n5ee")
+cadre_pp_rouge = ExtResource("3_xv4v8")
+cadre_pp_jaune = ExtResource("4_ehy6h")
+cadre_pp_vert = ExtResource("23_wxw13")
+ball_null = ExtResource("6_hknb0")
+ball_normal = ExtResource("13_fkowi")
+barre_hp_rouge = ExtResource("8_hknb0")
+barre_hp_jaune = ExtResource("9_vjiag")
+barre_hp_verte = ExtResource("9_kgedm")
+gender_female = ExtResource("8_h3exa")
+gender_male = ExtResource("12_uxg5f")
+gender_none = ExtResource("13_2rnqf")
 
 [node name="PanelInfosCombatJoueur" type="Panel" parent="." unique_id=89851417]
 layout_mode = 0
+scale = Vector2(0.7, 0.7)
 
 [node name="FondInfosJoueur" type="TextureRect" parent="PanelInfosCombatJoueur" unique_id=790770918]
 layout_mode = 0
-offset_top = 416.0
-offset_right = 576.0
-offset_bottom = 648.0
+offset_left = 22.857141
+offset_top = 681.1428
+offset_right = 598.8571
+offset_bottom = 913.1428
 texture = ExtResource("5_h3exa")
 expand_mode = 1
 
 [node name="ExpBarre" type="TextureRect" parent="PanelInfosCombatJoueur" unique_id=82890784]
 layout_mode = 0
-offset_left = 96.0
-offset_top = 592.0
-offset_right = 544.0
-offset_bottom = 608.0
+offset_left = 118.85714
+offset_top = 857.1428
+offset_right = 566.8571
+offset_bottom = 873.1428
 texture = ExtResource("6_nonvj")
 expand_mode = 1
 
 [node name="ExpProgressBar" type="TextureProgressBar" parent="PanelInfosCombatJoueur" unique_id=1224502731]
 layout_mode = 0
-offset_left = 101.0
-offset_top = 596.0
-offset_right = 539.0
-offset_bottom = 604.0
+offset_left = 123.85714
+offset_top = 861.1428
+offset_right = 561.8571
+offset_bottom = 869.1428
 value = 100.0
 nine_patch_stretch = true
 texture_progress = ExtResource("7_66amy")
@@ -86,19 +123,19 @@ texture_progress = ExtResource("7_66amy")
 [node name="PVBarre" type="TextureRect" parent="PanelInfosCombatJoueur" unique_id=986077794]
 texture_filter = 1
 layout_mode = 0
-offset_left = 48.0
-offset_top = 496.0
-offset_right = 544.0
-offset_bottom = 528.0
+offset_left = 70.85714
+offset_top = 761.1428
+offset_right = 566.8571
+offset_bottom = 793.1428
 texture = ExtResource("8_kgedm")
 expand_mode = 1
 
-[node name="PVProgressBar" type="TextureProgressBar" parent="PanelInfosCombatJoueur" unique_id=1079426910]
+[node name="PVProgressBarJoueur" type="TextureProgressBar" parent="PanelInfosCombatJoueur" unique_id=1079426910]
 layout_mode = 0
-offset_left = 116.9
-offset_top = 501.35
-offset_right = 539.4
-offset_bottom = 522.65
+offset_left = 139.75714
+offset_top = 766.49286
+offset_right = 562.2572
+offset_bottom = 787.79285
 offset_transform_enabled = true
 offset_transform_position = Vector2(-0.1, 0.35)
 value = 50.0
@@ -108,10 +145,10 @@ texture_progress = ExtResource("9_kgedm")
 [node name="LabelNomPokeJoueur" type="Label" parent="PanelInfosCombatJoueur" unique_id=239430531]
 texture_filter = 1
 layout_mode = 0
-offset_left = 16.0
-offset_top = 416.0
-offset_right = 432.0
-offset_bottom = 464.0
+offset_left = 38.85714
+offset_top = 681.1428
+offset_right = 454.85715
+offset_bottom = 729.1428
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
 theme_override_fonts/font = ExtResource("4_kgedm")
@@ -121,10 +158,10 @@ text = "Salamaigre"
 [node name="LabelNiveauJoueur" type="Label" parent="PanelInfosCombatJoueur" unique_id=1483165856]
 texture_filter = 1
 layout_mode = 0
-offset_left = 496.0
-offset_top = 416.0
-offset_right = 565.0
-offset_bottom = 464.0
+offset_left = 518.8571
+offset_top = 681.1428
+offset_right = 587.8571
+offset_bottom = 729.1428
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
 theme_override_fonts/font = ExtResource("4_kgedm")
@@ -133,20 +170,20 @@ text = "100"
 
 [node name="IconeGenreJoueur" type="TextureRect" parent="PanelInfosCombatJoueur" unique_id=196364930]
 layout_mode = 0
-offset_left = 448.0
-offset_top = 416.0
-offset_right = 480.0
-offset_bottom = 464.0
+offset_left = 470.85715
+offset_top = 681.1428
+offset_right = 502.85715
+offset_bottom = 729.1428
 texture = ExtResource("8_h3exa")
 expand_mode = 1
 
 [node name="LabelPVJoueur" type="Label" parent="PanelInfosCombatJoueur" unique_id=1275671553]
 texture_filter = 1
 layout_mode = 0
-offset_left = 288.0
-offset_top = 528.0
-offset_right = 528.0
-offset_bottom = 576.0
+offset_left = 310.85715
+offset_top = 793.1428
+offset_right = 550.8572
+offset_bottom = 841.1428
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
@@ -156,74 +193,439 @@ text = "333/333"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="TextureSol" type="TextureRect" parent="PanelInfosCombatJoueur" unique_id=792573378]
+layout_mode = 0
+offset_top = 548.5715
+offset_right = 617.1428
+offset_bottom = 681.1428
+texture = ExtResource("10_x886x")
+
+[node name="PokeBack" type="TextureRect" parent="PanelInfosCombatJoueur" unique_id=1956064860]
+layout_mode = 0
+offset_left = 22.857143
+offset_top = 137.14287
+offset_right = 571.4285
+offset_bottom = 685.7143
+texture = ExtResource("11_geirh")
+
+[node name="BarreEquipeJoueur" type="TextureRect" parent="PanelInfosCombatJoueur" unique_id=989362385]
+layout_mode = 0
+offset_top = 640.0
+offset_right = 365.71426
+offset_bottom = 662.8572
+texture = ExtResource("12_ug80o")
+
+[node name="BallsEquipeJoueur" type="HBoxContainer" parent="PanelInfosCombatJoueur" unique_id=1305683304]
+layout_mode = 0
+offset_left = 22.857141
+offset_top = 617.1429
+offset_right = 342.85712
+offset_bottom = 662.8572
+offset_transform_enabled = true
+alignment = 1
+
+[node name="BallJoueur1" type="TextureRect" parent="PanelInfosCombatJoueur/BallsEquipeJoueur" unique_id=1418179022]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("13_fkowi")
+
+[node name="BallJoueur2" type="TextureRect" parent="PanelInfosCombatJoueur/BallsEquipeJoueur" unique_id=1866383116]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("13_fkowi")
+
+[node name="BallJoueur3" type="TextureRect" parent="PanelInfosCombatJoueur/BallsEquipeJoueur" unique_id=847514872]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("13_fkowi")
+
+[node name="BallJoueur4" type="TextureRect" parent="PanelInfosCombatJoueur/BallsEquipeJoueur" unique_id=1461431583]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("13_fkowi")
+
+[node name="BallJoueur5" type="TextureRect" parent="PanelInfosCombatJoueur/BallsEquipeJoueur" unique_id=767392493]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("13_fkowi")
+
+[node name="BallJoueur6" type="TextureRect" parent="PanelInfosCombatJoueur/BallsEquipeJoueur" unique_id=209264904]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("13_fkowi")
+
 [node name="PanelInfosCombatAdversaire" type="Panel" parent="." unique_id=1582744290]
 layout_mode = 0
+scale = Vector2(0.7, 0.7)
 
 [node name="FondInfosAdversaire" type="TextureRect" parent="PanelInfosCombatAdversaire" unique_id=411733310]
 layout_mode = 0
-offset_left = 720.0
-offset_top = 32.0
-offset_right = 1152.0
-offset_bottom = 144.0
+offset_left = 1186.2856
+offset_top = 34.285713
+offset_right = 1618.2856
+offset_bottom = 146.2857
 texture = ExtResource("9_nonvj")
 expand_mode = 1
 
 [node name="PVBarre" type="TextureRect" parent="PanelInfosCombatAdversaire" unique_id=2883248]
 texture_filter = 1
 layout_mode = 0
-offset_left = 736.0
-offset_top = 64.0
-offset_right = 1136.0
-offset_bottom = 96.0
+offset_left = 1202.2856
+offset_top = 66.28571
+offset_right = 1602.2856
+offset_bottom = 98.28571
 texture = ExtResource("8_kgedm")
 expand_mode = 1
 
-[node name="PVProgressBar" type="TextureProgressBar" parent="PanelInfosCombatAdversaire" unique_id=232613678]
+[node name="PVProgressBarAdversaire" type="TextureProgressBar" parent="PanelInfosCombatAdversaire" unique_id=232613678]
 layout_mode = 0
-offset_left = 791.6
-offset_top = 69.35
-offset_right = 1132.3
-offset_bottom = 90.649994
+offset_left = 1257.8856
+offset_top = 71.63571
+offset_right = 1598.5857
+offset_bottom = 92.93571
 offset_transform_enabled = true
 offset_transform_position = Vector2(-0.45, 0.35)
 value = 50.0
 nine_patch_stretch = true
 texture_progress = ExtResource("9_kgedm")
 
-[node name="LabelNomPokeJoueur" type="Label" parent="PanelInfosCombatAdversaire" unique_id=127478857]
+[node name="LabelNomPokeAdverse" type="Label" parent="PanelInfosCombatAdversaire" unique_id=127478857]
 texture_filter = 1
 layout_mode = 0
-offset_left = 736.0
-offset_top = 16.0
-offset_right = 1040.0
-offset_bottom = 64.0
+offset_left = 1202.2856
+offset_top = 18.285711
+offset_right = 1506.2856
+offset_bottom = 66.28571
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
 theme_override_fonts/font = ExtResource("4_kgedm")
 theme_override_font_sizes/font_size = 50
 text = "Salamaigre"
 
-[node name="LabelNiveauJoueur" type="Label" parent="PanelInfosCombatAdversaire" unique_id=918137066]
+[node name="LabelNiveauPokeAdverse" type="Label" parent="PanelInfosCombatAdversaire" unique_id=918137066]
 texture_filter = 1
 layout_mode = 0
-offset_left = 1072.0
-offset_top = 16.0
-offset_right = 1141.0
-offset_bottom = 64.0
+offset_left = 1538.2856
+offset_top = 18.285711
+offset_right = 1607.2856
+offset_bottom = 66.28571
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
 theme_override_fonts/font = ExtResource("4_kgedm")
 theme_override_font_sizes/font_size = 50
 text = "100"
 
-[node name="IconeGenreJoueur" type="TextureRect" parent="PanelInfosCombatAdversaire" unique_id=531135159]
+[node name="IconeGenrePokeAdverse" type="TextureRect" parent="PanelInfosCombatAdversaire" unique_id=531135159]
 layout_mode = 0
-offset_left = 1040.0
-offset_top = 16.0
-offset_right = 1072.0
-offset_bottom = 64.0
+offset_left = 1506.2856
+offset_top = 18.285711
+offset_right = 1538.2856
+offset_bottom = 66.28571
 texture = ExtResource("8_h3exa")
 expand_mode = 1
+
+[node name="TextureSol" type="TextureRect" parent="PanelInfosCombatAdversaire" unique_id=1797730327]
+layout_mode = 0
+offset_left = 754.2857
+offset_top = 205.71428
+offset_right = 1355.4285
+offset_bottom = 660.5714
+texture = ExtResource("13_p8egg")
+
+[node name="PokeFront" type="TextureRect" parent="PanelInfosCombatAdversaire" unique_id=284827513]
+layout_mode = 0
+offset_left = 777.1429
+offset_right = 1234.2859
+offset_bottom = 457.14282
+texture = ExtResource("14_2ayic")
+
+[node name="BarreEquipeAdverse" type="TextureRect" parent="PanelInfosCombatAdversaire" unique_id=1149804802]
+layout_mode = 0
+offset_left = 1280.0
+offset_top = 182.85712
+offset_right = 1647.2855
+offset_bottom = 205.71428
+texture = ExtResource("17_50ha7")
+
+[node name="BallsAdverses" type="HBoxContainer" parent="PanelInfosCombatAdversaire" unique_id=1113265401]
+layout_mode = 0
+offset_left = 1302.8572
+offset_top = 160.00002
+offset_right = 1622.8572
+offset_bottom = 205.71431
+offset_transform_enabled = true
+alignment = 1
+
+[node name="BallAdverse1" type="TextureRect" parent="PanelInfosCombatAdversaire/BallsAdverses" unique_id=1831935918]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("13_fkowi")
+
+[node name="BallAdverse2" type="TextureRect" parent="PanelInfosCombatAdversaire/BallsAdverses" unique_id=2034332645]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("13_fkowi")
+
+[node name="BallAdverse3" type="TextureRect" parent="PanelInfosCombatAdversaire/BallsAdverses" unique_id=1105790675]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("13_fkowi")
+
+[node name="BallAdverse4" type="TextureRect" parent="PanelInfosCombatAdversaire/BallsAdverses" unique_id=1975418488]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("13_fkowi")
+
+[node name="BallAdverse5" type="TextureRect" parent="PanelInfosCombatAdversaire/BallsAdverses" unique_id=1325883400]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("13_fkowi")
+
+[node name="BallAdverse6" type="TextureRect" parent="PanelInfosCombatAdversaire/BallsAdverses" unique_id=622282064]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("13_fkowi")
+
+[node name="Actions" type="Panel" parent="." unique_id=968402267]
+layout_mode = 0
+
+[node name="Attaque" type="Button" parent="Actions" unique_id=1169864620]
+texture_filter = 1
+layout_mode = 0
+offset_left = 464.0
+offset_top = 416.0
+offset_right = 752.0
+offset_bottom = 528.0
+icon = ExtResource("17_geirh")
+flat = true
+expand_icon = true
+
+[node name="Sac" type="Button" parent="Actions" unique_id=1479709952]
+texture_filter = 1
+layout_mode = 0
+offset_left = 800.0
+offset_top = 416.0
+offset_right = 1088.0
+offset_bottom = 528.0
+icon = ExtResource("18_p8egg")
+flat = true
+expand_icon = true
+
+[node name="Pokemon" type="Button" parent="Actions" unique_id=281729799]
+texture_filter = 1
+layout_mode = 0
+offset_left = 464.0
+offset_top = 528.0
+offset_right = 752.0
+offset_bottom = 640.0
+icon = ExtResource("19_2ayic")
+flat = true
+expand_icon = true
+
+[node name="Fuite" type="Button" parent="Actions" unique_id=1014763200]
+texture_filter = 1
+layout_mode = 0
+offset_left = 800.0
+offset_top = 528.0
+offset_right = 1088.0
+offset_bottom = 640.0
+icon = ExtResource("19_ee086")
+flat = true
+expand_icon = true
+
+[node name="Attaques" type="Panel" parent="." unique_id=954068286]
+layout_mode = 0
+
+[node name="BoutonAttaque1" type="Button" parent="Attaques" unique_id=276952930]
+layout_mode = 0
+offset_left = 528.0
+offset_top = 496.0
+offset_right = 784.0
+offset_bottom = 563.0
+icon = ExtResource("22_50ha7")
+flat = true
+expand_icon = true
+
+[node name="BoutonAttaque2" type="Button" parent="Attaques" unique_id=1762072614]
+layout_mode = 0
+offset_left = 896.0
+offset_top = 496.0
+offset_right = 1152.0
+offset_bottom = 563.0
+icon = ExtResource("22_50ha7")
+flat = true
+expand_icon = true
+
+[node name="BoutonAttaque3" type="Button" parent="Attaques" unique_id=1390941939]
+layout_mode = 0
+offset_left = 528.0
+offset_top = 576.0
+offset_right = 784.0
+offset_bottom = 643.0
+icon = ExtResource("22_50ha7")
+flat = true
+expand_icon = true
+
+[node name="BoutonAttaque4" type="Button" parent="Attaques" unique_id=955215544]
+layout_mode = 0
+offset_left = 896.0
+offset_top = 576.0
+offset_right = 1152.0
+offset_bottom = 640.0
+icon = ExtResource("22_50ha7")
+flat = true
+expand_icon = true
+
+[node name="LabelAttaque1" type="Label" parent="Attaques" unique_id=475364830]
+layout_mode = 0
+offset_left = 544.0
+offset_top = 512.0
+offset_right = 768.0
+offset_bottom = 544.0
+theme_override_fonts/font = ExtResource("4_kgedm")
+theme_override_font_sizes/font_size = 35
+text = "Danse-Draco"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelAttaque2" type="Label" parent="Attaques" unique_id=506501326]
+layout_mode = 0
+offset_left = 912.0
+offset_top = 512.0
+offset_right = 1136.0
+offset_bottom = 544.0
+theme_override_fonts/font = ExtResource("4_kgedm")
+theme_override_font_sizes/font_size = 35
+text = "Danse-Draco"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelAttaque3" type="Label" parent="Attaques" unique_id=1320149660]
+layout_mode = 0
+offset_left = 544.0
+offset_top = 592.0
+offset_right = 768.0
+offset_bottom = 624.0
+theme_override_fonts/font = ExtResource("4_kgedm")
+theme_override_font_sizes/font_size = 35
+text = "Danse-Draco"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelAttaque4" type="Label" parent="Attaques" unique_id=1368152521]
+layout_mode = 0
+offset_left = 912.0
+offset_top = 592.0
+offset_right = 1136.0
+offset_bottom = 624.0
+theme_override_fonts/font = ExtResource("4_kgedm")
+theme_override_font_sizes/font_size = 35
+text = "Danse-Draco"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CadrePP1" type="TextureRect" parent="Attaques" unique_id=409663127]
+layout_mode = 0
+offset_left = 432.0
+offset_top = 496.0
+offset_right = 528.0
+offset_bottom = 560.0
+texture = ExtResource("23_wxw13")
+
+[node name="CadrePP2" type="TextureRect" parent="Attaques" unique_id=247519963]
+layout_mode = 0
+offset_left = 800.0
+offset_top = 496.0
+offset_right = 896.0
+offset_bottom = 560.0
+texture = ExtResource("23_wxw13")
+
+[node name="CadrePP3" type="TextureRect" parent="Attaques" unique_id=377106862]
+layout_mode = 0
+offset_left = 432.0
+offset_top = 576.0
+offset_right = 528.0
+offset_bottom = 640.0
+texture = ExtResource("23_wxw13")
+
+[node name="CadrePP4" type="TextureRect" parent="Attaques" unique_id=1309195492]
+layout_mode = 0
+offset_left = 800.0
+offset_top = 576.0
+offset_right = 896.0
+offset_bottom = 640.0
+texture = ExtResource("23_wxw13")
+
+[node name="LabelPP1" type="Label" parent="Attaques" unique_id=966879100]
+layout_mode = 0
+offset_left = 448.0
+offset_top = 512.0
+offset_right = 512.0
+offset_bottom = 544.0
+theme_override_fonts/font = ExtResource("4_kgedm")
+theme_override_font_sizes/font_size = 28
+text = "30/30"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelPP2" type="Label" parent="Attaques" unique_id=1434536775]
+layout_mode = 0
+offset_left = 816.0
+offset_top = 512.0
+offset_right = 880.0
+offset_bottom = 544.0
+theme_override_fonts/font = ExtResource("4_kgedm")
+theme_override_font_sizes/font_size = 28
+text = "30/30"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelPP3" type="Label" parent="Attaques" unique_id=780491805]
+layout_mode = 0
+offset_left = 448.0
+offset_top = 592.0
+offset_right = 512.0
+offset_bottom = 624.0
+theme_override_fonts/font = ExtResource("4_kgedm")
+theme_override_font_sizes/font_size = 28
+text = "30/30"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelPP4" type="Label" parent="Attaques" unique_id=651375828]
+layout_mode = 0
+offset_left = 816.0
+offset_top = 592.0
+offset_right = 880.0
+offset_bottom = 624.0
+theme_override_fonts/font = ExtResource("4_kgedm")
+theme_override_font_sizes/font_size = 28
+text = "30/30"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BoutonRetour" type="Button" parent="Attaques" unique_id=444936278]
+layout_mode = 0
+offset_left = 432.0
+offset_top = 416.0
+offset_right = 496.0
+offset_bottom = 480.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+icon = ExtResource("31_2rnqf")
+flat = true
+expand_icon = true
 
 [node name="PanelBarre" type="Panel" parent="." unique_id=1424455291]
 visible = false
@@ -255,3 +657,5 @@ theme_override_constants/shadow_offset_y = 2
 theme_override_fonts/normal_font = ExtResource("4_kgedm")
 theme_override_font_sizes/normal_font_size = 40
 text = "Aaaaah !"
+
+[node name="TransitionManager" parent="." unique_id=1149268452 instance=ExtResource("34_al56b")]

@@ -119,8 +119,8 @@ func generer_nouveau(p_espece: PokemonEspece, p_niveau: int):
 		genre = Genre.FEMELLE
 	var d = Time.get_datetime_dict_from_system()
 	date_capture = "%02d/%02d/%04d" % [d.day, d.month, d.year]
-	if Global.get_tree().current_scene.has("nom_lieu"):
-		lieu_capture = Global.get_tree().current_scene.nom_lieu
+	var lieu = Global.dernier_lieu_visite
+	lieu_capture = lieu
 	# 5. Calcul initial
 	calculer_stats()
 	pv_actuels = stats_max["pv"]

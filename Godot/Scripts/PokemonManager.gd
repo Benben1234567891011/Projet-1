@@ -37,7 +37,6 @@ func generer_pokemon(espece_res: PokemonEspece, niv: int) -> PokemonInstance:
 	poke.capacites = _generer_moves_initiaux(espece_res, niv)
 	poke.calculer_stats()
 	poke.pv_actuels = poke.stats_max["pv"]
-	print("✅ ", poke.nom, " généré ! (Nature: ", poke.nature.nom, ")")
 	return poke
 
 func _generer_moves_initiaux(esp: PokemonEspece, niv: int) -> Array[Dictionary]:

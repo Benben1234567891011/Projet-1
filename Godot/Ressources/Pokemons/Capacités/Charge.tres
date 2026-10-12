@@ -7,5 +7,6 @@
 script = ExtResource("1_mbcm6")
 nom = "Charge"
 description = "Le lanceur charge l'ennemi et le percute de tout son poids."
+message_utilisation = "{lanceur} {camp_lanceur} utilise Charge sur {cible} {camp_cible} !"
 pp_base = 35
 metadata/_custom_type_script = "uid://of4ywksbb4eo"

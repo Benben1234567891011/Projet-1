@@ -57,3 +57,4 @@ text = "X"
 
 [node name="InterfaceResumePokemon" parent="." unique_id=923344570 instance=ExtResource("5_q7ul3")]
 layer = 2
+visible = false
