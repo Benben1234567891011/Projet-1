@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cug021ol3yem2" path="res://Scripts/interface_courrier.gd" id="1_xaioo"]
 [ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://PokemonDS.ttf" id="3_32cfq"]
+[ext_resource type="Texture2D" uid="uid://cgumirx4whbkq" path="res://Asset/Interface/Cadre Message-20260922-125927-frame0.png" id="3_74a2w"]
+[ext_resource type="Texture2D" uid="uid://co0e75smwynrn" path="res://Asset/Interface/Cadre Message Grand-20260922-132836-frame0.png" id="4_74a2w"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xaioo"]
 bg_color = Color(0, 0, 0, 1)
@@ -15,6 +17,23 @@ bg_color = Color(0, 0, 0, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xmdnh"]
 bg_color = Color(0.88235295, 0.17254902, 0.011764706, 1)
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m2lca"]
+content_margin_left = 25.0
+content_margin_right = 25.0
+texture = ExtResource("3_74a2w")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f102p"]
+content_margin_left = 25.0
+content_margin_right = 25.0
+texture = ExtResource("3_74a2w")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5r5gp"]
+content_margin_left = 40.0
+content_margin_top = 35.0
+content_margin_right = 30.0
+content_margin_bottom = 65.0
+texture = ExtResource("4_74a2w")
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gpbtx"]
 bg_color = Color(0.7019608, 0, 0, 1)
 
@@ -22,47 +41,40 @@ bg_color = Color(0.7019608, 0, 0, 1)
 script = ExtResource("1_xaioo")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1621592959]
-offset_left = 192.0
-offset_top = 128.0
-offset_right = 960.0
-offset_bottom = 576.0
+offset_right = 1152.0
+offset_bottom = 648.0
 color = Color(0, 0, 0, 0.60784316)
 
 [node name="BoutonRecus" type="Button" parent="." unique_id=376809871]
-offset_left = 192.0
-offset_top = 128.0
-offset_right = 448.0
-offset_bottom = 192.0
+offset_right = 256.0
+offset_bottom = 64.0
 theme_override_fonts/font = ExtResource("3_32cfq")
 theme_override_font_sizes/font_size = 50
 theme_override_styles/normal = SubResource("StyleBoxFlat_xaioo")
 text = "Recus"
 
 [node name="BoutonEnvoyes" type="Button" parent="." unique_id=1516073843]
-offset_left = 448.0
-offset_top = 128.0
-offset_right = 672.0
-offset_bottom = 192.0
+offset_left = 256.0
+offset_right = 704.0
+offset_bottom = 64.0
 theme_override_fonts/font = ExtResource("3_32cfq")
 theme_override_font_sizes/font_size = 50
 theme_override_styles/normal = SubResource("StyleBoxFlat_e4hps")
 text = "Envoyés"
 
 [node name="BoutonEnvoyer" type="Button" parent="." unique_id=694061567]
-offset_left = 672.0
-offset_top = 128.0
-offset_right = 896.0
-offset_bottom = 192.0
+offset_left = 704.0
+offset_right = 1088.0
+offset_bottom = 64.0
 theme_override_fonts/font = ExtResource("3_32cfq")
 theme_override_font_sizes/font_size = 50
 theme_override_styles/normal = SubResource("StyleBoxFlat_11l7g")
 text = "Envoyer"
 
 [node name="BoutonFermer" type="Button" parent="." unique_id=343613636]
-offset_left = 896.0
-offset_top = 128.0
-offset_right = 960.0
-offset_bottom = 192.0
+offset_left = 1088.0
+offset_right = 1152.0
+offset_bottom = 64.0
 theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("StyleBoxFlat_xmdnh")
 text = "X"
@@ -74,120 +86,145 @@ offset_right = 896.0
 offset_bottom = 576.0
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=830530252]
-offset_left = 192.0
-offset_top = 192.0
+offset_top = 64.0
 offset_right = 576.0
-offset_bottom = 576.0
+offset_bottom = 648.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=1666138887]
 layout_mode = 2
 
 [node name="PanelRecu" type="Panel" parent="." unique_id=1054340489]
+visible = false
 offset_left = 576.0
-offset_top = 192.0
-offset_right = 960.0
-offset_bottom = 576.0
+offset_top = 64.0
+offset_right = 1152.0
+offset_bottom = 648.0
 
 [node name="LabelExpediteur" type="Label" parent="PanelRecu" unique_id=761341703]
 layout_mode = 0
-offset_right = 384.0
-offset_bottom = 32.0
+offset_right = 576.0
+offset_bottom = 64.0
 theme_override_fonts/font = ExtResource("3_32cfq")
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 35
 text = "Expediteur : "
+vertical_alignment = 1
 
 [node name="LabelTitre" type="Label" parent="PanelRecu" unique_id=1220471342]
 layout_mode = 0
-offset_top = 32.0
-offset_right = 384.0
-offset_bottom = 64.0
+offset_top = 64.0
+offset_right = 576.0
+offset_bottom = 128.0
 theme_override_fonts/font = ExtResource("3_32cfq")
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 35
 text = "Titre : "
+vertical_alignment = 1
 
 [node name="LabelDate" type="Label" parent="PanelRecu" unique_id=297967004]
 layout_mode = 0
-offset_top = 64.0
-offset_right = 384.0
-offset_bottom = 96.0
+offset_top = 128.0
+offset_right = 576.0
+offset_bottom = 192.0
 theme_override_fonts/font = ExtResource("3_32cfq")
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 35
 text = "Date : "
+vertical_alignment = 1
 
 [node name="RichTextLabel" type="RichTextLabel" parent="PanelRecu" unique_id=496695814]
 layout_mode = 0
-offset_top = 96.0
-offset_right = 384.0
-offset_bottom = 384.0
+offset_top = 192.0
+offset_right = 576.0
+offset_bottom = 576.0
 theme_override_fonts/normal_font = ExtResource("3_32cfq")
-theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/normal_font_size = 35
 
 [node name="PanelEnvoye" type="Panel" parent="." unique_id=1206634490]
+visible = false
 offset_left = 576.0
-offset_top = 192.0
-offset_right = 960.0
-offset_bottom = 576.0
+offset_top = 64.0
+offset_right = 1152.0
+offset_bottom = 648.0
 
 [node name="LabelDestinataire" type="Label" parent="PanelEnvoye" unique_id=370752588]
 layout_mode = 0
-offset_right = 384.0
-offset_bottom = 32.0
+offset_right = 576.0
+offset_bottom = 64.0
 theme_override_fonts/font = ExtResource("3_32cfq")
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 35
+vertical_alignment = 1
 
 [node name="LabelTitre" type="Label" parent="PanelEnvoye" unique_id=13028955]
 layout_mode = 0
-offset_top = 32.0
-offset_right = 384.0
-offset_bottom = 64.0
+offset_top = 64.0
+offset_right = 576.0
+offset_bottom = 128.0
 theme_override_fonts/font = ExtResource("3_32cfq")
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 35
+vertical_alignment = 1
 
 [node name="RichTextLabelContenu" type="RichTextLabel" parent="PanelEnvoye" unique_id=1300086661]
 layout_mode = 0
-offset_top = 64.0
-offset_right = 384.0
-offset_bottom = 384.0
+offset_top = 128.0
+offset_right = 576.0
+offset_bottom = 576.0
 theme_override_fonts/normal_font = ExtResource("3_32cfq")
-theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/normal_font_size = 35
 
 [node name="PanelEnvoyer" type="Panel" parent="." unique_id=1807003786]
 offset_left = 576.0
-offset_top = 192.0
-offset_right = 960.0
-offset_bottom = 576.0
+offset_top = 66.0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="TextureRect" type="TextureRect" parent="PanelEnvoyer" unique_id=1398571676]
+visible = false
+layout_mode = 0
+offset_right = 576.0
+offset_bottom = 62.0
+texture = ExtResource("3_74a2w")
 
 [node name="LineEditDestinataire" type="LineEdit" parent="PanelEnvoyer" unique_id=141673989]
 layout_mode = 0
-offset_right = 384.0
-offset_bottom = 32.0
+offset_top = -2.0
+offset_right = 576.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_placeholder_color = Color(0, 0, 0, 0.6)
 theme_override_fonts/font = ExtResource("3_32cfq")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxTexture_m2lca")
 placeholder_text = "Destinataire"
 
 [node name="LineEditTitre" type="LineEdit" parent="PanelEnvoyer" unique_id=140987462]
 layout_mode = 0
-offset_top = 32.0
-offset_right = 384.0
-offset_bottom = 63.0
+offset_top = 62.0
+offset_right = 576.0
+offset_bottom = 126.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_placeholder_color = Color(0, 0, 0, 0.6)
 theme_override_fonts/font = ExtResource("3_32cfq")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxTexture_f102p")
 placeholder_text = "Titre"
 
 [node name="TextEditContenu" type="TextEdit" parent="PanelEnvoyer" unique_id=1320870371]
+texture_filter = 1
 layout_mode = 0
-offset_top = 64.0
-offset_right = 384.0
-offset_bottom = 320.0
+offset_top = 126.0
+offset_right = 576.0
+offset_bottom = 518.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_placeholder_color = Color(0, 0, 0, 0.6)
 theme_override_fonts/font = ExtResource("3_32cfq")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxTexture_5r5gp")
 placeholder_text = "Contenu"
 
 [node name="ButtonEnvoyerMessage" type="Button" parent="PanelEnvoyer" unique_id=497357165]
 layout_mode = 0
-offset_top = 320.0
-offset_right = 384.0
-offset_bottom = 384.0
+offset_left = 192.0
+offset_top = 518.0
+offset_right = 576.0
+offset_bottom = 582.0
 theme_override_fonts/font = ExtResource("3_32cfq")
 theme_override_font_sizes/font_size = 50
 theme_override_styles/normal = SubResource("StyleBoxFlat_gpbtx")

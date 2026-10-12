@@ -34,6 +34,7 @@ enum StatModif { AUCUNE, ATTAQUE, DEFENSE, ATTAQUE_SPE, DEFENSE_SPE, VITESSE, PR
 @export var nom: String = ""
 @export var type: MoveType = MoveType.NORMAL
 @export_multiline var description: String = ""
+@export_multiline var message_utilisation: String = ""
 
 # ======================================================
 # --- PUISSANCE ET PRÉCISION ---

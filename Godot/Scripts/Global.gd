@@ -73,6 +73,10 @@ var rival_nom: String:
 var rival_genre: String:
 	get: return personnage_actif.rival_genre if personnage_actif else ""
 
+var _donnees_combat_sauvage: Dictionary = {}
+var dernier_lieu_visite: String = ""
+var derniere_pos_joueur: Vector2 = Vector2.ZERO
+
 func _process(delta):
 	if compte_en_ligne:
 		compte_temps_de_connexion += delta
@@ -218,6 +222,19 @@ func permuter_pokemon_equipe(a: int, b: int):
 	equipe_objets[b].index_slot = b
 	actualiser_la_sauvegarde_pokemon()
 	equipe_changee.emit() # [+] Pour le Pokémon Suiveur !
+
+func preparer_combat_sauvage(espece: PokemonEspece, niveau: int, pos_joueur: Vector2):
+	_donnees_combat_sauvage = { "espece": espece, "niveau": niveau}
+	if get_tree().current_scene.nom_lieu:
+		dernier_lieu_visite = get_tree().current_scene.scene_file_path
+		derniere_pos_joueur = pos_joueur
+		print(dernier_lieu_visite)
+		print(derniere_pos_joueur)
+
+func get_donnees_combat_sauvage() -> Dictionary:
+	var d = _donnees_combat_sauvage
+	_donnees_combat_sauvage = {}
+	return d
 
 func charger_donnees_map(res_map: DonneesMap):
 	map_actuelle_donnees = res_map

@@ -116,6 +116,18 @@ func get_icone(genre: int, est_shiny: bool) -> Texture2D:
 			icone_finale = icone_femelle
 	return icone_finale
 
+func get_pokefront(est_shiny: bool) -> Texture2D:
+	var icone_finale: Texture2D = sprite_front
+	if est_shiny:
+		icone_finale = sprite_front_shiny
+	return icone_finale
+
+func get_pokeback(est_shiny: bool) -> Texture2D:
+	var icone_finale: Texture2D = sprite_back
+	if est_shiny:
+		icone_finale = sprite_back_shiny
+	return icone_finale
+
 func get_sprite_frames_map(poke: PokemonInstance) -> SpriteFrames:
 	if poke.est_shiny and sprite_frames_map_shiny != null:
 		return sprite_frames_map_shiny
