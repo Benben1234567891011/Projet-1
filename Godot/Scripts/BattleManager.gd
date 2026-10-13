@@ -373,6 +373,12 @@ func _calculer_et_appliquer_degats(lanceur: PokemonInstance, cible: PokemonInsta
 		if action.has_method("get_stat_defense_alternative"):
 			var alt = action.get_stat_defense_alternative()
 			if alt != -1: stat_def_type = alt
+	print("cible_avant : ", cible.stats_max)
+	print("lanceur_avant : ", lanceur.stats_max)
+	lanceur.calculer_stats()
+	cible.calculer_stats()
+	print("cible_après : ", cible.stats_max)
+	print("lanceur_après : ", lanceur.stats_max)
 	var a = float(lanceur.stats_max["atq_spe"] if capacite.categorie == CapaciteData.Categorie.SPECIALE else lanceur.stats_max["atq"])
 	var d = float(cible.stats_max["def_spe"]) if capacite.categorie == CapaciteData.Categorie.SPECIALE else cible.stats_max["def"]
 	var degats = floor(floor(floor(2 * lanceur.niveau / 5.0 + 2) * p * a / d) / 50.0) + 2

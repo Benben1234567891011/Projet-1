@@ -30,11 +30,16 @@
 [sub_resource type="Resource" id="Resource_e85xy"]
 script = ExtResource("4_sw3vf")
 pokemon = ExtResource("5_8jkjw")
+niveau_min = 50
+niveau_max = 100
 metadata/_custom_type_script = "uid://b80ihmslbahs0"
 
 [sub_resource type="Resource" id="Resource_uxg5f"]
 script = ExtResource("4_sw3vf")
 pokemon = ExtResource("6_sw3vf")
+niveau_min = 50
+niveau_max = 100
+pourcentage = 40.0
 metadata/_custom_type_script = "uid://b80ihmslbahs0"
 
 [sub_resource type="Resource" id="Resource_nmm5e"]
