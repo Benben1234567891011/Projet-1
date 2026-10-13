@@ -195,6 +195,8 @@ func lancer_le_tour(actions_choisies: Array[BattleAction]):
 	for act in actions_choisies:
 		if act.type_action == "ATTAQUE": act.priorite_finale = _calculer_prio_attaque(act)
 	actions_choisies.sort_custom(_trier_les_actions)
+	for a in actions_choisies:
+		print("📋 Ordre de tour -> ", a.lanceur.nom, " | Action: ", a.type_action, " | Prio: ", a.priorite_finale)
 	for action in actions_choisies:
 		if action.lanceur.pv_actuels <= 0: continue # [!] Sécurité KO
 		if etat_actuel == BattleState.END: return
@@ -273,7 +275,55 @@ func _executer_attaque_complete(lanceur: PokemonInstance, cible_choisie: Pokemon
 				continue
 			if cible.est_sous_abri:
 				print(cible.nom, "se protège !")
+				await SceneCombat.instance.afficher_message_combat("🛡️ " + lanceur.nom + " se protège !")
 				continue
+			if lanceur.est_apeure:
+				print("😱 ", lanceur.nom, " est apeuré et ne peut pas attaquer !")
+				await SceneCombat.instance.afficher_message_combat("😱 " + lanceur.nom + " est apeuré et ne peut pas attaquer !")
+				continue
+			if lanceur.statuts_volatils.has("attraction"):
+				if randf() < 0.5:
+					print("💖 ", lanceur.nom, " est cloué sur place par amour !")
+					await SceneCombat.instance.afficher_message_combat("💖 " + lanceur.nom + " est cloué sur place par amour !")
+					continue
+				else:
+					print(lanceur.nom, " n'est plus amoureux !")
+					await SceneCombat.instance.afficher_message_combat(lanceur.nom + " n'est plus amoureux !")
+					lanceur.statuts_volatils.erase("attraction")
+			if lanceur.statuts_volatils.has("confusion"):
+				lanceur.statuts_volatils["confusion"] -= 1
+				if lanceur.statuts_volatils["confusion"] <= 0:
+					print(lanceur.nom, " n'est plus confus !")
+					await SceneCombat.instance.afficher_message_combat(lanceur.nom + " n'est plus confus !")
+					lanceur.statuts_volatils.erase("confusion")
+				else:
+					print("🌀 ", lanceur.nom, " est confus !")
+					if randf() < 0.5:
+						print(lanceur.nom, " se blesse dans sa confusion !")
+						await SceneCombat.instance.afficher_message_combat(lanceur.nom + " se blesse dans sa confusion !")
+						var puissance_confusion = 40
+						var degats_confusion = int((((((2 * lanceur.niveau) + 2 * puissance_confusion * lanceur.stats_max["atq"]) / lanceur.stats_max["def"]) / 50) + 2))
+						lanceur.pv_actuels -= degats_confusion
+						continue
+			if lanceur.statut == CapaciteData.StatutMajeur.SOMMEIL:
+				lanceur.nb_tours_statut -= 1
+				if lanceur.nb_tours_statut <= 0:
+					print(lanceur.nom, " n'est plus endormi !")
+					await SceneCombat.instance.afficher_message_combat(lanceur.nom + " n'est plus endormi !")
+					lanceur.statut = CapaciteData.StatutMajeur.AUCUN
+				else:
+					print("💤 ", lanceur.nom, " dort profondément.")
+					await SceneCombat.instance.afficher_message_combat("💤 " + lanceur.nom + " dort profondément.")
+					continue
+			if lanceur.statut == CapaciteData.StatutMajeur.PARALYSIE:
+				if randi() % 4 == 0:
+					print("⚡ ", lanceur.nom, " est paralysé et ne peut pas bouger !")
+					await SceneCombat.instance.afficher_message_combat("⚡ " + lanceur.nom + " est paralysé et ne peut pas bouger !")
+					continue
+				else:
+					print(lanceur.nom, " n'est plus paralysé !")
+					await SceneCombat.instance.afficher_message_combat(lanceur.nom + " n'est plus paralysé !")
+					lanceur.statut = CapaciteData.StatutMajeur.AUCUN
 			var multiplicateur_de_zone = 0.75 if liste_des_cibles.size() > 1 else 1.0
 			await _calculer_et_appliquer_degats(lanceur, cible, capa, multiplicateur_de_zone)
 	for action in capa.actions_speciales:
@@ -525,7 +575,7 @@ func _trier_les_actions(a: BattleAction, b: BattleAction) -> bool:
 		return poids[a.type_action] > poids[b.type_action]
 	if a.type_action == "ATTAQUE" and b.type_action == "ATTAQUE":
 		if a.priorite_finale != b.priorite_finale:
-			return a.priorite_finale != b.priorite_finale
+			return a.priorite_finale > b.priorite_finale
 	return a.lanceur.stats_max["vit"] > b.lanceur.stats_max["vit"] 
 
 func _traiter_fin_de_tour():
