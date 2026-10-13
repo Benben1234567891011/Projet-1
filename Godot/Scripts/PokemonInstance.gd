@@ -129,7 +129,9 @@ func generer_nouveau(p_espece: PokemonEspece, p_niveau: int):
 # --- LOGIQUE DE CALCUL (FORMULES OFFICIELLES) ---
 # ======================================================
 func calculer_stats():
-	if not espece or not nature: return
+	if not espece or not nature:
+		print("not espece or not nature")
+		return
 	var b_pv = espece.pv_base
 	var iv_p = iv_pv
 	var ev_p = ev_pv

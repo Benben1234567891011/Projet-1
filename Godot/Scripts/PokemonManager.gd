@@ -7,19 +7,22 @@ func _ready():
 	_charger_natures_depuis_dossier()
 
 func _charger_natures_depuis_dossier():
+	toutes_les_natures.clear()
 	var chemin = "res://Ressources/Pokemons/Natures/"
 	var dossier = DirAccess.open(chemin)
 	if dossier:
 		dossier.list_dir_begin()
 		var nom_fichier = dossier.get_next()
 		while nom_fichier != "":
-			if nom_fichier.ends_with(".tres"):
+			if not dossier.current_is_dir() and nom_fichier.ends_with(".tres"):
 				var nature_res = load(chemin + nom_fichier)
 				if nature_res is NatureData:
 					toutes_les_natures.append(nature_res)
 			nom_fichier = dossier.get_next()
 		dossier.list_dir_end()
-	print("🌿 PokemonManager : ", toutes_les_natures.size(), " natures prêtes !")
+		print("🌿 PokemonManager : ", toutes_les_natures.size(), " natures prêtes !")
+	else:
+		print("⚠️ ERREUR : Impossible d'ouvrir le dossier des natures à l'emplacement : ", chemin)
 
 # ======================================================
 # --- GÉNÉRATEUR DE POKÉMON ---
@@ -27,6 +30,7 @@ func _charger_natures_depuis_dossier():
 func generer_pokemon(espece_res: PokemonEspece, niv: int) -> PokemonInstance:
 	var poke = PokemonInstance.new()
 	poke.generer_nouveau(espece_res, niv)
+	_charger_natures_depuis_dossier()
 	if toutes_les_natures.size() > 0:
 		poke.nature = toutes_les_natures.pick_random()
 	else:
