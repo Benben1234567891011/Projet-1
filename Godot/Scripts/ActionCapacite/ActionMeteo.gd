@@ -7,6 +7,7 @@ class_name ActionMeteo
 func executer_effet_special(lanceur: PokemonInstance, _cible: PokemonInstance, meteo_actuelle: String) -> String:
 	if meteo_actuelle == meteo_a_lancer:
 		print("❌ ", meteo_a_lancer, " est déjà en place !")
+		await SceneCombat.instance.afficher_message_combat("❌ " + meteo_a_lancer + " est déjà en place !")
 		return "ECHEC"
 	var duree = duree_base
 	if lanceur.objet_tenu:
@@ -19,4 +20,7 @@ func executer_effet_special(lanceur: PokemonInstance, _cible: PokemonInstance, m
 						lanceur.objet_tenu = null
 					break
 	print(meteo_a_lancer, " commence pour ", duree, " tours !")
-	return "METEO_" + meteo_a_lancer + "_" + str(duree)
+	await SceneCombat.instance.afficher_message_combat(meteo_a_lancer + " commence pour " + str(duree) + " tours !")
+	BattleManager.meteo_actuelle = meteo_a_lancer
+	BattleManager.nb_tours_meteo = duree_base
+	return "OK"

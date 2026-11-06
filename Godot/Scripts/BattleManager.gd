@@ -169,6 +169,7 @@ var camp_joueur: Array[PokemonInstance] = []
 var camp_ennemi: Array[PokemonInstance] = []
 
 var meteo_actuelle: String = "NORMAL"
+var nb_tours_meteo: int = 0
 var terrain_actuel: String = "NORMAL"
 var environnement_actuel: String = "HAUTES_HERBES_FLEURS_ROUTE"
 
@@ -210,6 +211,44 @@ func lancer_le_tour(actions_choisies: Array[BattleAction]):
 		if etat_actuel == BattleState.END: return
 	_traiter_fin_de_tour()
 	etat_actuel = BattleState.WAITING_FOR_INPUT
+
+func gerer_statuts():
+	if not SceneCombat.instance: return
+	var poke_joueur: PokemonInstance = SceneCombat.instance.poke_joueur
+	var poke_adverse: PokemonInstance = SceneCombat.instance.poke_adverse
+	if not poke_adverse or not poke_joueur: return
+	var pokes: Array[PokemonInstance] = [poke_joueur, poke_adverse]
+	for poke in pokes:
+		if poke.statut == CapaciteData.StatutMajeur.SOMMEIL:
+			poke.nb_tours_statut -= 1
+			if poke.nb_tours_statut == 1:
+				var tirage = randi_range(1, 3)
+				if tirage == 1:
+					poke.nb_tours_statut = 0
+					poke.statut = CapaciteData.StatutMajeur.AUCUN
+			if poke.nb_tours_statut <= 0:
+				poke.nb_tours_statut = 0
+				poke.statut = CapaciteData.StatutMajeur.AUCUN
+				print(poke.nom, " n'est plus endormi !")
+				await SceneCombat.instance.afficher_message_combat(poke.nom + " n'est plus endormi !")
+		elif poke.statut == CapaciteData.StatutMajeur.GEL:
+			poke.nb_tours_statut -= 1
+			var tirage = randi_range(1, 4)
+			if tirage == 1:
+				poke.nb_tours_statut = 0
+				poke.statut = CapaciteData.StatutMajeur.AUCUN
+			if poke.nb_tours_statut <= 0:
+				poke.nb_tours_statut = 0
+				poke.statut = CapaciteData.StatutMajeur.AUCUN
+				print(poke.nom, " n'est plus gelé !")
+				await SceneCombat.instance.afficher_message_combat(poke.nom + " n'est plus gelé !")
+		elif poke.statut == CapaciteData.StatutMajeur.BRULURE:
+			poke.pv_actuels = clampi(poke.pv_actuels - int(poke.stats_max["pv"] / 16), 0, poke.stats_max["pv"])
+		elif poke.statut == CapaciteData.StatutMajeur.POISON:
+			poke.pv_actuels = clampi(poke.pv_actuels - int(poke.stats_max["pv"] / 8), 0, poke.stats_max["pv"])
+		elif poke.statut == CapaciteData.StatutMajeur.POISON_GRAVE:
+			poke.pv_actuels = clampi(poke.pv_actuels - int(poke.stats_max["pv"] / 16) * poke.nb_tours_statut, 0, poke.stats_max["pv"])
+			poke.nb_tours_statut += 1
 
 # ======================================================
 # --- FONCTIONS D'ACTIONS RÉELLES ---
@@ -257,7 +296,7 @@ func _executer_attaque_complete(lanceur: PokemonInstance, cible_choisie: Pokemon
 			capa.precision = action.modifier_precision(lanceur, cible_choisie, meteo_actuelle, capa.precision) if action.has_method("modifier_precision") else capa.precision
 			capa.priorite = action.modifier_priorite(terrain_actuel, meteo_actuelle, lanceur, cible_choisie, capa.priorite) if action.has_method("modifier_priorite") else capa.priorite
 	var liste_des_cibles: Array[PokemonInstance] = _determiner_cibles_reelles(lanceur, cible_choisie, capa)
-	if liste_des_cibles.is_empty():
+	if liste_des_cibles.is_empty() and capacite_fixe.cible != CapaciteData.Cible.TERRAIN_GLOBAL:
 		print("💨 L'attaque échoue, il n'y a plus de cible !")
 		return
 	print("📢 ", lanceur.nom, " utilise ", capa.nom, " sur ", cible_choisie.nom, " !")
@@ -306,12 +345,6 @@ func _executer_attaque_complete(lanceur: PokemonInstance, cible_choisie: Pokemon
 						lanceur.pv_actuels -= degats_confusion
 						continue
 			if lanceur.statut == CapaciteData.StatutMajeur.SOMMEIL:
-				lanceur.nb_tours_statut -= 1
-				if lanceur.nb_tours_statut <= 0:
-					print(lanceur.nom, " n'est plus endormi !")
-					await SceneCombat.instance.afficher_message_combat(lanceur.nom + " n'est plus endormi !")
-					lanceur.statut = CapaciteData.StatutMajeur.AUCUN
-				else:
 					print("💤 ", lanceur.nom, " dort profondément.")
 					await SceneCombat.instance.afficher_message_combat("💤 " + lanceur.nom + " dort profondément.")
 					continue
@@ -320,16 +353,25 @@ func _executer_attaque_complete(lanceur: PokemonInstance, cible_choisie: Pokemon
 					print("⚡ ", lanceur.nom, " est paralysé et ne peut pas bouger !")
 					await SceneCombat.instance.afficher_message_combat("⚡ " + lanceur.nom + " est paralysé et ne peut pas bouger !")
 					continue
-				else:
-					print(lanceur.nom, " n'est plus paralysé !")
-					await SceneCombat.instance.afficher_message_combat(lanceur.nom + " n'est plus paralysé !")
-					lanceur.statut = CapaciteData.StatutMajeur.AUCUN
+			var nombre_de_coups = 1
+			for action in capa.actions_speciales:
+				if action.has_method("calculer_nombre_de_coups"):
+					nombre_de_coups = action.calculer_nombre_de_coups()
+					break
 			var multiplicateur_de_zone = 0.75 if liste_des_cibles.size() > 1 else 1.0
-			await _calculer_et_appliquer_degats(lanceur, cible, capa, multiplicateur_de_zone)
+			var nombre_de_coups_effectues = 0
+			for i in range(nombre_de_coups):
+				if cible.est_ko: break
+				await _calculer_et_appliquer_degats(lanceur, cible, capa, multiplicateur_de_zone)
+				nombre_de_coups_effectues += 1
+			if nombre_de_coups_effectues > 1 and SceneCombat.instance:
+				await SceneCombat.instance.afficher_message_combat("Touché " + str(nombre_de_coups_effectues) + " fois !")
 	for action in capa.actions_speciales:
 		if action.moment == ActionCapacite.MomentExecution.APRES_ATTAQUE:
 			for cible in liste_des_cibles:
 				await action.executer_effet_special(lanceur, cible, meteo_actuelle)
+			if capa.cible == CapaciteData.Cible.TERRAIN_GLOBAL:
+				await action.executer_effet_special(lanceur, lanceur, meteo_actuelle)
 	if lanceur.objet_tenu:
 		for action in lanceur.objet_tenu.effets:
 			if action.declencheur == ActionItem.Trigger.SUR_PP_EPUISE:
@@ -402,6 +444,8 @@ func _determiner_cibles_reelles(lanceur: PokemonInstance, cible_choisie: Pokemon
 		CapaciteData.Cible.TOUT_LE_TERRAIN:
 			for p in camp_joueur + camp_ennemi:
 				if p != lanceur and not p.est_ko: cibles.append(p)
+		CapaciteData.Cible.TERRAIN_GLOBAL:
+			cibles.clear()
 	return cibles
 
 func _est_adjacent(lanceur: PokemonInstance, cible: PokemonInstance) -> bool:
@@ -416,8 +460,10 @@ func _est_adjacent(lanceur: PokemonInstance, cible: PokemonInstance) -> bool:
 func _calculer_et_appliquer_degats(lanceur: PokemonInstance, cible: PokemonInstance, capacite: CapaciteData, mult_zone: float = 1.0):
 	var p = float(capacite.puissance)
 	for action in capacite.actions_speciales:
-		if action.moment == ActionCapacite.MomentExecution.SUR_CALCUL_PUISSANCE:
-			p *= action.calculer_boost_puissance(lanceur, cible, meteo_actuelle) if action.has_method("calculer_boost_puissance") else 1.0
+		if action.moment == ActionCapacite.MomentExecution.SUR_CALCUL_PUISSANCE or action.moment == ActionCapacite.MomentExecution.SUR_PROPRIETES:
+			var boost = action.calculer_boost_puissance(lanceur, cible, meteo_actuelle) if action.has_method("calculer_boost_puissance") else 1.0
+			print("boost : ", boost)
+			p *= boost
 	var stat_def_type = ModifStat.Stat.DEFENSE_SPE if capacite.categorie == CapaciteData.Categorie.SPECIALE else ModifStat.Stat.DEFENSE
 	for action in capacite.actions_speciales:
 		if action.has_method("get_stat_defense_alternative"):
@@ -435,6 +481,7 @@ func _calculer_et_appliquer_degats(lanceur: PokemonInstance, cible: PokemonInsta
 	var stab = 1.5 if lanceur.espece.types.has(capacite.type) else 1.0
 	var rnd = randf_range(0.85, 1.0)
 	var efficacite = _verifier_si_super_efficace(capacite.type, cible.espece.types)
+	print("efficacite : ", efficacite)
 	var total = floor(degats * stab * rnd * mult_zone * efficacite)
 	var est_super_efficace = efficacite > 1
 	if cible.objet_tenu:
@@ -458,6 +505,7 @@ func _calculer_et_appliquer_degats(lanceur: PokemonInstance, cible: PokemonInsta
 	for action in capacite.actions_speciales: if action is ActionFauxChage: survie_garantie = true
 	if survie_garantie: cible.pv_actuels = max(1, cible.pv_actuels - int(total))
 	else: cible.pv_actuels -= int(total)
+	print("degats : ", total)
 	var message_efficacite: String = ""
 	if efficacite == 0:
 		message_efficacite = "Ca n'affecte pas le " + cible.nom + " " + _get_camp(cible in camp_joueur) + " !"
@@ -583,3 +631,8 @@ func _traiter_fin_de_tour():
 		p.reset_de_fin_de_tour()
 	capacites_utilisees_ce_tour.clear()
 	aires_utilisees_ce_tour.clear()
+	nb_tours_meteo -= 1
+	if nb_tours_meteo <= 0:
+		meteo_actuelle = "NORMAL"
+		nb_tours_meteo = 0
+		

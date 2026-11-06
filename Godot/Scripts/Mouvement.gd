@@ -143,7 +143,6 @@ func tenter_apparition_sauvage(donnees_map: DonneesMap, id_table: int):
 
 func declencher_combat_sauvage(espece: PokemonEspece, niveau: int):
 	est_en_marche = true
-	print("caca")
 	await Global.preparer_combat_sauvage(espece, niveau, Joueur.global_position)
 	OS.set_environment("POS_JOUEUR_X", str(Joueur.global_position.x))
 	OS.set_environment("POS_JOUEUR_Y", str(Joueur.global_position.y))

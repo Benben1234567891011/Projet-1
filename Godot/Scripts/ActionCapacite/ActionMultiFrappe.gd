@@ -4,7 +4,7 @@ class_name ActionMultiFrappe
 @export var chances: Dictionary = {
 	2: 35, # 2 coups : 35%
 	3: 35, # 3 coups : 35%
-	4:15, # 4 coups : 15%
+	4: 15, # 4 coups : 15%
 	5: 15 # 5 coups : 15%
 }
 
