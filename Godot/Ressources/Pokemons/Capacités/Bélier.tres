@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("2_eiuno")
 nom = "Bélier"
+description = "Une charge violente qui blesse aussi légèrement le lanceur."
 puissance = 90
 precision = 85
 ratio_recul = 0.25

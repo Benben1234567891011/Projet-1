@@ -12,6 +12,7 @@ metadata/_custom_type_script = "uid://blhahsqn6bw4y"
 script = ExtResource("2_t7bwm")
 nom = "Balle Graine"
 type = 3
+description = "Le lanceur mitraille l'ennemi avec une rafale de graines. De deux à cinq rafales sont lancées à la suite."
 puissance = 25
 pp_base = 30
 actions_speciales = Array[ExtResource("1_eya6u")]([SubResource("Resource_mteby")])
