@@ -503,9 +503,11 @@ func _calculer_et_appliquer_degats(lanceur: PokemonInstance, cible: PokemonInsta
 					break
 	var survie_garantie = false
 	for action in capacite.actions_speciales: if action is ActionFauxChage: survie_garantie = true
+	var degats_infliges: int = cible.pv_actuels
 	if survie_garantie: cible.pv_actuels = max(1, cible.pv_actuels - int(total))
 	else: cible.pv_actuels -= int(total)
-	print("degats : ", total)
+	degats_infliges -= cible.pv_actuels
+	print("degats : ", degats_infliges)
 	var message_efficacite: String = ""
 	if efficacite == 0:
 		message_efficacite = "Ca n'affecte pas le " + cible.nom + " " + _get_camp(cible in camp_joueur) + " !"
