@@ -209,8 +209,21 @@ func lancer_le_tour(actions_choisies: Array[BattleAction]):
 		# 3. Vérification KO après chaque attaque
 		await _verifier_morts_sur_le_terrain()
 		if etat_actuel == BattleState.END: return
-	_traiter_fin_de_tour()
+	await _traiter_fin_de_tour()
 	etat_actuel = BattleState.WAITING_FOR_INPUT
+
+func _traiter_fin_de_tour():
+	for p in camp_joueur + camp_ennemi:
+		p.reset_de_fin_de_tour()
+	capacites_utilisees_ce_tour.clear()
+	aires_utilisees_ce_tour.clear()
+	nb_tours_meteo -= 1
+	if nb_tours_meteo <= 0:
+		meteo_actuelle = "NORMAL"
+		nb_tours_meteo = 0
+	await gerer_statuts()
+	await gerer_terrains()
+	await _verifier_morts_sur_le_terrain()
 
 func gerer_statuts():
 	if not SceneCombat.instance: return
@@ -220,35 +233,62 @@ func gerer_statuts():
 	var pokes: Array[PokemonInstance] = [poke_joueur, poke_adverse]
 	for poke in pokes:
 		if poke.statut == CapaciteData.StatutMajeur.SOMMEIL:
-			poke.nb_tours_statut -= 1
-			if poke.nb_tours_statut == 1:
+			poke.nb_tours_statut += 1
+			if poke.nb_tours_statut == 2:
 				var tirage = randi_range(1, 3)
 				if tirage == 1:
 					poke.nb_tours_statut = 0
 					poke.statut = CapaciteData.StatutMajeur.AUCUN
-			if poke.nb_tours_statut <= 0:
+					await SceneCombat.instance.afficher_message_combat(poke.nom + " " + _get_camp(poke in camp_joueur) + " n'est plus endormi !")
+			if poke.nb_tours_statut == 3:
 				poke.nb_tours_statut = 0
 				poke.statut = CapaciteData.StatutMajeur.AUCUN
 				print(poke.nom, " n'est plus endormi !")
-				await SceneCombat.instance.afficher_message_combat(poke.nom + " n'est plus endormi !")
+				await SceneCombat.instance.afficher_message_combat(poke.nom + " " + _get_camp(poke in camp_joueur) + " n'est plus endormi !")
 		elif poke.statut == CapaciteData.StatutMajeur.GEL:
-			poke.nb_tours_statut -= 1
+			poke.nb_tours_statut += 1
 			var tirage = randi_range(1, 4)
 			if tirage == 1:
 				poke.nb_tours_statut = 0
 				poke.statut = CapaciteData.StatutMajeur.AUCUN
-			if poke.nb_tours_statut <= 0:
+				await SceneCombat.instance.afficher_message_combat(poke.nom + " " + _get_camp(poke in camp_joueur) + " n'est plus gelé !")
+			if poke.nb_tours_statut == 3:
 				poke.nb_tours_statut = 0
 				poke.statut = CapaciteData.StatutMajeur.AUCUN
 				print(poke.nom, " n'est plus gelé !")
-				await SceneCombat.instance.afficher_message_combat(poke.nom + " n'est plus gelé !")
+				await SceneCombat.instance.afficher_message_combat(poke.nom + " " + _get_camp(poke in camp_joueur) + " n'est plus gelé !")
 		elif poke.statut == CapaciteData.StatutMajeur.BRULURE:
-			poke.pv_actuels = clampi(poke.pv_actuels - int(poke.stats_max["pv"] / 16), 0, poke.stats_max["pv"])
+			poke.pv_actuels = max(poke.pv_actuels - int(poke.stats_max["pv"] / 16), 0)
 		elif poke.statut == CapaciteData.StatutMajeur.POISON:
-			poke.pv_actuels = clampi(poke.pv_actuels - int(poke.stats_max["pv"] / 8), 0, poke.stats_max["pv"])
+			poke.pv_actuels = max(poke.pv_actuels - int(poke.stats_max["pv"] / 8), 0)
 		elif poke.statut == CapaciteData.StatutMajeur.POISON_GRAVE:
-			poke.pv_actuels = clampi(poke.pv_actuels - int(poke.stats_max["pv"] / 16) * poke.nb_tours_statut, 0, poke.stats_max["pv"])
+			poke.pv_actuels = max(poke.pv_actuels - int(poke.stats_max["pv"] / 16) * poke.nb_tours_statut, 0)
 			poke.nb_tours_statut += 1
+		if poke in camp_joueur:
+			await SceneCombat.instance.mettre_a_jour_pv_joueur()
+		else:
+			await SceneCombat.instance.mettre_a_jour_pv_adverses()
+
+func gerer_terrains():
+	if not SceneCombat.instance: return
+	var poke_joueur: PokemonInstance = SceneCombat.instance.poke_joueur
+	var poke_adverse: PokemonInstance = SceneCombat.instance.poke_adverse
+	if not poke_adverse or not poke_joueur: return
+	var pokes: Array[PokemonInstance] = [poke_joueur, poke_adverse]
+	if terrain_actuel == "HERBU":
+		for p in pokes:
+			if p.est_ko: continue
+			if p.has_method("est_au_sol") and p.est_au_sol():
+				if p.pv_actuels < p.stats_max["pv"]:
+					var soin = floor(p.stats_max["pv"] / 16.0)
+					if soin < 1: soin = 1
+					p.pv_actuels = clampi(p.pv_actuels + int(soin), 0, p.stats_max["pv"])
+					print("🌿 Le champ herbu soigne ", p.nom, " de ", soin, " PV.")
+					await SceneCombat.instance.afficher_message_combat("🌿 Le champ herbu soigne " + p.nom + " " + _get_camp(p in camp_joueur) + " de " + str(soin) + "PV.")
+					if p in camp_joueur:
+						await SceneCombat.instance.mettre_a_jour_pv_joueur()
+					else:
+						await SceneCombat.instance.mettre_a_jour_pv_adverses()
 
 # ======================================================
 # --- FONCTIONS D'ACTIONS RÉELLES ---
@@ -311,6 +351,7 @@ func _executer_attaque_complete(lanceur: PokemonInstance, cible_choisie: Pokemon
 			var attaque_touche = _calculer_si_attaque_touche(lanceur, cible, capa)
 			if not attaque_touche:
 				print("💨 Cela echoue contre ", cible.nom)
+				await SceneCombat.instance.afficher_message_combat(cible.nom + _get_camp(cible in camp_joueur) + " esquive l'attaque.")
 				continue
 			if cible.est_sous_abri:
 				print(cible.nom, "se protège !")
@@ -505,7 +546,7 @@ func _calculer_et_appliquer_degats(lanceur: PokemonInstance, cible: PokemonInsta
 	for action in capacite.actions_speciales: if action is ActionFauxChage: survie_garantie = true
 	var degats_infliges: int = cible.pv_actuels
 	if survie_garantie: cible.pv_actuels = max(1, cible.pv_actuels - int(total))
-	else: cible.pv_actuels -= int(total)
+	else: cible.pv_actuels = max(0, cible.pv_actuels - int(total))
 	degats_infliges -= cible.pv_actuels
 	print("degats : ", degats_infliges)
 	var message_efficacite: String = ""
@@ -528,15 +569,18 @@ func _calculer_et_appliquer_degats(lanceur: PokemonInstance, cible: PokemonInsta
 			await SceneCombat.instance.afficher_message_combat(message_efficacite)
 	_verifier_objets_sur_pv(cible)
 	if capacite.ratio_drain > 0:
-		var d_drain = clampi(lanceur.pv_actuels + floor(total * capacite.ratio_drain), 0, lanceur.stats_max["pv"]) - lanceur.pv_actuels
-		lanceur.pv_actuels = clampi(lanceur.pv_actuels + floor(total * capacite.ratio_drain), 0, lanceur.stats_max["pv"])
+		var d_drain = clampi(lanceur.pv_actuels + floor(degats_infliges * capacite.ratio_drain), 0, lanceur.stats_max["pv"]) - lanceur.pv_actuels
+		lanceur.pv_actuels = clampi(lanceur.pv_actuels + floor(degats_infliges * capacite.ratio_drain), 0, lanceur.stats_max["pv"])
 		print("💥 Drain : +", d_drain, " PV")
+		await SceneCombat.instance.afficher_message_combat(lanceur.nom + " " + _get_camp(lanceur in camp_joueur) + " draine l'energie de " + cible.nom + " " + _get_camp(cible in camp_joueur) + ".")
+		await SceneCombat.instance.afficher_message_combat(lanceur.nom + " " + _get_camp(lanceur in camp_joueur) + " récupère " + str(d_drain) + "PV.")
 	if capacite.ratio_recul > 0:
 		if not (lanceur.talent_combat and lanceur.talent_combat.nom == "Tête de Roc"):
-			var d_recul = clampi(floor(total * capacite.ratio_recul), 1, lanceur.pv_actuels)
+			var d_recul = clampi(floor(degats_infliges * capacite.ratio_recul), 1, lanceur.pv_actuels)
 			lanceur.pv_actuels -= d_recul
 			print("💥 Recul : -", d_recul, " PV")
-	
+			await SceneCombat.instance.afficher_message_combat(lanceur.nom + " " + _get_camp(lanceur in camp_joueur) + " se blesse dans son attaque.")
+			await SceneCombat.instance.afficher_message_combat(lanceur.nom + " " + _get_camp(lanceur in camp_joueur) + " prend " + str(d_recul) + "PV de dégats.")
 
 func _verifier_objets_sur_pv(pokemon: PokemonInstance):
 	if pokemon.est_ko: return
@@ -607,6 +651,8 @@ func _trier_les_actions(a: BattleAction, b: BattleAction) -> bool:
 	var poids = {"FUITE": 100, "OBJET": 90, "SWITCH": 80, "ATTAQUE": 0}
 	var a_custap = a.type_action == "ATTAQUE" and a.lanceur.statuts_volatils.get("priorite", false)
 	var b_custap = b.type_action == "ATTAQUE" and b.lanceur.statuts_volatils.get("priorite", false)
+	a.lanceur.calculer_stats()
+	b.lanceur.calculer_stats()
 	if a_custap and not b_custap:
 		a.lanceur.statuts_volatils.erase("priorite")
 		if a.lanceur.objet_tenu and a.lanceur.objet_tenu.est_consommable: a.lanceur.objet_tenu = null
@@ -627,14 +673,3 @@ func _trier_les_actions(a: BattleAction, b: BattleAction) -> bool:
 		if a.priorite_finale != b.priorite_finale:
 			return a.priorite_finale > b.priorite_finale
 	return a.lanceur.stats_max["vit"] > b.lanceur.stats_max["vit"] 
-
-func _traiter_fin_de_tour():
-	for p in camp_joueur + camp_ennemi:
-		p.reset_de_fin_de_tour()
-	capacites_utilisees_ce_tour.clear()
-	aires_utilisees_ce_tour.clear()
-	nb_tours_meteo -= 1
-	if nb_tours_meteo <= 0:
-		meteo_actuelle = "NORMAL"
-		nb_tours_meteo = 0
-		
