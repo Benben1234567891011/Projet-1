@@ -149,6 +149,9 @@ func calculer_stats():
 		var val = floor((floor((2 * base + iv_val + floor(ev_val / 4.0)) * niveau) / 100.0) + 5)
 		var enum_stat = _get_enum_from_string(s)
 		val = floor(val * nature.get_multiplicateur(enum_stat))
+		if s == "vit":
+			if statut == CapaciteData.StatutMajeur.PARALYSIE:
+				val = int(val / 2)
 		stats_max[s] = int(val)
 
 # ======================================================
