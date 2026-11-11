@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("2_i1ud7")
 nom = "Chant Canon"
+description = "Le lanceur attaque la cible en chantant. Si plusieurs Pokémon déclenchent cette attaque à la suite, la puissance augmente"
 categorie = 1
 puissance = 60
 pp_base = 15

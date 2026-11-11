@@ -171,6 +171,7 @@ var camp_ennemi: Array[PokemonInstance] = []
 var meteo_actuelle: String = "NORMAL"
 var nb_tours_meteo: int = 0
 var terrain_actuel: String = "NORMAL"
+var nb_tours_terrain: int = 0
 var environnement_actuel: String = "HAUTES_HERBES_FLEURS_ROUTE"
 
 var effets_camp_joueur: Dictionary = {"mur_lumiere": 0, "protection": 0, "rune_protect": 0}
@@ -275,7 +276,8 @@ func gerer_terrains():
 	var poke_adverse: PokemonInstance = SceneCombat.instance.poke_adverse
 	if not poke_adverse or not poke_joueur: return
 	var pokes: Array[PokemonInstance] = [poke_joueur, poke_adverse]
-	if terrain_actuel == "HERBU":
+	if terrain_actuel == "CHAMP_HERBU":
+		nb_tours_terrain += 1
 		for p in pokes:
 			if p.est_ko: continue
 			if p.has_method("est_au_sol") and p.est_au_sol():
@@ -284,11 +286,15 @@ func gerer_terrains():
 					if soin < 1: soin = 1
 					p.pv_actuels = clampi(p.pv_actuels + int(soin), 0, p.stats_max["pv"])
 					print("🌿 Le champ herbu soigne ", p.nom, " de ", soin, " PV.")
-					await SceneCombat.instance.afficher_message_combat("🌿 Le champ herbu soigne " + p.nom + " " + _get_camp(p in camp_joueur) + " de " + str(soin) + "PV.")
+					await SceneCombat.instance.afficher_message_combat("🌿 Le champ herbu soigne " + p.nom + " " + _get_camp(p in camp_joueur) + " de " + str(int(soin)) + "PV.")
 					if p in camp_joueur:
 						await SceneCombat.instance.mettre_a_jour_pv_joueur()
 					else:
 						await SceneCombat.instance.mettre_a_jour_pv_adverses()
+		if nb_tours_terrain >= 5:
+			terrain_actuel = "NORMAL"
+			nb_tours_terrain = 0
+			await SceneCombat.instance.afficher_message_combat("Le champ herbu disparait...")
 
 # ======================================================
 # --- FONCTIONS D'ACTIONS RÉELLES ---
@@ -505,11 +511,6 @@ func _calculer_et_appliquer_degats(lanceur: PokemonInstance, cible: PokemonInsta
 			var boost = action.calculer_boost_puissance(lanceur, cible, meteo_actuelle) if action.has_method("calculer_boost_puissance") else 1.0
 			print("boost : ", boost)
 			p *= boost
-	var stat_def_type = ModifStat.Stat.DEFENSE_SPE if capacite.categorie == CapaciteData.Categorie.SPECIALE else ModifStat.Stat.DEFENSE
-	for action in capacite.actions_speciales:
-		if action.has_method("get_stat_defense_alternative"):
-			var alt = action.get_stat_defense_alternative()
-			if alt != -1: stat_def_type = alt
 	print("cible_avant : ", cible.stats_max)
 	print("lanceur_avant : ", lanceur.stats_max)
 	lanceur.calculer_stats()
@@ -518,6 +519,10 @@ func _calculer_et_appliquer_degats(lanceur: PokemonInstance, cible: PokemonInsta
 	print("lanceur_après : ", lanceur.stats_max)
 	var a = float(lanceur.stats_max["atq_spe"] if capacite.categorie == CapaciteData.Categorie.SPECIALE else lanceur.stats_max["atq"])
 	var d = float(cible.stats_max["def_spe"]) if capacite.categorie == CapaciteData.Categorie.SPECIALE else cible.stats_max["def"]
+	for action in capacite.actions_speciales:
+		if action.has_method("get_stat_defense_alternative"):
+			var alt = action.get_stat_defense_alternative()
+			d = float(cible.stats_max["def_spe"]) if alt == ModifStat.Stat.DEFENSE_SPE else cible.stats_max["def"]
 	var degats = floor(floor(floor(2 * lanceur.niveau / 5.0 + 2) * p * a / d) / 50.0) + 2
 	var stab = 1.5 if lanceur.espece.types.has(capacite.type) else 1.0
 	var rnd = randf_range(0.85, 1.0)
@@ -525,6 +530,13 @@ func _calculer_et_appliquer_degats(lanceur: PokemonInstance, cible: PokemonInsta
 	print("efficacite : ", efficacite)
 	var total = floor(degats * stab * rnd * mult_zone * efficacite)
 	var est_super_efficace = efficacite > 1
+	if terrain_actuel == "CHAMP_HERBU":
+		if capacite.type == CapaciteData.MoveType.PLANTE and lanceur.est_au_sol():
+			total *= 1.3
+			await SceneCombat.instance.afficher_message_combat("Le champ herbu amplifie " + capacite.nom + ".")
+		if capacite.nom == "Séisme" or capacite.nom == "Piétisol" or capacite.nom == "Ampleur":
+			total *= 0.5
+			await SceneCombat.instance.afficher_message_combat("Le champ herbu atténue " + capacite.nom + ".")
 	if cible.objet_tenu:
 		var contexte_degats = {
 			"moment": "SUR_CALCUL_DEGATS",
@@ -574,6 +586,8 @@ func _calculer_et_appliquer_degats(lanceur: PokemonInstance, cible: PokemonInsta
 		print("💥 Drain : +", d_drain, " PV")
 		await SceneCombat.instance.afficher_message_combat(lanceur.nom + " " + _get_camp(lanceur in camp_joueur) + " draine l'energie de " + cible.nom + " " + _get_camp(cible in camp_joueur) + ".")
 		await SceneCombat.instance.afficher_message_combat(lanceur.nom + " " + _get_camp(lanceur in camp_joueur) + " récupère " + str(d_drain) + "PV.")
+		await SceneCombat.instance.mettre_a_jour_pv_joueur()
+		await SceneCombat.instance.mettre_a_jour_pv_adverses()
 	if capacite.ratio_recul > 0:
 		if not (lanceur.talent_combat and lanceur.talent_combat.nom == "Tête de Roc"):
 			var d_recul = clampi(floor(degats_infliges * capacite.ratio_recul), 1, lanceur.pv_actuels)
@@ -581,6 +595,8 @@ func _calculer_et_appliquer_degats(lanceur: PokemonInstance, cible: PokemonInsta
 			print("💥 Recul : -", d_recul, " PV")
 			await SceneCombat.instance.afficher_message_combat(lanceur.nom + " " + _get_camp(lanceur in camp_joueur) + " se blesse dans son attaque.")
 			await SceneCombat.instance.afficher_message_combat(lanceur.nom + " " + _get_camp(lanceur in camp_joueur) + " prend " + str(d_recul) + "PV de dégats.")
+			await SceneCombat.instance.mettre_a_jour_pv_joueur()
+			await SceneCombat.instance.mettre_a_jour_pv_adverses()
 
 func _verifier_objets_sur_pv(pokemon: PokemonInstance):
 	if pokemon.est_ko: return

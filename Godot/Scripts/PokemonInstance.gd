@@ -91,6 +91,22 @@ var est_ko: bool = false
 var est_sur_le_terrain: bool = false
 var emplacement_index: int = 0
 
+const MODIF_STAT = {
+	-6: 0.25,
+	-5: 0.29,
+	-4: 0.33,
+	-3: 0.4,
+	-2: 0.5,
+	-1: 0.67,
+	0: 1,
+	1: 1.5,
+	2: 2,
+	3: 2.5,
+	4: 3,
+	5: 3.5,
+	6: 4
+}
+
 # ======================================================
 # --- LOGIQUE DE CRÉATION (NAISSANCE) ---
 # ======================================================
@@ -146,7 +162,9 @@ func calculer_stats():
 		var base = espece.get_stat_base(s)
 		var iv_val = get("iv_" + s)
 		var ev_val = get("ev_" + s)
-		var val = floor((floor((2 * base + iv_val + floor(ev_val / 4.0)) * niveau) / 100.0) + 5)
+		var niveau_stat = get_niveau_stat(s)
+		print(niveau_stat)
+		var val = floor(((floor((2 * base + iv_val + floor(ev_val / 4.0)) * niveau) / 100.0) + 5) * niveau_stat)
 		var enum_stat = _get_enum_from_string(s)
 		val = floor(val * nature.get_multiplicateur(enum_stat))
 		if s == "vit":
@@ -161,6 +179,11 @@ func modifier_etage_stat(stat_type: ModifStat.Stat, montant: int):
 	var s_key = _get_string_from_enum(stat_type)
 	if etages_stats.has(s_key):
 		etages_stats[s_key] = clampi(etages_stats[s_key] + montant, -6, 6)
+
+func get_niveau_stat(stat_type: String) -> float:
+	var niveau_stat = etages_stats[stat_type]
+	print(MODIF_STAT[niveau_stat])
+	return MODIF_STAT[niveau_stat]
 
 func modifier_taux_critique(montant: int):
 	statuts_volatils["taux_critique_stage"] = clampi(statuts_volatils["taux_critique_stage"] + montant, 0, 3)
