@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://p7nykoe6hd8u"]
+
+[ext_resource type="Script" uid="uid://bgshhqbbwyppr" path="res://Scenes/Interfaces/interface_connexion.gd" id="1_bvd6k"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_751io"]
+bg_color = Color(0.88235295, 0.17254902, 0.011764706, 1)
+
+[node name="InterfaceConnexion" type="CanvasLayer" unique_id=348444280]
+script = ExtResource("1_bvd6k")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2107596247]
+offset_left = 256.0
+offset_top = 128.0
+offset_right = 896.0
+offset_bottom = 448.0
+color = Color(0.36078432, 0.1882353, 0.1882353, 0.60784316)
+
+[node name="BoutonFermer" type="Button" parent="." unique_id=997548489]
+offset_left = 832.0
+offset_top = 128.0
+offset_right = 896.0
+offset_bottom = 192.0
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_751io")
+text = "X"
+
+[node name="ButtonCreer" type="Button" parent="." unique_id=944565773]
+offset_left = 400.0
+offset_top = 208.0
+offset_right = 528.0
+offset_bottom = 239.0
+text = "Créer un server"
+
+[node name="Label" type="Label" parent="." unique_id=341858500]
+offset_left = 416.0
+offset_top = 272.0
+offset_right = 456.0
+offset_bottom = 295.0
+
+[node name="ButtonJoindre" type="Button" parent="." unique_id=485018445]
+offset_left = 608.0
+offset_top = 208.0
+offset_right = 759.0
+offset_bottom = 239.0
+text = "Joindre un serveur"
+
+[node name="LineEdit" type="LineEdit" parent="." unique_id=1913108280]
+offset_left = 592.0
+offset_top = 160.0
+offset_right = 704.0
+offset_bottom = 191.0
+
+[connection signal="pressed" from="ButtonCreer" to="." method="_on_button_creer_pressed"]
+[connection signal="pressed" from="ButtonJoindre" to="." method="_on_button_joindre_pressed"]

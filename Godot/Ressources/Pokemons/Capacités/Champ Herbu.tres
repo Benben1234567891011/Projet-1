@@ -6,7 +6,6 @@
 
 [sub_resource type="Resource" id="Resource_ovqrs"]
 script = ExtResource("2_cwwys")
-duree_avec_objet = 5
 metadata/_custom_type_script = "uid://dyly0gdw75x64"
 
 [resource]

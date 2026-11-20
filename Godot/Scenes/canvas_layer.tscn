@@ -9,6 +9,7 @@
 [ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://PokemonDS.ttf" id="7_okafh"]
 [ext_resource type="Texture2D" uid="uid://d0u64u50flwul" path="res://Bouton Courrier-20260607-184050-frame0.png" id="8_awx85"]
 [ext_resource type="Texture2D" uid="uid://bf8ufha0i4p6r" path="res://Bouton Son-20260607-190450-frame0.png" id="10_awx85"]
+[ext_resource type="PackedScene" uid="uid://p7nykoe6hd8u" path="res://Scenes/Interfaces/interface_connexion.tscn" id="11_bwlt8"]
 [ext_resource type="PackedScene" uid="uid://bjnic1mkibc7e" path="res://Scenes/Interfaces/Boutons/bouton_equipe.tscn" id="11_okafh"]
 
 [node name="TouchControl" type="CanvasLayer" unique_id=1290073742]
@@ -55,6 +56,12 @@ position = Vector2(128, 0)
 scale = Vector2(8, 8)
 texture_normal = ExtResource("10_awx85")
 
+[node name="Bouton_connexion" type="TouchScreenButton" parent="PanelMenu" unique_id=1628925589]
+position = Vector2(128, 128)
+scale = Vector2(8, 8)
+texture_normal = ExtResource("10_awx85")
+action = "connexion"
+
 [node name="bouton_sac" parent="PanelMenu" unique_id=1867104913 instance=ExtResource("6_rfa7q")]
 position = Vector2(256, 0)
 scale = Vector2(7.999998, 8.000001)
@@ -62,3 +69,6 @@ scale = Vector2(7.999998, 8.000001)
 [node name="bouton_equipe" parent="PanelMenu" unique_id=764343215 instance=ExtResource("11_okafh")]
 position = Vector2(0, 128)
 scale = Vector2(8.000001, 7.9999995)
+
+[node name="InterfaceConnexion" parent="." unique_id=348444280 instance=ExtResource("11_bwlt8")]
+visible = false
