@@ -90,32 +90,38 @@ gender_none = ExtResource("13_2rnqf")
 
 [node name="PanelInfosCombatJoueur" type="Panel" parent="." unique_id=89851417]
 layout_mode = 0
-scale = Vector2(0.7, 0.7)
+
+[node name="TextureSol" type="TextureRect" parent="PanelInfosCombatJoueur" unique_id=792573378]
+layout_mode = 0
+offset_left = -16.0
+offset_top = 288.0
+offset_right = 601.1428
+offset_bottom = 420.57135
+texture = ExtResource("10_x886x")
 
 [node name="FondInfosJoueur" type="TextureRect" parent="PanelInfosCombatJoueur" unique_id=790770918]
 layout_mode = 0
-offset_left = 22.857141
-offset_top = 681.1428
-offset_right = 598.8571
-offset_bottom = 913.1428
+offset_top = 400.0
+offset_right = 576.0
+offset_bottom = 632.0
 texture = ExtResource("5_h3exa")
 expand_mode = 1
 
 [node name="ExpBarre" type="TextureRect" parent="PanelInfosCombatJoueur" unique_id=82890784]
 layout_mode = 0
-offset_left = 118.85714
-offset_top = 857.1428
-offset_right = 566.8571
-offset_bottom = 873.1428
+offset_left = 80.0
+offset_top = 576.0
+offset_right = 528.0
+offset_bottom = 592.0
 texture = ExtResource("6_nonvj")
 expand_mode = 1
 
 [node name="ExpProgressBar" type="TextureProgressBar" parent="PanelInfosCombatJoueur" unique_id=1224502731]
 layout_mode = 0
-offset_left = 123.85714
-offset_top = 861.1428
-offset_right = 561.8571
-offset_bottom = 869.1428
+offset_left = 85.0
+offset_top = 580.0
+offset_right = 523.0
+offset_bottom = 588.0
 value = 100.0
 nine_patch_stretch = true
 texture_progress = ExtResource("7_66amy")
@@ -123,21 +129,19 @@ texture_progress = ExtResource("7_66amy")
 [node name="PVBarre" type="TextureRect" parent="PanelInfosCombatJoueur" unique_id=986077794]
 texture_filter = 1
 layout_mode = 0
-offset_left = 70.85714
-offset_top = 761.1428
-offset_right = 566.8571
-offset_bottom = 793.1428
+offset_left = 32.0
+offset_top = 464.0
+offset_right = 528.0
+offset_bottom = 496.0
 texture = ExtResource("8_kgedm")
 expand_mode = 1
 
 [node name="PVProgressBarJoueur" type="TextureProgressBar" parent="PanelInfosCombatJoueur" unique_id=1079426910]
 layout_mode = 0
-offset_left = 139.75714
-offset_top = 766.49286
-offset_right = 562.2572
-offset_bottom = 787.79285
-offset_transform_enabled = true
-offset_transform_position = Vector2(-0.1, 0.35)
+offset_left = 101.0
+offset_top = 469.0
+offset_right = 523.0
+offset_bottom = 491.0
 value = 50.0
 nine_patch_stretch = true
 texture_progress = ExtResource("9_kgedm")
@@ -145,10 +149,10 @@ texture_progress = ExtResource("9_kgedm")
 [node name="LabelNomPokeJoueur" type="Label" parent="PanelInfosCombatJoueur" unique_id=239430531]
 texture_filter = 1
 layout_mode = 0
-offset_left = 38.85714
-offset_top = 681.1428
-offset_right = 454.85715
-offset_bottom = 729.1428
+offset_left = 16.0
+offset_top = 416.0
+offset_right = 432.0
+offset_bottom = 464.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
 theme_override_fonts/font = ExtResource("4_kgedm")
@@ -158,10 +162,10 @@ text = "Salamaigre"
 [node name="LabelNiveauJoueur" type="Label" parent="PanelInfosCombatJoueur" unique_id=1483165856]
 texture_filter = 1
 layout_mode = 0
-offset_left = 518.8571
-offset_top = 681.1428
-offset_right = 587.8571
-offset_bottom = 729.1428
+offset_left = 480.0
+offset_top = 416.0
+offset_right = 549.0
+offset_bottom = 464.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
 theme_override_fonts/font = ExtResource("4_kgedm")
@@ -170,20 +174,20 @@ text = "100"
 
 [node name="IconeGenreJoueur" type="TextureRect" parent="PanelInfosCombatJoueur" unique_id=196364930]
 layout_mode = 0
-offset_left = 470.85715
-offset_top = 681.1428
-offset_right = 502.85715
-offset_bottom = 729.1428
+offset_left = 432.0
+offset_top = 416.0
+offset_right = 464.0
+offset_bottom = 464.0
 texture = ExtResource("8_h3exa")
 expand_mode = 1
 
 [node name="LabelPVJoueur" type="Label" parent="PanelInfosCombatJoueur" unique_id=1275671553]
 texture_filter = 1
 layout_mode = 0
-offset_left = 310.85715
-offset_top = 793.1428
-offset_right = 550.8572
-offset_bottom = 841.1428
+offset_left = 272.0
+offset_top = 512.0
+offset_right = 512.0
+offset_bottom = 560.0
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
@@ -193,34 +197,27 @@ text = "333/333"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TextureSol" type="TextureRect" parent="PanelInfosCombatJoueur" unique_id=792573378]
-layout_mode = 0
-offset_top = 548.5715
-offset_right = 617.1428
-offset_bottom = 681.1428
-texture = ExtResource("10_x886x")
-
 [node name="PokeBack" type="TextureRect" parent="PanelInfosCombatJoueur" unique_id=1956064860]
 layout_mode = 0
-offset_left = 22.857143
-offset_top = 137.14287
-offset_right = 571.4285
-offset_bottom = 685.7143
+offset_left = 16.0
+offset_top = -160.0
+offset_right = 564.5714
+offset_bottom = 388.5714
 texture = ExtResource("11_geirh")
 
 [node name="BarreEquipeJoueur" type="TextureRect" parent="PanelInfosCombatJoueur" unique_id=989362385]
 layout_mode = 0
-offset_top = 640.0
+offset_top = 368.0
 offset_right = 365.71426
-offset_bottom = 662.8572
+offset_bottom = 390.85718
 texture = ExtResource("12_ug80o")
 
 [node name="BallsEquipeJoueur" type="HBoxContainer" parent="PanelInfosCombatJoueur" unique_id=1305683304]
 layout_mode = 0
-offset_left = 22.857141
-offset_top = 617.1429
-offset_right = 342.85712
-offset_bottom = 662.8572
+offset_left = 16.0
+offset_top = 336.0
+offset_right = 335.99997
+offset_bottom = 381.7143
 offset_transform_enabled = true
 alignment = 1
 
@@ -262,33 +259,31 @@ texture = ExtResource("13_fkowi")
 
 [node name="PanelInfosCombatAdversaire" type="Panel" parent="." unique_id=1582744290]
 layout_mode = 0
-scale = Vector2(0.7, 0.7)
 
 [node name="FondInfosAdversaire" type="TextureRect" parent="PanelInfosCombatAdversaire" unique_id=411733310]
 layout_mode = 0
-offset_left = 1186.2856
-offset_top = 34.285713
-offset_right = 1618.2856
-offset_bottom = 146.2857
+offset_left = 720.0
+offset_right = 1152.0
+offset_bottom = 112.0
 texture = ExtResource("9_nonvj")
 expand_mode = 1
 
 [node name="PVBarre" type="TextureRect" parent="PanelInfosCombatAdversaire" unique_id=2883248]
 texture_filter = 1
 layout_mode = 0
-offset_left = 1202.2856
-offset_top = 66.28571
-offset_right = 1602.2856
-offset_bottom = 98.28571
+offset_left = 736.0
+offset_top = 48.0
+offset_right = 1136.0
+offset_bottom = 80.0
 texture = ExtResource("8_kgedm")
 expand_mode = 1
 
 [node name="PVProgressBarAdversaire" type="TextureProgressBar" parent="PanelInfosCombatAdversaire" unique_id=232613678]
 layout_mode = 0
-offset_left = 1257.8856
-offset_top = 71.63571
-offset_right = 1598.5857
-offset_bottom = 92.93571
+offset_left = 791.0
+offset_top = 53.0
+offset_right = 1131.7001
+offset_bottom = 75.0
 offset_transform_enabled = true
 offset_transform_position = Vector2(-0.45, 0.35)
 value = 50.0
@@ -298,10 +293,9 @@ texture_progress = ExtResource("9_kgedm")
 [node name="LabelNomPokeAdverse" type="Label" parent="PanelInfosCombatAdversaire" unique_id=127478857]
 texture_filter = 1
 layout_mode = 0
-offset_left = 1202.2856
-offset_top = 18.285711
-offset_right = 1506.2856
-offset_bottom = 66.28571
+offset_left = 736.0
+offset_right = 1040.0
+offset_bottom = 48.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
 theme_override_fonts/font = ExtResource("4_kgedm")
@@ -311,10 +305,9 @@ text = "Salamaigre"
 [node name="LabelNiveauPokeAdverse" type="Label" parent="PanelInfosCombatAdversaire" unique_id=918137066]
 texture_filter = 1
 layout_mode = 0
-offset_left = 1538.2856
-offset_top = 18.285711
-offset_right = 1607.2856
-offset_bottom = 66.28571
+offset_left = 1072.0
+offset_right = 1141.0
+offset_bottom = 48.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
 theme_override_fonts/font = ExtResource("4_kgedm")
@@ -323,26 +316,26 @@ text = "100"
 
 [node name="IconeGenrePokeAdverse" type="TextureRect" parent="PanelInfosCombatAdversaire" unique_id=531135159]
 layout_mode = 0
-offset_left = 1506.2856
-offset_top = 18.285711
-offset_right = 1538.2856
-offset_bottom = 66.28571
+offset_left = 1040.0
+offset_right = 1072.0
+offset_bottom = 48.0
 texture = ExtResource("8_h3exa")
 expand_mode = 1
 
 [node name="TextureSol" type="TextureRect" parent="PanelInfosCombatAdversaire" unique_id=1797730327]
 layout_mode = 0
-offset_left = 754.2857
-offset_top = 205.71428
-offset_right = 1355.4285
-offset_bottom = 660.5714
+offset_left = 480.0
+offset_top = 64.0
+offset_right = 1081.1428
+offset_bottom = 518.8571
 texture = ExtResource("13_p8egg")
 
 [node name="PokeFront" type="TextureRect" parent="PanelInfosCombatAdversaire" unique_id=284827513]
 layout_mode = 0
-offset_left = 777.1429
-offset_right = 1234.2859
-offset_bottom = 457.14282
+offset_left = 560.0
+offset_top = -128.0
+offset_right = 1017.0
+offset_bottom = 329.0
 texture = ExtResource("14_2ayic")
 
 [node name="BarreEquipeAdverse" type="TextureRect" parent="PanelInfosCombatAdversaire" unique_id=1149804802]
@@ -404,9 +397,9 @@ layout_mode = 0
 [node name="Attaque" type="Button" parent="Actions" unique_id=1169864620]
 texture_filter = 1
 layout_mode = 0
-offset_left = 464.0
+offset_left = 576.0
 offset_top = 416.0
-offset_right = 752.0
+offset_right = 864.0
 offset_bottom = 528.0
 icon = ExtResource("17_geirh")
 flat = true
@@ -415,9 +408,9 @@ expand_icon = true
 [node name="Sac" type="Button" parent="Actions" unique_id=1479709952]
 texture_filter = 1
 layout_mode = 0
-offset_left = 800.0
+offset_left = 864.0
 offset_top = 416.0
-offset_right = 1088.0
+offset_right = 1152.0
 offset_bottom = 528.0
 icon = ExtResource("18_p8egg")
 flat = true
@@ -426,9 +419,9 @@ expand_icon = true
 [node name="Pokemon" type="Button" parent="Actions" unique_id=281729799]
 texture_filter = 1
 layout_mode = 0
-offset_left = 464.0
+offset_left = 576.0
 offset_top = 528.0
-offset_right = 752.0
+offset_right = 864.0
 offset_bottom = 640.0
 icon = ExtResource("19_2ayic")
 flat = true
@@ -437,9 +430,9 @@ expand_icon = true
 [node name="Fuite" type="Button" parent="Actions" unique_id=1014763200]
 texture_filter = 1
 layout_mode = 0
-offset_left = 800.0
+offset_left = 864.0
 offset_top = 528.0
-offset_right = 1088.0
+offset_right = 1152.0
 offset_bottom = 640.0
 icon = ExtResource("19_ee086")
 flat = true
@@ -450,10 +443,10 @@ layout_mode = 0
 
 [node name="BoutonAttaque1" type="Button" parent="Attaques" unique_id=276952930]
 layout_mode = 0
-offset_left = 528.0
-offset_top = 496.0
-offset_right = 784.0
-offset_bottom = 563.0
+offset_left = 672.0
+offset_top = 384.0
+offset_right = 928.0
+offset_bottom = 451.0
 icon = ExtResource("22_50ha7")
 flat = true
 expand_icon = true
@@ -461,19 +454,19 @@ expand_icon = true
 [node name="BoutonAttaque2" type="Button" parent="Attaques" unique_id=1762072614]
 layout_mode = 0
 offset_left = 896.0
-offset_top = 496.0
+offset_top = 448.0
 offset_right = 1152.0
-offset_bottom = 563.0
+offset_bottom = 515.0
 icon = ExtResource("22_50ha7")
 flat = true
 expand_icon = true
 
 [node name="BoutonAttaque3" type="Button" parent="Attaques" unique_id=1390941939]
 layout_mode = 0
-offset_left = 528.0
-offset_top = 576.0
-offset_right = 784.0
-offset_bottom = 643.0
+offset_left = 672.0
+offset_top = 512.0
+offset_right = 928.0
+offset_bottom = 579.0
 icon = ExtResource("22_50ha7")
 flat = true
 expand_icon = true
@@ -490,10 +483,10 @@ expand_icon = true
 
 [node name="LabelAttaque1" type="Label" parent="Attaques" unique_id=475364830]
 layout_mode = 0
-offset_left = 544.0
-offset_top = 512.0
-offset_right = 768.0
-offset_bottom = 544.0
+offset_left = 688.0
+offset_top = 400.0
+offset_right = 912.0
+offset_bottom = 432.0
 theme_override_fonts/font = ExtResource("4_kgedm")
 theme_override_font_sizes/font_size = 35
 text = "Danse-Draco"
@@ -503,9 +496,9 @@ vertical_alignment = 1
 [node name="LabelAttaque2" type="Label" parent="Attaques" unique_id=506501326]
 layout_mode = 0
 offset_left = 912.0
-offset_top = 512.0
+offset_top = 464.0
 offset_right = 1136.0
-offset_bottom = 544.0
+offset_bottom = 496.0
 theme_override_fonts/font = ExtResource("4_kgedm")
 theme_override_font_sizes/font_size = 35
 text = "Danse-Draco"
@@ -514,10 +507,10 @@ vertical_alignment = 1
 
 [node name="LabelAttaque3" type="Label" parent="Attaques" unique_id=1320149660]
 layout_mode = 0
-offset_left = 544.0
-offset_top = 592.0
-offset_right = 768.0
-offset_bottom = 624.0
+offset_left = 688.0
+offset_top = 528.0
+offset_right = 912.0
+offset_bottom = 560.0
 theme_override_fonts/font = ExtResource("4_kgedm")
 theme_override_font_sizes/font_size = 35
 text = "Danse-Draco"
@@ -538,26 +531,26 @@ vertical_alignment = 1
 
 [node name="CadrePP1" type="TextureRect" parent="Attaques" unique_id=409663127]
 layout_mode = 0
-offset_left = 432.0
-offset_top = 496.0
-offset_right = 528.0
-offset_bottom = 560.0
+offset_left = 576.0
+offset_top = 384.0
+offset_right = 672.0
+offset_bottom = 448.0
 texture = ExtResource("23_wxw13")
 
 [node name="CadrePP2" type="TextureRect" parent="Attaques" unique_id=247519963]
 layout_mode = 0
 offset_left = 800.0
-offset_top = 496.0
+offset_top = 448.0
 offset_right = 896.0
-offset_bottom = 560.0
+offset_bottom = 512.0
 texture = ExtResource("23_wxw13")
 
 [node name="CadrePP3" type="TextureRect" parent="Attaques" unique_id=377106862]
 layout_mode = 0
-offset_left = 432.0
-offset_top = 576.0
-offset_right = 528.0
-offset_bottom = 640.0
+offset_left = 576.0
+offset_top = 512.0
+offset_right = 672.0
+offset_bottom = 576.0
 texture = ExtResource("23_wxw13")
 
 [node name="CadrePP4" type="TextureRect" parent="Attaques" unique_id=1309195492]
@@ -570,10 +563,10 @@ texture = ExtResource("23_wxw13")
 
 [node name="LabelPP1" type="Label" parent="Attaques" unique_id=966879100]
 layout_mode = 0
-offset_left = 448.0
-offset_top = 512.0
-offset_right = 512.0
-offset_bottom = 544.0
+offset_left = 592.0
+offset_top = 400.0
+offset_right = 656.0
+offset_bottom = 432.0
 theme_override_fonts/font = ExtResource("4_kgedm")
 theme_override_font_sizes/font_size = 28
 text = "30/30"
@@ -583,9 +576,9 @@ vertical_alignment = 1
 [node name="LabelPP2" type="Label" parent="Attaques" unique_id=1434536775]
 layout_mode = 0
 offset_left = 816.0
-offset_top = 512.0
+offset_top = 464.0
 offset_right = 880.0
-offset_bottom = 544.0
+offset_bottom = 496.0
 theme_override_fonts/font = ExtResource("4_kgedm")
 theme_override_font_sizes/font_size = 28
 text = "30/30"
@@ -594,10 +587,10 @@ vertical_alignment = 1
 
 [node name="LabelPP3" type="Label" parent="Attaques" unique_id=780491805]
 layout_mode = 0
-offset_left = 448.0
-offset_top = 592.0
-offset_right = 512.0
-offset_bottom = 624.0
+offset_left = 592.0
+offset_top = 528.0
+offset_right = 656.0
+offset_bottom = 560.0
 theme_override_fonts/font = ExtResource("4_kgedm")
 theme_override_font_sizes/font_size = 28
 text = "30/30"
@@ -618,10 +611,10 @@ vertical_alignment = 1
 
 [node name="BoutonRetour" type="Button" parent="Attaques" unique_id=444936278]
 layout_mode = 0
-offset_left = 432.0
-offset_top = 416.0
-offset_right = 496.0
-offset_bottom = 480.0
+offset_left = 1072.0
+offset_top = 384.0
+offset_right = 1136.0
+offset_bottom = 448.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 icon = ExtResource("31_2rnqf")
 flat = true
