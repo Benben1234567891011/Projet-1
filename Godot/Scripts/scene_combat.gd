@@ -55,6 +55,8 @@ class_name SceneCombat
 @onready var panel_barre: Panel = $PanelBarre
 @onready var texte_barre: RichTextLabel = $PanelBarre/TexteBarre
 
+@onready var interface_equipe: InterfaceEquipe = $InterfaceEquipe
+
 var joueur: Personnage = Global.personnage_actif
 var equipe_joueur = Global.equipe_objets
 var poke_joueur: PokemonInstance = Global.equipe_objets[0]
@@ -87,6 +89,7 @@ func _init() -> void:
 	instance = self
 
 func _ready() -> void:
+	interface_equipe.visible = false
 	_reset()
 	_preparer_combat_sauvage()
 	_mettre_a_jour_equipes()
@@ -94,6 +97,7 @@ func _ready() -> void:
 	mettre_a_jour_infos_adversaire()
 	attaque.pressed.connect(afficher_attaques)
 	fuite.pressed.connect(_valider_choix_fuite)
+	pokemon.pressed.connect(afficher_pokemons)
 	bouton_attaque_1.pressed.connect(func(): _valider_choix_capacite(0))
 	bouton_attaque_2.pressed.connect(func(): _valider_choix_capacite(1))
 	bouton_attaque_3.pressed.connect(func(): _valider_choix_capacite(2))
@@ -310,6 +314,9 @@ func _valider_choix_fuite():
 	action_joueur.lanceur = poke_joueur
 	action_joueur.type_action = "FUITE"
 	_executer_tour_avec_ia(action_joueur)
+
+func afficher_pokemons():
+	pass
 
 func _valider_choix_capacite(index: int):
 	if index >= poke_joueur.capacites.size(): return
