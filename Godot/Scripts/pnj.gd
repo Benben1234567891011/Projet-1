@@ -257,7 +257,7 @@ func _verifier_les_conditions(condition: ConditionEvenement) -> bool:
 # ======================================================
 # --- SYSTEME DE DETECTION & INTERACTION PAR RAYCAST ---
 # ======================================================
-		
+
 func _detecter_joueur():
 	if _coolldown_detection or etat_actuel != State.IDLE: return
 	if not peut_combattre: return
