@@ -5,6 +5,8 @@ static var instance: InterfaceEquipe
 
 @onready var bouton_fermer: Button = $BoutonFermer
 
+var peut_modif_equipe: bool = true
+
 func _ready():
 	visible = false
 	for i in range(6):

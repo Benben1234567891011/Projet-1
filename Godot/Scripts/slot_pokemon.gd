@@ -10,11 +10,18 @@ class_name SlotPokemon
 @onready var panel_resume = $PanelResume
 @onready var btn_resume = $PanelResume/BoutonResume
 @onready var btn_retour = $PanelResume/BoutonRetour
+@onready var bouton_choisir: Button = $PanelResume/BoutonChoisir
+
+signal choisi
 
 var p_index: int = -1 # [+] Sa place actuelle (0-5)
 
 func _ready():
 	panel_resume.visible = false
+	bouton_choisir.visible = false
+	if get_owner() != null and get_owner().peut_modif_equipe == false:
+		bouton_choisir.visible = false
+		bouton_choisir.pressed.connect(bouton_choisir_pressed)
 	self.pressed.connect(_on_pressed)
 	btn_resume.pressed.connect(_on_resume_pressed)
 	btn_retour.pressed.connect(_on_retour_pressed)
@@ -55,6 +62,7 @@ func actualiser(poke: PokemonInstance):
 # --- SYSTEME DE DRAG & DROP (Natif Godot) ---
 # ======================================================
 func _get_drag_data(at_position: Vector2) -> Variant:
+	if get_owner() == null or get_owner().peut_modif_equipe == false: return
 	if p_index == -1 or p_index >= Global.equipe_objets.size():
 		return null
 	var preview = TextureRect.new()
@@ -65,9 +73,11 @@ func _get_drag_data(at_position: Vector2) -> Variant:
 	return p_index
 
 func _can_drop_data(at_position: Vector2, data: Variant) -> bool:
+	if get_owner() == null or get_owner().peut_modif_equipe == false: return false
 	return typeof(data) == TYPE_INT
 
 func _drop_data(at_position: Vector2, data: Variant) -> void:
+	if get_owner() == null or get_owner().peut_modif_equipe == false: return
 	var index_depart = data
 	var index_arrivee = p_index
 	if index_depart != index_arrivee:
@@ -81,6 +91,9 @@ func _on_resume_pressed():
 		panel_resume.visible = false
 	else:
 		print("❌ Erreur : InterfaceResumePokemon introuvable dans la scène !")
+
+func bouton_choisir_pressed():
+	choisi.emit(p_index)
 
 func _on_retour_pressed():
 	panel_resume.visible = false
