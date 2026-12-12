@@ -1,0 +1,255 @@
+[gd_scene format=3 uid="uid://cj6agppowsun2"]
+
+[ext_resource type="Script" uid="uid://b8fh1f2qt30gm" path="res://Scripts/interface_inventaire.gd" id="1_fl5kn"]
+[ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://PokemonDS.ttf" id="2_wxpii"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qkjci"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iko43"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_py7f2"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a0x7e"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_taigh"]
+bg_color = Color(0.88235295, 0.17254902, 0.011764706, 1)
+
+[node name="InterfaceInventaire" type="CanvasLayer" unique_id=130228261]
+script = ExtResource("1_fl5kn")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=581991795]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.60784316)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1656465449]
+offset_right = 1056.0
+offset_bottom = 96.0
+
+[node name="BoutonObjets" type="Button" parent="HBoxContainer" unique_id=2129279322]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("2_wxpii")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_qkjci")
+
+[node name="Label" type="Label" parent="HBoxContainer/BoutonObjets" unique_id=327604812]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_wxpii")
+theme_override_styles/normal = SubResource("StyleBoxFlat_iko43")
+text = "Objets"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+
+[node name="BoutonSoins" type="Button" parent="HBoxContainer" unique_id=438671271]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("2_wxpii")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_py7f2")
+
+[node name="Label" type="Label" parent="HBoxContainer/BoutonSoins" unique_id=294503781]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_wxpii")
+text = "Soins"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+
+[node name="BoutonObjetsCombat" type="Button" parent="HBoxContainer" unique_id=590813434]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("2_wxpii")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_a0x7e")
+
+[node name="Label" type="Label" parent="HBoxContainer/BoutonObjetsCombat" unique_id=783985561]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_wxpii")
+text = "Objets de combat"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+
+[node name="BoutonObjetsRares" type="Button" parent="HBoxContainer" unique_id=363039483]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("2_wxpii")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_qkjci")
+
+[node name="Label" type="Label" parent="HBoxContainer/BoutonObjetsRares" unique_id=1909645101]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_wxpii")
+text = "Objets Rares"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+
+[node name="BoutonBalls" type="Button" parent="HBoxContainer" unique_id=1278735547]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("2_wxpii")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_qkjci")
+
+[node name="Label" type="Label" parent="HBoxContainer/BoutonBalls" unique_id=1805535715]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_wxpii")
+text = "Balls"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+
+[node name="BoutonCT&CS" type="Button" parent="HBoxContainer" unique_id=198140996]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("2_wxpii")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_qkjci")
+
+[node name="Label" type="Label" parent="HBoxContainer/BoutonCT&CS" unique_id=955617503]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_wxpii")
+text = "CT & CS"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+
+[node name="BoutonBaies" type="Button" parent="HBoxContainer" unique_id=538090638]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("2_wxpii")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_qkjci")
+
+[node name="Label" type="Label" parent="HBoxContainer/BoutonBaies" unique_id=433899254]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_wxpii")
+text = "Baies"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+
+[node name="BoutonLettres" type="Button" parent="HBoxContainer" unique_id=1703845064]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("2_wxpii")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_qkjci")
+
+[node name="Label" type="Label" parent="HBoxContainer/BoutonLettres" unique_id=1318266644]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_wxpii")
+text = "Lettres"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+
+[node name="BoutonFermer" type="Button" parent="." unique_id=999327428]
+offset_left = 1056.0
+offset_right = 1152.0
+offset_bottom = 96.0
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_taigh")
+text = "X"
+
+[node name="VSeparator" type="VSeparator" parent="." unique_id=778449255]
+offset_left = 256.0
+offset_top = 192.0
+offset_right = 896.0
+offset_bottom = 576.0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1159483004]
+offset_left = 208.0
+offset_top = 192.0
+offset_right = 576.0
+offset_bottom = 576.0
+
+[node name="ListeObjets" type="VBoxContainer" parent="ScrollContainer" unique_id=362158106]
+layout_mode = 2
+
+[node name="ZoneDescription" type="Panel" parent="." unique_id=892565031]
+offset_left = 576.0
+offset_top = 192.0
+offset_right = 912.0
+offset_bottom = 576.0
+
+[node name="LabelNom" type="Label" parent="ZoneDescription" unique_id=1739316564]
+layout_mode = 0
+offset_right = 336.0
+offset_bottom = 64.0
+theme_override_fonts/font = ExtResource("2_wxpii")
+theme_override_font_sizes/font_size = 40
+
+[node name="TextureRectIcone" type="TextureRect" parent="ZoneDescription" unique_id=465921109]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 64.0
+offset_right = 240.0
+offset_bottom = 192.0
+
+[node name="LabelQuantite" type="Label" parent="ZoneDescription" unique_id=1154966969]
+layout_mode = 0
+offset_left = 240.0
+offset_top = 144.0
+offset_right = 352.0
+offset_bottom = 192.0
+theme_override_fonts/font = ExtResource("2_wxpii")
+theme_override_font_sizes/font_size = 50
+
+[node name="RichTextLabelDescription" type="RichTextLabel" parent="ZoneDescription" unique_id=1110561095]
+layout_mode = 0
+offset_top = 192.0
+offset_right = 352.0
+offset_bottom = 384.0
+theme_override_fonts/normal_font = ExtResource("2_wxpii")
+theme_override_font_sizes/normal_font_size = 40

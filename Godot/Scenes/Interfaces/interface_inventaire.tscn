@@ -22,22 +22,25 @@ bg_color = Color(0.88235295, 0.17254902, 0.011764706, 1)
 script = ExtResource("1_qkjci")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=581991795]
-offset_left = 208.0
-offset_top = 128.0
-offset_right = 928.0
-offset_bottom = 576.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 color = Color(0, 0, 0, 0.60784316)
 
-[node name="BoutonObjets" type="Button" parent="." unique_id=260367008]
-offset_left = 208.0
-offset_top = 128.0
-offset_right = 288.0
-offset_bottom = 192.0
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=323831639]
+offset_right = 1056.0
+offset_bottom = 96.0
+
+[node name="BoutonObjets" type="Button" parent="HBoxContainer" unique_id=260367008]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("2_iko43")
 theme_override_font_sizes/font_size = 25
 theme_override_styles/normal = SubResource("StyleBoxFlat_qkjci")
 
-[node name="Label" type="Label" parent="BoutonObjets" unique_id=2041457963]
+[node name="Label" type="Label" parent="HBoxContainer/BoutonObjets" unique_id=2041457963]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -51,16 +54,14 @@ horizontal_alignment = 1
 vertical_alignment = 1
 resize_font_to_fit = true
 
-[node name="BoutonSoins" type="Button" parent="." unique_id=282988916]
-offset_left = 288.0
-offset_top = 128.0
-offset_right = 368.0
-offset_bottom = 192.0
+[node name="BoutonSoins" type="Button" parent="HBoxContainer" unique_id=282988916]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("2_iko43")
 theme_override_font_sizes/font_size = 25
 theme_override_styles/normal = SubResource("StyleBoxFlat_py7f2")
 
-[node name="Label" type="Label" parent="BoutonSoins" unique_id=729943020]
+[node name="Label" type="Label" parent="HBoxContainer/BoutonSoins" unique_id=729943020]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -73,16 +74,14 @@ horizontal_alignment = 1
 vertical_alignment = 1
 resize_font_to_fit = true
 
-[node name="BoutonObjetsCombat" type="Button" parent="." unique_id=1535755790]
-offset_left = 368.0
-offset_top = 128.0
-offset_right = 464.0
-offset_bottom = 192.0
+[node name="BoutonObjetsCombat" type="Button" parent="HBoxContainer" unique_id=1535755790]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("2_iko43")
 theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("StyleBoxFlat_a0x7e")
 
-[node name="Label" type="Label" parent="BoutonObjetsCombat" unique_id=505937846]
+[node name="Label" type="Label" parent="HBoxContainer/BoutonObjetsCombat" unique_id=505937846]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -95,16 +94,14 @@ horizontal_alignment = 1
 vertical_alignment = 1
 resize_font_to_fit = true
 
-[node name="BoutonObjetsRares" type="Button" parent="." unique_id=1084569737]
-offset_left = 464.0
-offset_top = 128.0
-offset_right = 545.0
-offset_bottom = 192.0
+[node name="BoutonObjetsRares" type="Button" parent="HBoxContainer" unique_id=1084569737]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("2_iko43")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_qkjci")
 
-[node name="Label" type="Label" parent="BoutonObjetsRares" unique_id=185376383]
+[node name="Label" type="Label" parent="HBoxContainer/BoutonObjetsRares" unique_id=185376383]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -117,16 +114,14 @@ horizontal_alignment = 1
 vertical_alignment = 1
 resize_font_to_fit = true
 
-[node name="BoutonBalls" type="Button" parent="." unique_id=419311745]
-offset_left = 544.0
-offset_top = 128.0
-offset_right = 624.0
-offset_bottom = 192.0
+[node name="BoutonBalls" type="Button" parent="HBoxContainer" unique_id=419311745]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("2_iko43")
 theme_override_font_sizes/font_size = 25
 theme_override_styles/normal = SubResource("StyleBoxFlat_qkjci")
 
-[node name="Label" type="Label" parent="BoutonBalls" unique_id=334798541]
+[node name="Label" type="Label" parent="HBoxContainer/BoutonBalls" unique_id=334798541]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -139,16 +134,14 @@ horizontal_alignment = 1
 vertical_alignment = 1
 resize_font_to_fit = true
 
-[node name="BoutonCT&CS" type="Button" parent="." unique_id=114635807]
-offset_left = 624.0
-offset_top = 128.0
-offset_right = 705.0
-offset_bottom = 192.0
+[node name="BoutonCT&CS" type="Button" parent="HBoxContainer" unique_id=114635807]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("2_iko43")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_qkjci")
 
-[node name="Label" type="Label" parent="BoutonCT&CS" unique_id=754255061]
+[node name="Label" type="Label" parent="HBoxContainer/BoutonCT&CS" unique_id=754255061]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -161,16 +154,14 @@ horizontal_alignment = 1
 vertical_alignment = 1
 resize_font_to_fit = true
 
-[node name="BoutonBaies" type="Button" parent="." unique_id=2070557941]
-offset_left = 704.0
-offset_top = 128.0
-offset_right = 784.0
-offset_bottom = 192.0
+[node name="BoutonBaies" type="Button" parent="HBoxContainer" unique_id=2070557941]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("2_iko43")
 theme_override_font_sizes/font_size = 25
 theme_override_styles/normal = SubResource("StyleBoxFlat_qkjci")
 
-[node name="Label" type="Label" parent="BoutonBaies" unique_id=1877255552]
+[node name="Label" type="Label" parent="HBoxContainer/BoutonBaies" unique_id=1877255552]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -183,16 +174,14 @@ horizontal_alignment = 1
 vertical_alignment = 1
 resize_font_to_fit = true
 
-[node name="BoutonLettres" type="Button" parent="." unique_id=254337354]
-offset_left = 784.0
-offset_top = 128.0
-offset_right = 864.0
-offset_bottom = 192.0
+[node name="BoutonLettres" type="Button" parent="HBoxContainer" unique_id=254337354]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("2_iko43")
 theme_override_font_sizes/font_size = 25
 theme_override_styles/normal = SubResource("StyleBoxFlat_qkjci")
 
-[node name="Label" type="Label" parent="BoutonLettres" unique_id=795335703]
+[node name="Label" type="Label" parent="HBoxContainer/BoutonLettres" unique_id=795335703]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -206,10 +195,9 @@ vertical_alignment = 1
 resize_font_to_fit = true
 
 [node name="BoutonFermer" type="Button" parent="." unique_id=999327428]
-offset_left = 864.0
-offset_top = 128.0
-offset_right = 928.0
-offset_bottom = 192.0
+offset_left = 1056.0
+offset_right = 1152.0
+offset_bottom = 96.0
 theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("StyleBoxFlat_taigh")
 text = "X"
