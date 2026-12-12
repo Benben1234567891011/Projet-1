@@ -240,24 +240,24 @@ func gerer_statuts():
 				if tirage == 1:
 					poke.nb_tours_statut = 0
 					poke.statut = CapaciteData.StatutMajeur.AUCUN
-					await SceneCombat.instance.afficher_message_combat(poke.nom + " " + _get_camp(poke in camp_joueur) + " n'est plus endormi !")
+					await SceneCombat.instance.afficher_message_combat(poke.nom + " " + _get_camp(poke) + " n'est plus endormi !")
 			if poke.nb_tours_statut == 3:
 				poke.nb_tours_statut = 0
 				poke.statut = CapaciteData.StatutMajeur.AUCUN
 				print(poke.nom, " n'est plus endormi !")
-				await SceneCombat.instance.afficher_message_combat(poke.nom + " " + _get_camp(poke in camp_joueur) + " n'est plus endormi !")
+				await SceneCombat.instance.afficher_message_combat(poke.nom + " " + _get_camp(poke) + " n'est plus endormi !")
 		elif poke.statut == CapaciteData.StatutMajeur.GEL:
 			poke.nb_tours_statut += 1
 			var tirage = randi_range(1, 4)
 			if tirage == 1:
 				poke.nb_tours_statut = 0
 				poke.statut = CapaciteData.StatutMajeur.AUCUN
-				await SceneCombat.instance.afficher_message_combat(poke.nom + " " + _get_camp(poke in camp_joueur) + " n'est plus gelé !")
+				await SceneCombat.instance.afficher_message_combat(poke.nom + " " + _get_camp(poke) + " n'est plus gelé !")
 			if poke.nb_tours_statut == 3:
 				poke.nb_tours_statut = 0
 				poke.statut = CapaciteData.StatutMajeur.AUCUN
 				print(poke.nom, " n'est plus gelé !")
-				await SceneCombat.instance.afficher_message_combat(poke.nom + " " + _get_camp(poke in camp_joueur) + " n'est plus gelé !")
+				await SceneCombat.instance.afficher_message_combat(poke.nom + " " + _get_camp(poke) + " n'est plus gelé !")
 		elif poke.statut == CapaciteData.StatutMajeur.BRULURE:
 			poke.pv_actuels = max(poke.pv_actuels - int(poke.stats_max["pv"] / 16), 0)
 		elif poke.statut == CapaciteData.StatutMajeur.POISON:
@@ -286,7 +286,7 @@ func gerer_terrains():
 					if soin < 1: soin = 1
 					p.pv_actuels = clampi(p.pv_actuels + int(soin), 0, p.stats_max["pv"])
 					print("🌿 Le champ herbu soigne ", p.nom, " de ", soin, " PV.")
-					await SceneCombat.instance.afficher_message_combat("🌿 Le champ herbu soigne " + p.nom + " " + _get_camp(p in camp_joueur) + " de " + str(int(soin)) + "PV.")
+					await SceneCombat.instance.afficher_message_combat("🌿 Le champ herbu soigne " + p.nom + " " + _get_camp(p) + " de " + str(int(soin)) + "PV.")
 					if p in camp_joueur:
 						await SceneCombat.instance.mettre_a_jour_pv_joueur()
 					else:
@@ -320,7 +320,8 @@ func _utiliser_objet_en_combat(lanceur: PokemonInstance, item: ItemData):
 func _gerer_switch(sortant: PokemonInstance, entrant: PokemonInstance):
 	print("🔃 ", sortant.nom, " revient ! Go ", entrant.nom, " !")
 	if SceneCombat.instance:
-		if _get_camp(entrant in camp_joueur) == "allié":
+		await SceneCombat.instance.afficher_message_combat(sortant.nom + " " + _get_camp(sortant) + " rentre sur le terrain. " + entrant.nom + ", Go !")
+		if _get_camp(entrant) == "allié":
 			SceneCombat.instance.poke_joueur = entrant
 			SceneCombat.instance.mettre_a_jour_infos_joueur()
 		else:
@@ -364,7 +365,7 @@ func _executer_attaque_complete(lanceur: PokemonInstance, cible_choisie: Pokemon
 			var attaque_touche = _calculer_si_attaque_touche(lanceur, cible, capa)
 			if not attaque_touche:
 				print("💨 Cela echoue contre ", cible.nom)
-				await SceneCombat.instance.afficher_message_combat(cible.nom + _get_camp(cible in camp_joueur) + " esquive l'attaque.")
+				await SceneCombat.instance.afficher_message_combat(cible.nom + _get_camp(cible) + " esquive l'attaque.")
 				continue
 			if cible.est_sous_abri:
 				print(cible.nom, "se protège !")
@@ -439,16 +440,17 @@ func executer_message(lanceur: PokemonInstance, cible: PokemonInstance, capacite
 		"lanceur": lanceur.nom,
 		"cible": cible.nom,
 		"capacite": capacite.nom,
-		"camp_lanceur": _get_camp(lanceur in camp_joueur),
-		"camp_cible": _get_camp(cible in camp_joueur)
+		"camp_lanceur": _get_camp(lanceur),
+		"camp_cible": _get_camp(cible)
 	}
 	var messsage_final = modele_texte.format(contexte)
 	if SceneCombat.instance:
 		await SceneCombat.instance.afficher_message_combat(messsage_final)
 
-func _get_camp(camp: bool) -> String:
+func _get_camp(poke: PokemonInstance) -> String:
+	var poke_dans_camp_joueur: bool = poke in camp_joueur
 	var camp_final: String = "adverse"
-	if camp == true:
+	if poke_dans_camp_joueur == true:
 		camp_final = "allié"
 	return camp_final
 
@@ -570,15 +572,15 @@ func _calculer_et_appliquer_degats(lanceur: PokemonInstance, cible: PokemonInsta
 	print("degats : ", degats_infliges)
 	var message_efficacite: String = ""
 	if efficacite == 0:
-		message_efficacite = "Ca n'affecte pas le " + cible.nom + " " + _get_camp(cible in camp_joueur) + " !"
+		message_efficacite = "Ca n'affecte pas le " + cible.nom + " " + _get_camp(cible) + " !"
 	if efficacite == 0.25:
-		message_efficacite = "Ce n'est variment pas très efficace sur le " + cible.nom + " " + _get_camp(cible in camp_joueur) + " !"
+		message_efficacite = "Ce n'est variment pas très efficace sur le " + cible.nom + " " + _get_camp(cible) + " !"
 	if efficacite == 0.5:
-		message_efficacite = "Ce n'est pas très efficace sur le " + cible.nom + " " + _get_camp(cible in camp_joueur) + " !"
+		message_efficacite = "Ce n'est pas très efficace sur le " + cible.nom + " " + _get_camp(cible) + " !"
 	if efficacite == 2:
-		message_efficacite = "C'est très efficace sur le " + cible.nom + " " + _get_camp(cible in camp_joueur) + " !"
+		message_efficacite = "C'est très efficace sur le " + cible.nom + " " + _get_camp(cible) + " !"
 	if efficacite == 4:
-		message_efficacite = "C'est variment très efficace sur le " + cible.nom + " " + _get_camp(cible in camp_joueur) + " !"
+		message_efficacite = "C'est variment très efficace sur le " + cible.nom + " " + _get_camp(cible) + " !"
 	if SceneCombat.instance:
 		if cible in camp_joueur:
 			await SceneCombat.instance.mettre_a_jour_pv_joueur()
@@ -591,8 +593,8 @@ func _calculer_et_appliquer_degats(lanceur: PokemonInstance, cible: PokemonInsta
 		var d_drain = clampi(lanceur.pv_actuels + floor(degats_infliges * capacite.ratio_drain), 0, lanceur.stats_max["pv"]) - lanceur.pv_actuels
 		lanceur.pv_actuels = clampi(lanceur.pv_actuels + floor(degats_infliges * capacite.ratio_drain), 0, lanceur.stats_max["pv"])
 		print("💥 Drain : +", d_drain, " PV")
-		await SceneCombat.instance.afficher_message_combat(lanceur.nom + " " + _get_camp(lanceur in camp_joueur) + " draine l'energie de " + cible.nom + " " + _get_camp(cible in camp_joueur) + ".")
-		await SceneCombat.instance.afficher_message_combat(lanceur.nom + " " + _get_camp(lanceur in camp_joueur) + " récupère " + str(d_drain) + "PV.")
+		await SceneCombat.instance.afficher_message_combat(lanceur.nom + " " + _get_camp(lanceur) + " draine l'energie de " + cible.nom + " " + _get_camp(cible) + ".")
+		await SceneCombat.instance.afficher_message_combat(lanceur.nom + " " + _get_camp(lanceur) + " récupère " + str(d_drain) + "PV.")
 		await SceneCombat.instance.mettre_a_jour_pv_joueur()
 		await SceneCombat.instance.mettre_a_jour_pv_adverses()
 	if capacite.ratio_recul > 0:
@@ -600,8 +602,8 @@ func _calculer_et_appliquer_degats(lanceur: PokemonInstance, cible: PokemonInsta
 			var d_recul = clampi(floor(degats_infliges * capacite.ratio_recul), 1, lanceur.pv_actuels)
 			lanceur.pv_actuels -= d_recul
 			print("💥 Recul : -", d_recul, " PV")
-			await SceneCombat.instance.afficher_message_combat(lanceur.nom + " " + _get_camp(lanceur in camp_joueur) + " se blesse dans son attaque.")
-			await SceneCombat.instance.afficher_message_combat(lanceur.nom + " " + _get_camp(lanceur in camp_joueur) + " prend " + str(d_recul) + "PV de dégats.")
+			await SceneCombat.instance.afficher_message_combat(lanceur.nom + " " + _get_camp(lanceur) + " se blesse dans son attaque.")
+			await SceneCombat.instance.afficher_message_combat(lanceur.nom + " " + _get_camp(lanceur) + " prend " + str(d_recul) + "PV de dégats.")
 			await SceneCombat.instance.mettre_a_jour_pv_joueur()
 			await SceneCombat.instance.mettre_a_jour_pv_adverses()
 
