@@ -95,6 +95,8 @@ func sauter(vecteur):
 	tween_arc.tween_property(anim, "position:y", -hauteur_saut, temps_saut / 2.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	tween_arc.tween_property(anim, "position:y", 6, temps_saut / 2.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	
+	SoundManager.play_me(SoundManager.jump)
+	
 	await tween.finished
 	est_en_train_de_sauter = false
 	est_en_marche = false

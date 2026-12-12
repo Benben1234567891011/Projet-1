@@ -2,6 +2,7 @@ extends Node
 
 var son_en_ecoute: bool = false
 var bump = preload("res://Audio/se/bump.wav")
+var jump = preload("res://Audio/se/jump.wav")
 var obtained_a_key_item = preload("res://Audio/me/obtained a key item!.ogg")
 
 var lecteur_bgm: AudioStreamPlayer = null
