@@ -319,6 +319,7 @@ func _utiliser_objet_en_combat(lanceur: PokemonInstance, item: ItemData):
 
 func _gerer_switch(sortant: PokemonInstance, entrant: PokemonInstance):
 	print("🔃 ", sortant.nom, " revient ! Go ", entrant.nom, " !")
+	if SceneCombat.instance:
 	sortant.est_sur_le_terrain = false
 	sortant.reset_combat()
 	entrant.est_sur_le_terrain = true

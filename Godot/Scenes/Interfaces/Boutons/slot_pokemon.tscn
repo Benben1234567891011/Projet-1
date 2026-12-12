@@ -98,16 +98,3 @@ theme_override_fonts/font = ExtResource("3_gjlf6")
 theme_override_font_sizes/font_size = 8
 theme_override_styles/normal = SubResource("StyleBoxFlat_fxn3q")
 text = "Retour"
-
-[node name="BoutonChoisir" type="Button" parent="PanelResume" unique_id=1477414677]
-visible = false
-texture_filter = 1
-layout_mode = 0
-offset_left = 80.0
-offset_top = 64.0
-offset_right = 128.0
-offset_bottom = 72.0
-theme_override_fonts/font = ExtResource("3_gjlf6")
-theme_override_font_sizes/font_size = 8
-theme_override_styles/normal = SubResource("StyleBoxFlat_fxn3q")
-text = "Choisir"
