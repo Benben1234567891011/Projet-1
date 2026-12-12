@@ -320,6 +320,12 @@ func _utiliser_objet_en_combat(lanceur: PokemonInstance, item: ItemData):
 func _gerer_switch(sortant: PokemonInstance, entrant: PokemonInstance):
 	print("🔃 ", sortant.nom, " revient ! Go ", entrant.nom, " !")
 	if SceneCombat.instance:
+		if _get_camp(entrant in camp_joueur) == "allié":
+			SceneCombat.instance.poke_joueur = entrant
+			SceneCombat.instance.mettre_a_jour_infos_joueur()
+		else:
+			SceneCombat.instance.poke_adverse = entrant
+			SceneCombat.instance.mettre_a_jour_infos_adversaire()
 	sortant.est_sur_le_terrain = false
 	sortant.reset_combat()
 	entrant.est_sur_le_terrain = true
@@ -393,9 +399,9 @@ func _executer_attaque_complete(lanceur: PokemonInstance, cible_choisie: Pokemon
 						lanceur.pv_actuels -= degats_confusion
 						continue
 			if lanceur.statut == CapaciteData.StatutMajeur.SOMMEIL:
-					print("💤 ", lanceur.nom, " dort profondément.")
-					await SceneCombat.instance.afficher_message_combat("💤 " + lanceur.nom + " dort profondément.")
-					continue
+				print("💤 ", lanceur.nom, " dort profondément.")
+				await SceneCombat.instance.afficher_message_combat("💤 " + lanceur.nom + " dort profondément.")
+				continue
 			if lanceur.statut == CapaciteData.StatutMajeur.PARALYSIE:
 				if randi() % 4 == 0:
 					print("⚡ ", lanceur.nom, " est paralysé et ne peut pas bouger !")
@@ -689,4 +695,4 @@ func _trier_les_actions(a: BattleAction, b: BattleAction) -> bool:
 	if a.type_action == "ATTAQUE" and b.type_action == "ATTAQUE":
 		if a.priorite_finale != b.priorite_finale:
 			return a.priorite_finale > b.priorite_finale
-	return a.lanceur.stats_max["vit"] > b.lanceur.stats_max["vit"] 
+	return a.lanceur.stats_max["vit"] > b.lanceur.stats_max["vit"]
