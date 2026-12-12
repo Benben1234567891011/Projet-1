@@ -33,7 +33,7 @@
 [ext_resource type="Texture2D" uid="uid://ftknjr8w5el0" path="res://Asset/Interface/Combat/attaque.png" id="22_50ha7"]
 [ext_resource type="Texture2D" uid="uid://dab7shr266pym" path="res://Asset/Interface/Combat/PPBoxVerte.tres" id="23_wxw13"]
 [ext_resource type="Texture2D" uid="uid://cbtr3gkok6ia3" path="res://Asset/Interface/left.png" id="31_2rnqf"]
-[ext_resource type="PackedScene" uid="uid://b8ddvhdfis7j4" path="res://Scenes/Interfaces/interface_equipe.tscn" id="34_4608n"]
+[ext_resource type="PackedScene" uid="uid://db0lcn2rfbu44" path="res://Scenes/Interfaces/interface_equipe_combat.tscn" id="34_4608n"]
 [ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="34_al56b"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7n5ee"]
@@ -652,6 +652,9 @@ theme_override_fonts/normal_font = ExtResource("4_kgedm")
 theme_override_font_sizes/normal_font_size = 40
 text = "Aaaaah !"
 
-[node name="InterfaceEquipe" parent="." unique_id=1474254610 instance=ExtResource("34_4608n")]
+[node name="InterfaceEquipeCombat" parent="." unique_id=1474254610 instance=ExtResource("34_4608n")]
+visible = false
 
 [node name="TransitionManager" parent="." unique_id=1149268452 instance=ExtResource("34_al56b")]
+
+[connection signal="pressed" from="Actions/Pokemon" to="." method="afficher_pokemons"]
