@@ -49,6 +49,10 @@ version_control/autoload_on_startup=true
 
 enabled=PackedStringArray("res://addons/virtual_joystick/plugin.cfg")
 
+[gui]
+
+theme/custom_font="uid://dejx4cyjqdqs3"
+
 [input]
 
 bouton_a={

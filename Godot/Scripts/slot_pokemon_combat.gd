@@ -49,7 +49,7 @@ func actualiser(poke: PokemonInstance):
 	else: barre_pv.texture_progress = load("res://Asset/Interface/Equipe/Barres de PV/barre_de_pv_rouge.tres")
 	if poke.objet_tenu != null:
 		icone_objet_tenu.texture = poke.objet_tenu.icone
-		icone_objet_tenu.size.x = 16
+		#icone_objet_tenu.size.x = 16
 
 func _on_resume_pressed():
 	if InterfaceResumePokemon.instance:

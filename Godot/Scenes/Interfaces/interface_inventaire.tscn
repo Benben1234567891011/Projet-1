@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cmltbq6hs2671"]
 
-[ext_resource type="Script" uid="uid://b8fh1f2qt30gm" path="res://Scripts/interface_inventaire.gd" id="1_qkjci"]
+[ext_resource type="Script" uid="uid://b8fh1f2qt30gm" path="res://Scripts/Interface/interface_inventaire.gd" id="1_qkjci"]
 [ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://PokemonDS.ttf" id="2_iko43"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qkjci"]
@@ -203,25 +203,23 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_taigh")
 text = "X"
 
 [node name="VSeparator" type="VSeparator" parent="." unique_id=778449255]
-offset_left = 256.0
-offset_top = 192.0
-offset_right = 896.0
-offset_bottom = 576.0
+offset_top = 96.0
+offset_right = 1152.0
+offset_bottom = 648.0
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1159483004]
-offset_left = 208.0
-offset_top = 192.0
+offset_top = 96.0
 offset_right = 576.0
-offset_bottom = 576.0
+offset_bottom = 648.0
 
 [node name="ListeObjets" type="VBoxContainer" parent="ScrollContainer" unique_id=362158106]
 layout_mode = 2
 
 [node name="ZoneDescription" type="Panel" parent="." unique_id=892565031]
 offset_left = 576.0
-offset_top = 192.0
-offset_right = 912.0
-offset_bottom = 576.0
+offset_top = 96.0
+offset_right = 1152.0
+offset_bottom = 648.0
 
 [node name="LabelNom" type="Label" parent="ZoneDescription" unique_id=1739316564]
 layout_mode = 0

@@ -13,5 +13,6 @@ poche = "Balls"
 prix_achat = 200
 prix_revente = 100
 peut_etre_tenu = false
+utilisable_en_combat = false
 utilisable_hors_combat = false
 metadata/_custom_type_script = "uid://dvjqmupi1n7n7"

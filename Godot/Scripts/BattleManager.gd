@@ -313,9 +313,11 @@ func _tenter_fuite(lanceur: PokemonInstance):
 func _utiliser_objet_en_combat(lanceur: PokemonInstance, item: ItemData):
 	if item:
 		print("🎒 Objet utilisé : ", item.nom)
-		var succes = item.utiliser(lanceur)
+		var succes = await item.utiliser(lanceur)
 		if not succes:
 			print("... mais cela n'a aucun effet ! ")
+		else:
+			Global.retirer_objet(item, 1)
 
 func _gerer_switch(sortant: PokemonInstance, entrant: PokemonInstance):
 	print("🔃 ", sortant.nom, " revient ! Go ", entrant.nom, " !")

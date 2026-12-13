@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://decq0npepr67l"]
 
-[ext_resource type="Script" uid="uid://c2danlya676kn" path="res://Scripts/interface_resume_pokemon.gd" id="1_73ulo"]
+[ext_resource type="Script" uid="uid://c2danlya676kn" path="res://Scripts/Interface/interface_resume_pokemon.gd" id="1_73ulo"]
 [ext_resource type="Texture2D" uid="uid://dlgobancg05kk" path="res://Asset/Interface/Resume/fond.png" id="1_h3xvk"]
 [ext_resource type="Texture2D" uid="uid://cmb6xft1nn5ev" path="res://Asset/Interface/Resume/memo.png" id="2_qnwnp"]
 [ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://PokemonDS.ttf" id="3_pfu6g"]

@@ -6,14 +6,15 @@ static var instance: InterfaceInventaire
 var item_row_scene = preload("res://Scenes/button_objet.tscn")
 var type_actuel_filtre: String = "Objets"
 
-@onready var bouton_objets: Button = $BoutonObjets
-@onready var bouton_soins: Button = $BoutonSoins
-@onready var bouton_objets_combat: Button = $BoutonObjetsCombat
-@onready var bouton_objets_rares: Button = $BoutonObjetsRares
-@onready var bouton_balls: Button = $BoutonBalls
-@onready var bouton_ct_cs: Button = $"BoutonCT&CS"
-@onready var bouton_baies: Button = $BoutonBaies
-@onready var bouton_lettres: Button = $BoutonLettres
+@onready var bouton_objets: Button = $HBoxContainer/BoutonObjets
+@onready var bouton_soins: Button = $HBoxContainer/BoutonSoins
+@onready var bouton_objets_combat: Button = $HBoxContainer/BoutonObjetsCombat
+@onready var bouton_objets_rares: Button = $HBoxContainer/BoutonObjetsRares
+@onready var bouton_balls: Button = $HBoxContainer/BoutonBalls
+@onready var bouton_ct_cs: Button = $HBoxContainer/"BoutonCT&CS"
+@onready var bouton_baies: Button = $HBoxContainer/BoutonBaies
+@onready var bouton_lettres: Button = $HBoxContainer/BoutonLettres
+
 @onready var bouton_fermer: Button = $BoutonFermer
 
 @onready var conteneur_liste: VBoxContainer = $ScrollContainer/ListeObjets

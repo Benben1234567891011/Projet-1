@@ -56,6 +56,7 @@ class_name SceneCombat
 @onready var texte_barre: RichTextLabel = $PanelBarre/TexteBarre
 
 @onready var interface_equipe: InterfaceEquipeCombat = $InterfaceEquipeCombat
+@onready var interface_inventaire: InterfaceInventaireCombat = $InterfaceInventaireCombat
 
 var joueur: Personnage = Global.personnage_actif
 var equipe_joueur = Global.equipe_objets
@@ -318,12 +319,23 @@ func _valider_choix_fuite():
 func afficher_pokemons():
 	interface_equipe.visible = true
 
+func afficher_sac():
+	interface_inventaire.ouvrir()
+
 func _valider_choix_pokemon(i: int):
 	interface_equipe.visible = false
 	var action_joueur = BattleManager.BattleAction.new()
 	action_joueur.lanceur = poke_joueur
 	action_joueur.type_action = "SWITCH"
 	action_joueur.ressource = equipe_joueur[i]
+	_executer_tour_avec_ia(action_joueur)
+
+func _valider_choix_objet(objet: ItemData):
+	interface_inventaire.fermer()
+	var action_joueur = BattleManager.BattleAction.new()
+	action_joueur.lanceur = poke_joueur
+	action_joueur.type_action = "OBJET"
+	action_joueur.ressource = objet
 	_executer_tour_avec_ia(action_joueur)
 
 func _valider_choix_capacite(index: int):
