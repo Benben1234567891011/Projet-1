@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dqpbvmaqr8vck"]
 
-[ext_resource type="Script" uid="uid://brtw4pjlq44d0" path="res://Scripts/interface_pc.gd" id="1_uabe7"]
+[ext_resource type="Script" uid="uid://brtw4pjlq44d0" path="res://Scripts/Interface/interface_pc.gd" id="1_uabe7"]
 [ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://PokemonDS.ttf" id="2_l87fd"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uabe7"]

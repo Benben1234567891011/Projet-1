@@ -35,6 +35,7 @@
 [ext_resource type="Texture2D" uid="uid://cbtr3gkok6ia3" path="res://Asset/Interface/left.png" id="31_2rnqf"]
 [ext_resource type="PackedScene" uid="uid://db0lcn2rfbu44" path="res://Scenes/Interfaces/interface_equipe_combat.tscn" id="34_4608n"]
 [ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="34_al56b"]
+[ext_resource type="PackedScene" uid="uid://cj6agppowsun2" path="res://Scenes/Interfaces/interface_inventaire_combat.tscn" id="35_5wf1v"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7n5ee"]
 atlas = ExtResource("3_66amy")
@@ -655,6 +656,10 @@ text = "Aaaaah !"
 [node name="InterfaceEquipeCombat" parent="." unique_id=1474254610 instance=ExtResource("34_4608n")]
 visible = false
 
+[node name="InterfaceInventaireCombat" parent="." unique_id=130228261 instance=ExtResource("35_5wf1v")]
+visible = false
+
 [node name="TransitionManager" parent="." unique_id=1149268452 instance=ExtResource("34_al56b")]
 
+[connection signal="pressed" from="Actions/Sac" to="." method="afficher_sac"]
 [connection signal="pressed" from="Actions/Pokemon" to="." method="afficher_pokemons"]

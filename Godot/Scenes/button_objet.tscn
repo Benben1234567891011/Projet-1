@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://PokemonDS.ttf" id="2_8d22f"]
 
 [node name="ButtonObjet" type="Button" unique_id=714871070]
+custom_minimum_size = Vector2(368, 64)
 offset_right = 368.0
 offset_bottom = 64.0
 script = ExtResource("1_xw7n5")
@@ -16,6 +17,7 @@ mouse_filter = 1
 theme_override_fonts/font = ExtResource("2_8d22f")
 theme_override_font_sizes/font_size = 20
 vertical_alignment = 1
+resize_font_to_fit = true
 
 [node name="TextureRectIcone" type="TextureRect" parent="." unique_id=1767009605]
 layout_mode = 0
@@ -31,3 +33,5 @@ offset_bottom = 64.0
 mouse_filter = 1
 theme_override_fonts/font = ExtResource("2_8d22f")
 theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+resize_font_to_fit = true

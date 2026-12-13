@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c8dc131sr01vt"]
 
-[ext_resource type="Script" uid="uid://b6qk52du3cfws" path="res://Scenes/Entitées/PokemonSuiveur.gd" id="1_lxva8"]
+[ext_resource type="Script" uid="uid://b6qk52du3cfws" path="res://Scripts/PokemonSuiveur.gd" id="1_lxva8"]
 
 [node name="PokemonSuiveur" type="CharacterBody2D" unique_id=26997790]
 script = ExtResource("1_lxva8")

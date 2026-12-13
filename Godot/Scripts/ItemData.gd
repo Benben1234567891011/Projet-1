@@ -38,8 +38,5 @@ func utiliser(cible: Resource) -> bool:
 	
 	var succes_global = false
 	for effet in effets:
-		if effet.appliquer_effet(cible):
-			succes_global = true
-		else:
-			succes_global = false
+		succes_global = await effet.appliquer_effet(cible)
 	return succes_global
