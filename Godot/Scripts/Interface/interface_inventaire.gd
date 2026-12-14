@@ -4,6 +4,7 @@ class_name InterfaceInventaire
 static var instance: InterfaceInventaire
 
 var item_row_scene = preload("res://Scenes/button_objet.tscn")
+var btn_util_scene = preload("res://Scenes/Interfaces/Boutons/bouton_utiliser.tscn")
 var type_actuel_filtre: String = "Objets"
 
 @onready var bouton_objets: Button = $HBoxContainer/BoutonObjets
@@ -22,6 +23,10 @@ var type_actuel_filtre: String = "Objets"
 @onready var texture_rect_icone: TextureRect = $ZoneDescription/TextureRectIcone
 @onready var rich_text_label_description: RichTextLabel = $ZoneDescription/RichTextLabelDescription
 @onready var label_quantite: Label = $ZoneDescription/LabelQuantite
+@onready var h_box_container: HBoxContainer = $ZoneDescription/HBoxContainer
+
+@onready var bouton_utiliser: Button = null
+@onready var bouton_donner: Button = null
 
 func _ready() -> void:
 	visible = false
@@ -54,6 +59,8 @@ func afficher_poches_inventaires(nom_poche: String):
 	texture_rect_icone.texture = null
 	label_quantite.text = ""
 	rich_text_label_description.text = ""
+	for enfant in h_box_container.get_children():
+		enfant.queue_free()
 	
 	if Global.personnage_actif == null: return
 	
@@ -76,3 +83,17 @@ func _on_objet_selectionne(objet: ItemData, quantite: int):
 	texture_rect_icone.texture = objet.icone
 	label_quantite.text = "x" + str(quantite)
 	rich_text_label_description.text = objet.description
+	for enfant in h_box_container.get_children():
+		enfant.queue_free()
+	if objet.utilisable_hors_combat == true:
+		var btn = btn_util_scene.instantiate()
+		btn.text = "Utiliser"
+		h_box_container.add_child(btn)
+		bouton_utiliser = btn
+		print("bouton_utiliser : ", bouton_utiliser)
+	if objet.peut_etre_tenu == true:
+		var btn = btn_util_scene.instantiate()
+		btn.text = "Donner"
+		h_box_container.add_child(btn)
+		bouton_donner = btn
+		print("bouton_donner : ", bouton_donner)
