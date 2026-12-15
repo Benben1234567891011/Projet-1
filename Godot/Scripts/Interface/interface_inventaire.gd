@@ -87,13 +87,15 @@ func _on_objet_selectionne(objet: ItemData, quantite: int):
 		enfant.queue_free()
 	if objet.utilisable_hors_combat == true:
 		var btn = btn_util_scene.instantiate()
-		btn.text = "Utiliser"
+		var label: Label = btn.get_child(0)
+		label.text = "Utiliser"
 		h_box_container.add_child(btn)
 		bouton_utiliser = btn
 		print("bouton_utiliser : ", bouton_utiliser)
 	if objet.peut_etre_tenu == true:
 		var btn = btn_util_scene.instantiate()
-		btn.text = "Donner"
+		var label: Label = btn.get_child(0)
+		label.text = "Donner"
 		h_box_container.add_child(btn)
 		bouton_donner = btn
 		print("bouton_donner : ", bouton_donner)
