@@ -77,6 +77,8 @@ var _donnees_combat_sauvage: Dictionary = {}
 var dernier_lieu_visite: String = ""
 var derniere_pos_joueur: Vector2 = Vector2.ZERO
 
+var id_poke_choisi: int = 0
+
 func _process(delta):
 	if compte_en_ligne:
 		compte_temps_de_connexion += delta

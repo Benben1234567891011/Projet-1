@@ -24,7 +24,9 @@ class_name ItemData
 @export var est_consommable: bool = true
 @export var peut_etre_tenu: bool = true
 @export var utilisable_en_combat: bool = true
+@export var utilisable_sur_cible_combat: bool = false
 @export var utilisable_hors_combat: bool = true
+@export var utilisable_sur_cible_dehors: bool = false
 
 # ======================================================
 # --- EFFETS ---
@@ -33,7 +35,7 @@ class_name ItemData
 @export var effets: Array[ActionItem]= []
 @export var capacite_enseignee: CapaciteData
 
-func utiliser(cible: Resource) -> bool:
+func utiliser(cible: PokemonInstance = null) -> bool:
 	if effets.is_empty(): return false
 	
 	var succes_global = false

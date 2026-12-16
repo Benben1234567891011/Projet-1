@@ -14,6 +14,7 @@ border_width_bottom = 3
 border_color = Color(0, 0, 0, 1)
 
 [node name="SlotPokemon" type="TextureButton" unique_id=1729976143]
+texture_filter = 1
 propagate_maximum_size = true
 offset_right = 393.0
 offset_bottom = 168.0
@@ -25,14 +26,14 @@ script = ExtResource("2_a0ner")
 
 [node name="Icone" type="TextureRect" parent="." unique_id=663387720]
 texture_filter = 1
-layout_mode = 0
+layout_mode = 1
 offset_right = 96.0
 offset_bottom = 96.0
 expand_mode = 1
 
 [node name="LabelNom" type="Label" parent="." unique_id=507526357]
 texture_filter = 1
-layout_mode = 0
+layout_mode = 1
 offset_left = 104.0
 offset_top = 30.0
 offset_right = 315.0
@@ -42,7 +43,7 @@ vertical_alignment = 1
 
 [node name="LabelNiveau" type="Label" parent="." unique_id=483552190]
 texture_filter = 1
-layout_mode = 0
+layout_mode = 1
 offset_left = 68.0
 offset_top = 100.0
 offset_right = 188.0
@@ -53,7 +54,9 @@ theme_override_font_sizes/font_size = 42
 text = "8"
 
 [node name="BarrePV" type="TextureProgressBar" parent="." unique_id=1479066162]
-layout_mode = 0
+texture_filter = 1
+propagate_maximum_size = true
+layout_mode = 1
 offset_left = 147.0
 offset_top = 81.0
 offset_right = 306.0
@@ -64,7 +67,8 @@ texture_progress = ExtResource("4_x5dfe")
 
 [node name="LabelPVChiffres" type="Label" parent="." unique_id=1104091863]
 texture_filter = 1
-layout_mode = 0
+propagate_maximum_size = true
+layout_mode = 1
 offset_left = 315.0
 offset_top = 72.0
 offset_right = 384.0
@@ -77,7 +81,7 @@ minimum_font_size = 1
 
 [node name="IconeObjetTenu" type="TextureRect" parent="." unique_id=781140012]
 texture_filter = 1
-layout_mode = 0
+layout_mode = 1
 offset_left = 330.0
 offset_top = 30.0
 offset_right = 375.0
@@ -85,7 +89,7 @@ offset_bottom = 75.0
 
 [node name="PanelResume" type="Panel" parent="." unique_id=441050188]
 self_modulate = Color(1, 1, 1, 0)
-layout_mode = 0
+layout_mode = 1
 
 [node name="BoutonResume" type="Button" parent="PanelResume" unique_id=274243919]
 texture_filter = 1

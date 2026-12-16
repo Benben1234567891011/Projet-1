@@ -13,5 +13,5 @@ enum Trigger {
 
 @export var declencheur: Trigger = Trigger.AUCUN
 
-func appliquer_effet(_cible: PokemonInstance, _contexte: Dictionary = {}) -> bool:
+func appliquer_effet(_cible: PokemonInstance = null, _contexte: Dictionary = {}) -> bool:
 	return false

@@ -91,11 +91,20 @@ func _on_objet_selectionne(objet: ItemData, quantite: int):
 		label.text = "Utiliser"
 		h_box_container.add_child(btn)
 		bouton_utiliser = btn
-		print("bouton_utiliser : ", bouton_utiliser)
+		bouton_utiliser.pressed.connect(func(): _on_utiliser_pressed(objet))
 	if objet.peut_etre_tenu == true:
 		var btn = btn_util_scene.instantiate()
 		var label: Label = btn.get_child(0)
 		label.text = "Donner"
 		h_box_container.add_child(btn)
 		bouton_donner = btn
-		print("bouton_donner : ", bouton_donner)
+		bouton_donner.pressed.connect(func(): _on_donner_pressed(objet))
+
+func _on_utiliser_pressed(obj: ItemData):
+	var cible: PokemonInstance
+	if obj.utilisable_sur_cible_dehors:
+		if SlotPokemonCombat.ins
+	obj.utiliser()
+
+func _on_donner_pressed(obj: ItemData):
+	pass

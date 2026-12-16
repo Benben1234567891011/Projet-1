@@ -13,7 +13,12 @@ class_name SlotPokemonCombat
 
 var p_index: int = -1 # [+] Sa place actuelle (0-5)
 
+signal poke_choisi
+
+static var instance: SlotPokemonCombat
+
 func _ready():
+	instance = self
 	panel_resume.visible = false
 	self.pressed.connect(_on_pressed)
 	btn_resume.pressed.connect(_on_resume_pressed)
@@ -59,11 +64,8 @@ func _on_resume_pressed():
 		print("❌ Erreur : InterfaceResumePokemon introuvable dans la scène !")
 
 func _on_bouton_choisir_pressed():
-	var scene_combat = get_tree().current_scene
-	if scene_combat is SceneCombat:
-		scene_combat._valider_choix_pokemon(p_index)
-	else:
-		print("scene actuelle n'est pas pas un SceneCombat, scene_combat : ", scene_combat.get_class())
+	Global.id_poke_choisi = p_index
+	poke_choisi.emit()
 
 func _on_retour_pressed():
 	panel_resume.visible = false
