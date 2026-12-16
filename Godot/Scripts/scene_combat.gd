@@ -330,7 +330,7 @@ func _valider_choix_pokemon(i: int):
 	action_joueur.ressource = equipe_joueur[i]
 	_executer_tour_avec_ia(action_joueur)
 
-func _valider_choix_objet(objet: ItemData):
+func _valider_choix_objet(objet: ItemData, cible: PokemonInstance = null):
 	interface_inventaire.fermer()
 	var action_joueur = BattleManager.BattleAction.new()
 	action_joueur.lanceur = poke_joueur

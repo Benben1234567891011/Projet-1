@@ -5,96 +5,107 @@
 [ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://PokemonDS.ttf" id="3_gjlf6"]
 [ext_resource type="Texture2D" uid="uid://dbf55uc6dquvu" path="res://Asset/Interface/Equipe/Barres de PV/barre_de_pv_verte.tres" id="3_tfl1k"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fxn3q"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gjlf6"]
 bg_color = Color(0.26104763, 0.476995, 0.9876389, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
 border_color = Color(0, 0, 0, 1)
 
 [node name="SlotPokemon" type="TextureButton" unique_id=1729976143]
-offset_right = 131.0
-offset_bottom = 56.0
+offset_right = 393.0
+offset_bottom = 168.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
 texture_normal = ExtResource("1_tpmnm")
+stretch_mode = 0
 script = ExtResource("2_gjlf6")
 
-[node name="Icone" type="TextureRect" parent="." unique_id=663387720]
+[node name="Icone" type="TextureRect" parent="." unique_id=735092311]
 texture_filter = 1
 layout_mode = 0
-offset_right = 32.0
-offset_bottom = 32.0
-
-[node name="LabelNom" type="Label" parent="." unique_id=507526357]
-layout_mode = 0
-offset_left = 35.0
-offset_top = 10.0
-offset_right = 125.0
-offset_bottom = 33.0
-theme_override_fonts/font = ExtResource("3_gjlf6")
-
-[node name="LabelNiveau" type="Label" parent="." unique_id=483552190]
-layout_mode = 0
-offset_left = 23.0
-offset_top = 33.0
-offset_right = 63.0
-offset_bottom = 47.0
-theme_override_colors/font_color = Color(0.61960787, 0, 0.08627451, 1)
-theme_override_fonts/font = ExtResource("3_gjlf6")
-theme_override_font_sizes/font_size = 14
-
-[node name="BarrePV" type="TextureProgressBar" parent="." unique_id=1479066162]
-layout_mode = 0
-offset_left = 49.0
-offset_top = 27.0
-offset_right = 102.0
-offset_bottom = 32.0
-value = 50.0
-texture_progress = ExtResource("3_tfl1k")
-
-[node name="LabelPVChiffres" type="Label" parent="." unique_id=1104091863]
-layout_mode = 0
-offset_left = 106.0
-offset_top = 16.0
-offset_right = 124.0
-offset_bottom = 32.0
-theme_override_fonts/font = ExtResource("3_gjlf6")
-theme_override_font_sizes/font_size = 5
-vertical_alignment = 2
-
-[node name="IconeObjetTenu" type="TextureRect" parent="." unique_id=781140012]
-texture_filter = 1
-layout_mode = 0
-offset_left = 108.0
-offset_top = 32.0
-offset_right = 124.0
-offset_bottom = 48.0
+offset_right = 96.0
+offset_bottom = 96.0
 expand_mode = 1
 
-[node name="PanelResume" type="Panel" parent="." unique_id=441050188]
+[node name="LabelNom" type="Label" parent="." unique_id=1405995324]
+texture_filter = 1
+layout_mode = 0
+offset_left = 104.0
+offset_top = 30.0
+offset_right = 315.0
+offset_bottom = 78.0
+theme_override_font_sizes/font_size = 48
+vertical_alignment = 1
+
+[node name="LabelNiveau" type="Label" parent="." unique_id=592896887]
+texture_filter = 1
+layout_mode = 0
+offset_left = 68.0
+offset_top = 100.0
+offset_right = 188.0
+offset_bottom = 142.0
+theme_override_colors/font_color = Color(0.61960787, 0, 0.08627451, 1)
+theme_override_fonts/font = ExtResource("3_gjlf6")
+theme_override_font_sizes/font_size = 42
+text = "8"
+
+[node name="BarrePV" type="TextureProgressBar" parent="." unique_id=1335436801]
+layout_mode = 0
+offset_left = 147.0
+offset_top = 81.0
+offset_right = 306.0
+offset_bottom = 93.0
+value = 50.0
+nine_patch_stretch = true
+texture_progress = ExtResource("3_tfl1k")
+
+[node name="LabelPVChiffres" type="Label" parent="." unique_id=1820704541]
+texture_filter = 1
+layout_mode = 0
+offset_left = 315.0
+offset_top = 72.0
+offset_right = 384.0
+offset_bottom = 96.0
+text = "Salamaigre"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 1
+
+[node name="IconeObjetTenu" type="TextureRect" parent="." unique_id=1655518171]
+texture_filter = 1
+layout_mode = 0
+offset_left = 330.0
+offset_top = 30.0
+offset_right = 375.0
+offset_bottom = 75.0
+
+[node name="PanelResume" type="Panel" parent="." unique_id=1855248375]
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 
-[node name="BoutonResume" type="Button" parent="PanelResume" unique_id=274243919]
+[node name="BoutonResume" type="Button" parent="PanelResume" unique_id=1407520119]
 texture_filter = 1
 layout_mode = 0
-offset_left = 80.0
-offset_top = 48.0
-offset_right = 128.0
-offset_bottom = 56.0
+offset_left = 240.0
+offset_top = 144.0
+offset_right = 384.0
+offset_bottom = 168.0
 theme_override_fonts/font = ExtResource("3_gjlf6")
-theme_override_font_sizes/font_size = 8
-theme_override_styles/normal = SubResource("StyleBoxFlat_fxn3q")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_gjlf6")
 text = "Resume"
 
-[node name="BoutonRetour" type="Button" parent="PanelResume" unique_id=1285816912]
+[node name="BoutonRetour" type="Button" parent="PanelResume" unique_id=261874913]
 texture_filter = 1
 layout_mode = 0
-offset_left = 80.0
-offset_top = 56.0
-offset_right = 128.0
-offset_bottom = 64.0
+offset_left = 240.0
+offset_top = 168.0
+offset_right = 384.0
+offset_bottom = 192.0
 theme_override_fonts/font = ExtResource("3_gjlf6")
-theme_override_font_sizes/font_size = 8
-theme_override_styles/normal = SubResource("StyleBoxFlat_fxn3q")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_gjlf6")
 text = "Retour"

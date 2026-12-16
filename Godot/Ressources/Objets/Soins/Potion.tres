@@ -14,5 +14,7 @@ poche = "Médicaments"
 prix_achat = 300
 prix_revente = 150
 peut_etre_tenu = false
+utilisable_sur_cible_combat = true
+utilisable_sur_cible_dehors = true
 effets = Array[ExtResource("1_iwufn")]([ExtResource("2_0ox7u")])
 metadata/_custom_type_script = "uid://dvjqmupi1n7n7"
