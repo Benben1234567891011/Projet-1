@@ -152,9 +152,5 @@ func _on_objet_selectionne(objet: ItemData, quantite: int):
 	label_quantite.text = "x" + str(quantite)
 	rich_text_label_description.text = objet.description
 	bouton_utiliser.visible = true
-	if InterfaceEquipeCombat.instance:
-		InterfaceEquipeCombat.instance.ouvrir()
-		await SlotPokemonCombat.instance.poke_choisi or InterfaceEquipeCombat.instance.bouton_fermer.pressed
-		
 	if SceneCombat.instance:
 		bouton_utiliser.pressed.connect(func(): SceneCombat.instance._valider_choix_objet(objet))
