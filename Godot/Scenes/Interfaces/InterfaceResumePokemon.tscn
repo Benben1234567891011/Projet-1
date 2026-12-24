@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://c2danlya676kn" path="res://Scripts/Interface/interface_resume_pokemon.gd" id="1_73ulo"]
 [ext_resource type="Texture2D" uid="uid://dlgobancg05kk" path="res://Asset/Interface/Resume/fond.png" id="1_h3xvk"]
 [ext_resource type="Texture2D" uid="uid://cmb6xft1nn5ev" path="res://Asset/Interface/Resume/memo.png" id="2_qnwnp"]
-[ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://PokemonDS.ttf" id="3_pfu6g"]
+[ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://Asset/Fonts/PokemonDS.ttf" id="3_pfu6g"]
 [ext_resource type="Texture2D" uid="uid://dcopufoqlkhsq" path="res://Asset/PokeFront/0002.png" id="3_scp4w"]
 [ext_resource type="Texture2D" uid="uid://c87an8ww83cks" path="res://Asset/Interface/Types/Plante.tres" id="4_inlo1"]
 [ext_resource type="Texture2D" uid="uid://c384cfdxjbl7k" path="res://Asset/Interface/Types/Electr.tres" id="5_hvkhe"]

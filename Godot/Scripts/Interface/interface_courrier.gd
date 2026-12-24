@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+class_name InterfaceCourrier
+
 @onready var bouton_recus = $BoutonRecus
 @onready var bouton_envoyes = $BoutonEnvoyes
 @onready var bouton_envoyer = $BoutonEnvoyer
@@ -25,7 +27,10 @@ extends CanvasLayer
 
 var onglet_actuel: String = "recus"
 
+static var instance: InterfaceCourrier
+
 func _ready():
+	instance = self
 	visible = false
 	bouton_recus.pressed.connect(func(): _changer_onglet("recus"))
 	bouton_envoyes.pressed.connect(func(): _changer_onglet("envoyes"))

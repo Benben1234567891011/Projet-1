@@ -39,6 +39,10 @@ const NOMS_BOUTONS_POCHES = {
 	"Lettres": "Lettres"
 }
 
+signal nouveau_objet_choisi
+
+signal interface_fermee
+
 func _ready() -> void:
 	visible = false
 	await _reset()
@@ -55,6 +59,7 @@ func ouvrir():
 
 func fermer():
 	visible = false
+	interface_fermee.emit()
 
 func _reset():
 	for enfant in h_box_container.get_children():
@@ -147,10 +152,21 @@ func afficher_poches_inventaires(nom_poche: String):
 
 func _on_objet_selectionne(objet: ItemData, quantite: int):
 	if visible == false: return
+	nouveau_objet_choisi.emit()
 	label_nom.text = objet.nom
 	texture_rect_icone.texture = objet.icone
 	label_quantite.text = "x" + str(quantite)
 	rich_text_label_description.text = objet.description
 	bouton_utiliser.visible = true
-	if SceneCombat.instance:
-		bouton_utiliser.pressed.connect(func(): SceneCombat.instance._valider_choix_objet(objet))
+	bouton_utiliser.pressed.connect(func(): valider_objet(objet))
+	nouveau_objet_choisi.disconnect(func(): valider_objet(objet))
+	interface_fermee.disconnect(func(): valider_objet(objet))
+
+func valider_objet(objet: ItemData):
+	if objet.utilisable_sur_cible_combat:
+		InterfaceEquipeCombat.instance.state = InterfaceEquipeCombat.instance.State.OBJET
+		InterfaceEquipeCombat.instance.ouvrir()
+		InterfaceEquipeCombat.instance.poke_choisi.connect(func(): SceneCombat.instance._valider_choix_objet(objet, Global.equipe_objets[Global.id_poke_choisi]))
+		InterfaceEquipeCombat.instance.interface_fermee.disconnect(func(): SceneCombat.instance._valider_choix_objet(objet, Global.equipe_objets[Global.id_poke_choisi]))
+	else:
+		SceneCombat.instance._valider_choix_objet(objet)

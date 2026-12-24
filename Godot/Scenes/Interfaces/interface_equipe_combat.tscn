@@ -26,29 +26,27 @@ texture = ExtResource("3_4dwbb")
 offset_left = 193.0
 offset_top = 89.0
 offset_right = 992.0
-offset_bottom = 601.0
+offset_bottom = 648.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
 columns = 2
 
-[node name="Slot0" parent="Slots" unique_id=1729976143 instance=ExtResource("4_bbqyu")]
-z_index = 2
+[node name="Slot0" parent="Slots" unique_id=945123176 instance=ExtResource("4_bbqyu")]
 layout_mode = 2
 
-[node name="Slot1" parent="Slots" unique_id=2086540443 instance=ExtResource("4_bbqyu")]
-z_index = 2
+[node name="Slot1" parent="Slots" unique_id=1143671188 instance=ExtResource("4_bbqyu")]
 layout_mode = 2
 
-[node name="Slot2" parent="Slots" unique_id=2054376473 instance=ExtResource("4_bbqyu")]
-z_index = 1
+[node name="Slot2" parent="Slots" unique_id=1459368758 instance=ExtResource("4_bbqyu")]
 layout_mode = 2
 
-[node name="Slot3" parent="Slots" unique_id=430905767 instance=ExtResource("4_bbqyu")]
-z_index = 1
+[node name="Slot3" parent="Slots" unique_id=118997094 instance=ExtResource("4_bbqyu")]
 layout_mode = 2
 
-[node name="Slot4" parent="Slots" unique_id=473882854 instance=ExtResource("4_bbqyu")]
+[node name="Slot4" parent="Slots" unique_id=183912103 instance=ExtResource("4_bbqyu")]
 layout_mode = 2
 
-[node name="Slot5" parent="Slots" unique_id=1854568163 instance=ExtResource("4_bbqyu")]
+[node name="Slot5" parent="Slots" unique_id=1427176601 instance=ExtResource("4_bbqyu")]
 layout_mode = 2
 
 [node name="BoutonFermer" type="Button" parent="." unique_id=895155767]

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://hoffda2xm6lq"]
 
 [ext_resource type="Script" uid="uid://3xt73malgio1" path="res://Scripts/Interface/interface_son.gd" id="1_jkiol"]
-[ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://PokemonDS.ttf" id="2_7ajck"]
+[ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://Asset/Fonts/PokemonDS.ttf" id="2_7ajck"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mqsep"]
 bg_color = Color(0.88235295, 0.17254902, 0.011764706, 1)

@@ -1,5 +1,9 @@
 extends CanvasLayer
 
+class_name InterfaceSon
+
+static var instance: InterfaceSon
+
 @onready var slider_sfx: HSlider = $SFXHSlider
 @onready var slider_bgm: HSlider = $BGMHSlider
 @onready var bouton_fermer: Button = $BoutonFermer
@@ -7,6 +11,7 @@ extends CanvasLayer
 @onready var label_bgm: Label = $LabelBGM
 
 func _ready():
+	instance = self
 	visible = false
 	label_sfx.text = "SFX : " + str(SoundManager.volume_actuel_sfx) + " %"
 	label_bgm.text = "BGM : " + str(SoundManager.volume_actuel_bgm) + " %"

@@ -56,7 +56,7 @@ class_name SceneCombat
 @onready var texte_barre: RichTextLabel = $PanelBarre/TexteBarre
 
 @onready var interface_equipe: InterfaceEquipeCombat = $InterfaceEquipeCombat
-@onready var interface_inventaire: InterfaceInventaireCombat = $InterfaceInventaireCombat
+@onready var interface_inventaire: InterfaceInventaire = $InterfaceInventaire
 
 var joueur: Personnage = Global.personnage_actif
 var equipe_joueur = Global.equipe_objets
@@ -317,9 +317,18 @@ func _valider_choix_fuite():
 	_executer_tour_avec_ia(action_joueur)
 
 func afficher_pokemons():
-	interface_equipe.visible = true
+	interface_equipe.ouvrir()
+	interface_equipe.state = interface_equipe.State.BATTLE
+	await InterfaceEquipeCombat.instance.poke_choisi
+	interface_equipe.visible = false
+	var action_joueur = BattleManager.BattleAction.new()
+	action_joueur.lanceur = poke_joueur
+	action_joueur.type_action = "SWITCH"
+	action_joueur.ressource = equipe_joueur[Global.id_poke_choisi]
+	_executer_tour_avec_ia(action_joueur)
 
 func afficher_sac():
+	interface_inventaire.state = interface_inventaire.State.BATTLE
 	interface_inventaire.ouvrir()
 
 func _valider_choix_pokemon(i: int):
@@ -328,14 +337,6 @@ func _valider_choix_pokemon(i: int):
 	action_joueur.lanceur = poke_joueur
 	action_joueur.type_action = "SWITCH"
 	action_joueur.ressource = equipe_joueur[i]
-	_executer_tour_avec_ia(action_joueur)
-
-func _valider_choix_objet(objet: ItemData, cible: PokemonInstance = null):
-	interface_inventaire.fermer()
-	var action_joueur = BattleManager.BattleAction.new()
-	action_joueur.lanceur = poke_joueur
-	action_joueur.type_action = "OBJET"
-	action_joueur.ressource = objet
 	_executer_tour_avec_ia(action_joueur)
 
 func _valider_choix_capacite(index: int):
@@ -351,6 +352,14 @@ func _valider_choix_capacite(index: int):
 	action_joueur.ressource = capacite_choisie
 	if not BattleManager.camp_ennemi.is_empty():
 		action_joueur.cible_principale = poke_adverse
+	_executer_tour_avec_ia(action_joueur)
+
+func _valider_choix_objet(objet: ItemData, cible: PokemonInstance = null):
+	var action_joueur = BattleManager.BattleAction.new()
+	action_joueur.lanceur = poke_joueur
+	action_joueur.type_action = "OBJET"
+	action_joueur.ressource = objet
+	action_joueur.cible_principale = cible
 	_executer_tour_avec_ia(action_joueur)
 
 func _executer_tour_avec_ia(acton_joueur: BattleManager.BattleAction):

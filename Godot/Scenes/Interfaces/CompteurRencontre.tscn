@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://c4o8p1iu4bef5"]
+
+[ext_resource type="Script" uid="uid://bpefkgiroeak6" path="res://Scripts/Interface/CompteurRencontre.gd" id="1_lcvpj"]
+[ext_resource type="PackedScene" uid="uid://b2k6c5dr1l1qm" path="res://Scenes/Interfaces/Boutons/BoutonPokeCompteur.tscn" id="2_ool4x"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lcvpj"]
+bg_color = Color(0.27450982, 0.27450982, 0.27450982, 0.76862746)
+
+[node name="CompteurRencontre" type="Control" unique_id=361943181]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_lcvpj")
+
+[node name="Label" type="Label" parent="." unique_id=1129493386]
+texture_filter = 1
+custom_maximum_size = Vector2(-1, 96)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.148
+offset_bottom = 0.09600067
+grow_horizontal = 2
+text = "Compteur de rencontre"
+vertical_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 1
+maximum_font_size = 100000
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1007145307]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.148
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 0.09600067
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_lcvpj")
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=548278644]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="BoutonPokeCompteur" parent="ScrollContainer/VBoxContainer" unique_id=1286236113 instance=ExtResource("2_ool4x")]
+custom_maximum_size = Vector2(-1, 64)
+layout_mode = 2

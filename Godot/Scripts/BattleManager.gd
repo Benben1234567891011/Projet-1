@@ -204,7 +204,7 @@ func lancer_le_tour(actions_choisies: Array[BattleAction]):
 		if etat_actuel == BattleState.END: return
 		match action.type_action:
 			"FUITE": await _tenter_fuite(action.lanceur)
-			"OBJET": await _utiliser_objet_en_combat(action.lanceur, action.ressource)
+			"OBJET": await _utiliser_objet_en_combat(action.cible_principale, action.ressource)
 			"SWITCH": await _gerer_switch(action.lanceur, action.ressource)
 			"ATTAQUE": await _executer_attaque_complete(action.lanceur, action.cible_principale, action.ressource)
 		# 3. Vérification KO après chaque attaque
@@ -224,7 +224,6 @@ func _traiter_fin_de_tour():
 		nb_tours_meteo = 0
 	await gerer_statuts()
 	await gerer_terrains()
-	await _verifier_morts_sur_le_terrain()
 
 func gerer_statuts():
 	if not SceneCombat.instance: return
@@ -310,14 +309,12 @@ func _tenter_fuite(lanceur: PokemonInstance):
 	else:
 		print("❌ Échec de la fuite !")
 
-func _utiliser_objet_en_combat(lanceur: PokemonInstance, item: ItemData):
+func _utiliser_objet_en_combat(cible: PokemonInstance, item: ItemData):
 	if item:
 		print("🎒 Objet utilisé : ", item.nom)
-		var succes = await item.utiliser(lanceur)
+		var succes = await item.utiliser(cible)
 		if not succes:
 			print("... mais cela n'a aucun effet ! ")
-		else:
-			Global.retirer_objet(item, 1)
 
 func _gerer_switch(sortant: PokemonInstance, entrant: PokemonInstance):
 	print("🔃 ", sortant.nom, " revient ! Go ", entrant.nom, " !")
@@ -671,8 +668,20 @@ func _verifier_morts_sur_le_terrain():
 		if p.pv_actuels <= 0:
 			print("💀 ", p.nom, " est K.O. !")
 			p.est_ko = true
-	if camp_joueur.all(func(p: PokemonInstance): return p.est_ko): _finir_combat("DEFAITE")
+		else:
+			p.est_ko = false
+	if SceneCombat.instance.poke_joueur.est_ko == true:
+		if camp_joueur.all(func(p: PokemonInstance): return p.est_ko):
+			_finir_combat("DEFAITE")
+		else:
+			InterfaceEquipeCombat.instance.state = InterfaceEquipeCombat.instance.State.BATTLE_KO
+			InterfaceEquipeCombat.instance.ouvrir()
+			await InterfaceEquipeCombat.instance.poke_choisi
+			print("Global.id_poke_choisi : ", Global.id_poke_choisi)
+			SceneCombat.instance.poke_joueur = SceneCombat.instance.equipe_joueur[Global.id_poke_choisi]
+			return
 	elif camp_ennemi.all(func(p: PokemonInstance): return p.est_ko): _finir_combat("VICTOIRE")
+	return
 
 func _trier_les_actions(a: BattleAction, b: BattleAction) -> bool:
 	var poids = {"FUITE": 100, "OBJET": 90, "SWITCH": 80, "ATTAQUE": 0}

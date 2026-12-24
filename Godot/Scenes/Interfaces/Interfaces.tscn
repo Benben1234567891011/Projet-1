@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cftdj5slc1eew"]
+
+[ext_resource type="PackedScene" uid="uid://b7tc2k648ws8o" path="res://Scenes/message_manager.tscn" id="1_5olwu"]
+[ext_resource type="PackedScene" uid="uid://dqpbvmaqr8vck" path="res://Scenes/Interfaces/interface_pc.tscn" id="2_7k448"]
+[ext_resource type="PackedScene" uid="uid://pc582xwmqarr" path="res://Scenes/Interfaces/interface_courrier.tscn" id="3_gb67h"]
+[ext_resource type="PackedScene" uid="uid://hoffda2xm6lq" path="res://Scenes/Interfaces/interface_son.tscn" id="4_jbafc"]
+[ext_resource type="PackedScene" uid="uid://cmltbq6hs2671" path="res://Scenes/Interfaces/interface_inventaire.tscn" id="5_ojyen"]
+[ext_resource type="PackedScene" uid="uid://cp8rc4xmu4tju" path="res://Scenes/ClavierVirtuel/saisie_clavier_virtuel.tscn" id="6_xx2es"]
+[ext_resource type="PackedScene" uid="uid://db0lcn2rfbu44" path="res://Scenes/Interfaces/interface_equipe_combat.tscn" id="7_5olwu"]
+
+[node name="Interfaces" type="CanvasLayer" unique_id=539812694]
+
+[node name="MessageManager" parent="." unique_id=825615373 instance=ExtResource("1_5olwu")]
+visible = false
+
+[node name="InterfacePC" parent="." unique_id=1613153125 instance=ExtResource("2_7k448")]
+visible = false
+
+[node name="InterfaceCourrier" parent="." unique_id=998541201 instance=ExtResource("3_gb67h")]
+visible = false
+
+[node name="InterfaceSon" parent="." unique_id=65221637 instance=ExtResource("4_jbafc")]
+visible = false
+
+[node name="InterfaceInventaire" parent="." unique_id=130228261 instance=ExtResource("5_ojyen")]
+visible = false
+
+[node name="SaisieClavierVirtuel" parent="." unique_id=377527435 instance=ExtResource("6_xx2es")]
+visible = false
+
+[node name="InterfaceEquipeCombat" parent="." unique_id=1474254610 instance=ExtResource("7_5olwu")]
+visible = false

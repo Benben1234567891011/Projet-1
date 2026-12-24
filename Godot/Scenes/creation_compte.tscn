@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://74x8gnbcv00a"]
 
 [ext_resource type="Script" uid="uid://dwfe62h2mrr74" path="res://Scripts/creation_compte.gd" id="1_3cnmr"]
-[ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://PokemonDS.ttf" id="2_ty2sb"]
+[ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://Asset/Fonts/PokemonDS.ttf" id="2_ty2sb"]
 [ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="3_7mk3b"]
 [ext_resource type="Texture2D" uid="uid://w8dn3boa53qm" path="res://Asset/Capture14.PNG" id="3_ty2sb"]
 

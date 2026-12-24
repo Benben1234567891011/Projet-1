@@ -15,6 +15,7 @@ class_name Personnage
 @export var rival_genre: String = ""
 @export var equipe: Array[Dictionary] = [] # Max 6
 @export var pc_boites: Array = [] # Tableau de 32 Tableaux (Boîtes)
+@export var compteur_de_rencontre: Dictionary = {}
 
 func to_dict() -> Dictionary:
 	return {
@@ -31,7 +32,8 @@ func to_dict() -> Dictionary:
 		"rival_nom": rival_nom,
 		"rival_genre": rival_genre,
 		"equipe": equipe,
-		"pc_boites": pc_boites
+		"pc_boites": pc_boites,
+		"compteur_de_rencontre": compteur_de_rencontre
 	}
 
 static func from_dict(d: Dictionary) -> Personnage:
@@ -68,4 +70,6 @@ static func from_dict(d: Dictionary) -> Personnage:
 			for slot in range(30):
 				boite_vide.append(null)
 			perso.pc_boites.append(boite_vide)
+	if d.has("compteur_de_rencontre") and d["compteur_de_rencontre"] is Dictionary:
+		perso.compteur_de_rencontre = d.get("compteur_de_rencontre", {})
 	return perso

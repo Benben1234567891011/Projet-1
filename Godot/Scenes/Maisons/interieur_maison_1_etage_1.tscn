@@ -17,15 +17,8 @@
 [ext_resource type="PackedScene" uid="uid://bys4vtjylsh5q" path="res://Scenes/joueur.tscn" id="8_qlakp"]
 [ext_resource type="PackedScene" uid="uid://bcy0s2fm75nxf" path="res://Scenes/canvas_layer.tscn" id="9_0abew"]
 [ext_resource type="PackedScene" uid="uid://b8odvekqqdm3u" path="res://Scenes/Entitées/PNJ/Objets/télé_1.tscn" id="9_bw1in"]
-[ext_resource type="PackedScene" uid="uid://b7tc2k648ws8o" path="res://Scenes/message_manager.tscn" id="10_ta183"]
-[ext_resource type="PackedScene" uid="uid://dqpbvmaqr8vck" path="res://Scenes/Interfaces/interface_pc.tscn" id="11_5d1i4"]
-[ext_resource type="PackedScene" uid="uid://pc582xwmqarr" path="res://Scenes/Interfaces/interface_courrier.tscn" id="12_x8tw6"]
 [ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="13_sw3vf"]
 [ext_resource type="Script" uid="uid://dlagk381i4bve" path="res://Scripts/precharge_scene.gd" id="14_aggl0"]
-[ext_resource type="PackedScene" uid="uid://hoffda2xm6lq" path="res://Scenes/Interfaces/interface_son.tscn" id="14_homer"]
-[ext_resource type="PackedScene" uid="uid://cmltbq6hs2671" path="res://Scenes/Interfaces/interface_inventaire.tscn" id="15_35q8u"]
-[ext_resource type="PackedScene" uid="uid://cp8rc4xmu4tju" path="res://Scenes/ClavierVirtuel/saisie_clavier_virtuel.tscn" id="17_xqwqe"]
-[ext_resource type="PackedScene" uid="uid://b8ddvhdfis7j4" path="res://Scenes/Interfaces/interface_equipe.tscn" id="18_d5521"]
 
 [sub_resource type="Resource" id="Resource_e85xy"]
 script = ExtResource("4_sw3vf")
@@ -2359,27 +2352,6 @@ shape = SubResource("RectangleShape2D_jxq7v")
 [node name="CollisionShape2D6" type="CollisionShape2D" parent="Collisions" unique_id=709917457]
 position = Vector2(224, 352)
 shape = SubResource("RectangleShape2D_jxq7v")
-
-[node name="MessageManager" parent="." unique_id=553667551 instance=ExtResource("10_ta183")]
-visible = false
-
-[node name="InterfacePC" parent="." unique_id=1613153125 instance=ExtResource("11_5d1i4")]
-visible = false
-
-[node name="InterfaceCourrier" parent="." unique_id=998541201 instance=ExtResource("12_x8tw6")]
-visible = false
-
-[node name="InterfaceSon" parent="." unique_id=65221637 instance=ExtResource("14_homer")]
-visible = false
-
-[node name="InterfaceInventaire" parent="." unique_id=130228261 instance=ExtResource("15_35q8u")]
-visible = false
-
-[node name="SaisieClavierVirtuel" parent="." unique_id=377527435 instance=ExtResource("17_xqwqe")]
-visible = false
-
-[node name="InterfaceEquipe" parent="." unique_id=1474254610 instance=ExtResource("18_d5521")]
-visible = false
 
 [node name="TransitionManager" parent="." unique_id=361303392 instance=ExtResource("13_sw3vf")]
 

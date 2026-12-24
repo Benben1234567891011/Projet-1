@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://deaj4jf2dhql0" path="res://Asset/Interface/pause2.png" id="3_66amy"]
 [ext_resource type="Texture2D" uid="uid://cd7kkp8wic7tp" path="res://Asset/Interface/Combat/PPBoxRouge.tres" id="3_xv4v8"]
 [ext_resource type="Texture2D" uid="uid://yjonfjk6vybh" path="res://Asset/Interface/Combat/PPBoxJaune.tres" id="4_ehy6h"]
-[ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://PokemonDS.ttf" id="4_kgedm"]
+[ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://Asset/Fonts/PokemonDS.ttf" id="4_kgedm"]
 [ext_resource type="Texture2D" uid="uid://diis3rs2ksvte" path="res://Asset/Interface/Combat/battlebar_actor.png" id="5_h3exa"]
 [ext_resource type="Texture2D" uid="uid://dadbmris2ihwg" path="res://Asset/Interface/Combat/ball_null.png" id="6_hknb0"]
 [ext_resource type="Texture2D" uid="uid://dlcx2aiji7ce" path="res://Asset/Interface/Combat/battlebar_exp.png" id="6_nonvj"]
@@ -35,7 +35,7 @@
 [ext_resource type="Texture2D" uid="uid://cbtr3gkok6ia3" path="res://Asset/Interface/left.png" id="31_2rnqf"]
 [ext_resource type="PackedScene" uid="uid://db0lcn2rfbu44" path="res://Scenes/Interfaces/interface_equipe_combat.tscn" id="34_4608n"]
 [ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="34_al56b"]
-[ext_resource type="PackedScene" uid="uid://cj6agppowsun2" path="res://Scenes/Interfaces/interface_inventaire_combat.tscn" id="35_5wf1v"]
+[ext_resource type="PackedScene" uid="uid://cmltbq6hs2671" path="res://Scenes/Interfaces/interface_inventaire.tscn" id="35_5wf1v"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7n5ee"]
 atlas = ExtResource("3_66amy")
@@ -656,7 +656,7 @@ text = "Aaaaah !"
 [node name="InterfaceEquipeCombat" parent="." unique_id=1474254610 instance=ExtResource("34_4608n")]
 visible = false
 
-[node name="InterfaceInventaireCombat" parent="." unique_id=130228261 instance=ExtResource("35_5wf1v")]
+[node name="InterfaceInventaire" parent="." unique_id=130228261 instance=ExtResource("35_5wf1v")]
 visible = false
 
 [node name="TransitionManager" parent="." unique_id=1149268452 instance=ExtResource("34_al56b")]

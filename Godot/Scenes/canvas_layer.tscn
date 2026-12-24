@@ -6,11 +6,19 @@
 [ext_resource type="PackedScene" uid="uid://d21mi8hq0pimy" path="res://Scenes/bouton_b.tscn" id="3_0qrqu"]
 [ext_resource type="PackedScene" uid="uid://c5e4ilpuqui2s" path="res://Scenes/bouton_menu.tscn" id="5_rfa7q"]
 [ext_resource type="PackedScene" uid="uid://bx56x4qxi2tsm" path="res://Scenes/bouton_sac.tscn" id="6_rfa7q"]
-[ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://PokemonDS.ttf" id="7_okafh"]
+[ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://Asset/Fonts/PokemonDS.ttf" id="7_okafh"]
+[ext_resource type="PackedScene" uid="uid://c4o8p1iu4bef5" path="res://Scenes/Interfaces/CompteurRencontre.tscn" id="8_38cwf"]
 [ext_resource type="Texture2D" uid="uid://d0u64u50flwul" path="res://Bouton Courrier-20260607-184050-frame0.png" id="8_awx85"]
 [ext_resource type="Texture2D" uid="uid://bf8ufha0i4p6r" path="res://Bouton Son-20260607-190450-frame0.png" id="10_awx85"]
 [ext_resource type="PackedScene" uid="uid://p7nykoe6hd8u" path="res://Scenes/Interfaces/interface_connexion.tscn" id="11_bwlt8"]
 [ext_resource type="PackedScene" uid="uid://bjnic1mkibc7e" path="res://Scenes/Interfaces/Boutons/bouton_equipe.tscn" id="11_okafh"]
+[ext_resource type="PackedScene" uid="uid://b7tc2k648ws8o" path="res://Scenes/message_manager.tscn" id="12_lkw6s"]
+[ext_resource type="PackedScene" uid="uid://dqpbvmaqr8vck" path="res://Scenes/Interfaces/interface_pc.tscn" id="13_38cwf"]
+[ext_resource type="PackedScene" uid="uid://pc582xwmqarr" path="res://Scenes/Interfaces/interface_courrier.tscn" id="14_7okog"]
+[ext_resource type="PackedScene" uid="uid://hoffda2xm6lq" path="res://Scenes/Interfaces/interface_son.tscn" id="15_283mw"]
+[ext_resource type="PackedScene" uid="uid://cmltbq6hs2671" path="res://Scenes/Interfaces/interface_inventaire.tscn" id="16_pbjlg"]
+[ext_resource type="PackedScene" uid="uid://cp8rc4xmu4tju" path="res://Scenes/ClavierVirtuel/saisie_clavier_virtuel.tscn" id="17_u3mci"]
+[ext_resource type="PackedScene" uid="uid://db0lcn2rfbu44" path="res://Scenes/Interfaces/interface_equipe_combat.tscn" id="18_o0r35"]
 
 [node name="TouchControl" type="CanvasLayer" unique_id=1290073742]
 script = ExtResource("1_o6y36")
@@ -39,6 +47,16 @@ theme_override_fonts/font = ExtResource("7_okafh")
 theme_override_font_sizes/font_size = 30
 vertical_alignment = 1
 
+[node name="CompteurRencontre" parent="." unique_id=361943181 instance=ExtResource("8_38cwf")]
+propagate_maximum_size = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_bottom = 0.0
+offset_left = -320.0
+offset_bottom = 224.0
+grow_horizontal = 0
+grow_vertical = 1
+
 [node name="PanelMenu" type="Panel" parent="." unique_id=294160336]
 offset_left = 384.0
 offset_top = 192.0
@@ -50,6 +68,7 @@ mouse_filter = 2
 texture_filter = 1
 scale = Vector2(8, 8)
 texture_normal = ExtResource("8_awx85")
+action = "bouton_courrier"
 
 [node name="Bouton_son" type="TouchScreenButton" parent="PanelMenu" unique_id=347051951]
 position = Vector2(128, 0)
@@ -71,4 +90,25 @@ position = Vector2(0, 128)
 scale = Vector2(8.000001, 7.9999995)
 
 [node name="InterfaceConnexion" parent="." unique_id=348444280 instance=ExtResource("11_bwlt8")]
+visible = false
+
+[node name="MessageManager" parent="." unique_id=825615373 instance=ExtResource("12_lkw6s")]
+visible = false
+
+[node name="InterfacePC" parent="." unique_id=1613153125 instance=ExtResource("13_38cwf")]
+visible = false
+
+[node name="InterfaceCourrier" parent="." unique_id=998541201 instance=ExtResource("14_7okog")]
+visible = false
+
+[node name="InterfaceSon" parent="." unique_id=65221637 instance=ExtResource("15_283mw")]
+visible = false
+
+[node name="InterfaceInventaire" parent="." unique_id=130228261 instance=ExtResource("16_pbjlg")]
+visible = false
+
+[node name="SaisieClavierVirtuel" parent="." unique_id=377527435 instance=ExtResource("17_u3mci")]
+visible = false
+
+[node name="InterfaceEquipeCombat" parent="." unique_id=1474254610 instance=ExtResource("18_o0r35")]
 visible = false

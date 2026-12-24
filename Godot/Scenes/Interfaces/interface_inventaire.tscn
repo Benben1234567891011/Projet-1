@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cmltbq6hs2671"]
 
 [ext_resource type="Script" uid="uid://b8fh1f2qt30gm" path="res://Scripts/Interface/interface_inventaire.gd" id="1_qkjci"]
-[ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://PokemonDS.ttf" id="2_iko43"]
+[ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://Asset/Fonts/PokemonDS.ttf" id="2_iko43"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qkjci"]
 bg_color = Color(0, 0, 0, 1)
@@ -253,7 +253,7 @@ offset_bottom = 448.0
 theme_override_fonts/normal_font = ExtResource("2_iko43")
 theme_override_font_sizes/normal_font_size = 40
 
-[node name="HBoxContainer" type="HBoxContainer" parent="ZoneDescription" unique_id=985033737]
+[node name="HBoxContainerDescription" type="HBoxContainer" parent="ZoneDescription" unique_id=985033737]
 layout_mode = 0
 offset_top = 448.0
 offset_right = 576.0

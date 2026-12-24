@@ -123,7 +123,7 @@ func set_etat(cle: String, valeur):
 # ======================================================
 func ajouter_objet(resource_objet: ItemData, quantite: int = 1):
 	if not personnage_actif: return
-	var id_objet = resource_objet.nom.to_lower().strip_edges()
+	var id_objet = resource_objet.resource_path
 	if personnage_actif.inventaire.has(id_objet):
 		personnage_actif.inventaire[id_objet] += quantite
 	else:
@@ -131,17 +131,32 @@ func ajouter_objet(resource_objet: ItemData, quantite: int = 1):
 	print("🎒 Inventaire : Ajout de ", quantite, "x ", id_objet)
 	objet_recupere.emit(id_objet)
 	SaveManager.sauvegarder()
+	if InterfaceInventaire.instance:
+		InterfaceInventaire.instance.afficher_poches_inventaires(InterfaceInventaire.instance.type_actuel_filtre)
+		InterfaceInventaire.instance._on_objet_selectionne(resource_objet, get_quantite_objet(resource_objet))
+	if InterfaceInventaireCombat.instance:
+		InterfaceInventaireCombat.instance.afficher_poches_inventaires(InterfaceInventaireCombat.instance.type_actuel_filtre)
+		InterfaceInventaireCombat.instance._on_objet_selectionne(resource_objet, get_quantite_objet(resource_objet))
 
-func retirer_objet(resource_objet: ItemData, quantite: int) -> bool:
+func retirer_objet(resource_objet: ItemData, quantite: int = 1) -> bool:
 	if not personnage_actif: return false
-	var id_objet = resource_objet.nom.to_lower().strip_edges()
+	var id_objet = resource_objet.resource_path
+	print("id objet : ", id_objet)
+	print("iventaire : ", personnage_actif.inventaire)
 	if personnage_actif.inventaire.has(id_objet):
+		print("a id objet")
 		if personnage_actif.inventaire[id_objet] >= quantite:
 			personnage_actif.inventaire[id_objet] -= quantite
 			if personnage_actif.inventaire[id_objet] <= 0:
 				personnage_actif.inventaire.erase(id_objet)
 			print("🎒 Inventaire : Retrait de ", quantite, "x ", id_objet)
 			SaveManager.sauvegarder()
+			if InterfaceInventaire.instance:
+				InterfaceInventaire.instance.afficher_poches_inventaires(InterfaceInventaire.instance.type_actuel_filtre)
+				InterfaceInventaire.instance._on_objet_selectionne(resource_objet, get_quantite_objet(resource_objet))
+			if InterfaceInventaireCombat.instance:
+				InterfaceInventaireCombat.instance.afficher_poches_inventaires(InterfaceInventaireCombat.instance.type_actuel_filtre)
+				InterfaceInventaireCombat.instance._on_objet_selectionne(resource_objet, get_quantite_objet(resource_objet))
 			return true
 		else:
 			print("⚠️ Inventaire : Pas assez d'objets pour en retirer ", quantite)
@@ -150,7 +165,7 @@ func retirer_objet(resource_objet: ItemData, quantite: int) -> bool:
 
 func get_quantite_objet(resource_objet: ItemData) -> int:
 	if not personnage_actif: return false
-	var id_objet = resource_objet.nom.to_lower().strip_edges()
+	var id_objet = resource_objet.resource_path
 	if personnage_actif.inventaire.has(id_objet):
 		return personnage_actif.inventaire[id_objet]
 	return 0

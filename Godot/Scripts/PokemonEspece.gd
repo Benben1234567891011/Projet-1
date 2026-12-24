@@ -105,6 +105,7 @@ func get_stat_base(nom_stat: String) -> int:
 @export var sprite_frames_map_normal: SpriteFrames
 @export var sprite_frames_map_shiny: SpriteFrames
 
+## genre: 1 = male, 2 = femelle, renvoie l'icone du poke
 func get_icone(genre: int, est_shiny: bool) -> Texture2D:
 	var icone_finale: Texture2D = icone_male
 	if est_shiny:

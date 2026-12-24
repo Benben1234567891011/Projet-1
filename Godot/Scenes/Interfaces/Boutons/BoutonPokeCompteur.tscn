@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://b2k6c5dr1l1qm"]
+
+[ext_resource type="Texture2D" uid="uid://bbwatgs446hb1" path="res://Asset/PokeIcone/Femelle/0001_Icone_Femelle.tres" id="1_7gph1"]
+[ext_resource type="Script" uid="uid://bblxgky4344co" path="res://Scripts/Interface/BoutonPokeCompteur.gd" id="1_alj7u"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lcvpj"]
+bg_color = Color(0.4313402, 0.43134028, 0.43134007, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[node name="BoutonPokeCompteur" type="Button" unique_id=1286236113]
+custom_maximum_size = Vector2(-1, 64)
+offset_right = 1152.0
+offset_bottom = 128.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_lcvpj")
+script = ExtResource("1_alj7u")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1475088352]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.11100001
+anchor_bottom = 1.0
+offset_right = 0.12799072
+texture = ExtResource("1_7gph1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="." unique_id=1293655683]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.11100001
+anchor_right = 0.66700006
+anchor_bottom = 1.0
+offset_left = 0.12799072
+offset_right = -0.3840332
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Slalameche"
+vertical_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 1
+maximum_font_size = 10000
+
+[node name="Label2" type="Label" parent="." unique_id=1961465892]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.66700006
+anchor_right = 0.97200006
+anchor_bottom = 1.0
+offset_left = -0.3840332
+offset_right = 0.25598145
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Slalameche"
+vertical_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 1
+maximum_font_size = 10000

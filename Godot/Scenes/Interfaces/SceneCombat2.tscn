@@ -17,7 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://dlcx2aiji7ce" path="res://Asset/Interface/Combat/battlebar_exp.png" id="15_48gcm"]
 [ext_resource type="Texture2D" uid="uid://cl311ysvj10ps" path="res://Asset/Interface/Combat/bar_exp_bleue.tres" id="16_7g47k"]
 [ext_resource type="Texture2D" uid="uid://yukulgfu756b" path="res://Asset/Interface/Combat/battlebar_fr.png" id="17_qsy1m"]
-[ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://PokemonDS.ttf" id="18_6d143"]
+[ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://Asset/Fonts/PokemonDS.ttf" id="18_6d143"]
 [ext_resource type="Texture2D" uid="uid://c7r1tpvibfmeo" path="res://Asset/Interface/battlebacks/ground_grass_back.png" id="19_sh6iv"]
 [ext_resource type="Texture2D" uid="uid://bmvitv5vte2y" path="res://Asset/PokeBack/0002.png" id="20_c4nsn"]
 [ext_resource type="Texture2D" uid="uid://ussyfxxuift1" path="res://Asset/Interface/Combat/ball_win_actor.png" id="21_lvgwx"]

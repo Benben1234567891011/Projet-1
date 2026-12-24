@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dsjpldi5u1hc6" path="res://Scripts/MessageManager.gd" id="1_addth"]
 [ext_resource type="Texture2D" uid="uid://3o3p5tcvkk2o" path="res://message_box.png" id="1_de0kn"]
-[ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://PokemonDS.ttf" id="3_tolam"]
+[ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://Asset/Fonts/PokemonDS.ttf" id="3_tolam"]
 
 [node name="MessageManager" type="CanvasLayer" unique_id=825615373]
 script = ExtResource("1_addth")

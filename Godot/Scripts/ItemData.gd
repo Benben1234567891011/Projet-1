@@ -37,8 +37,10 @@ class_name ItemData
 
 func utiliser(cible: PokemonInstance = null) -> bool:
 	if effets.is_empty(): return false
-	
 	var succes_global = false
 	for effet in effets:
 		succes_global = await effet.appliquer_effet(cible)
+	print("succes_global : ", succes_global)
+	if succes_global == true:
+		Global.retirer_objet(self, 1)
 	return succes_global

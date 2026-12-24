@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bgps8v6ourfud" path="res://Asset/Interface/Equipe/SlotPokemon1.tres" id="1_tpmnm"]
 [ext_resource type="Script" uid="uid://by4yss5mxyuxf" path="res://Scripts/slot_pokemon.gd" id="2_gjlf6"]
-[ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://PokemonDS.ttf" id="3_gjlf6"]
+[ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://Asset/Fonts/PokemonDS.ttf" id="3_gjlf6"]
 [ext_resource type="Texture2D" uid="uid://dbf55uc6dquvu" path="res://Asset/Interface/Equipe/Barres de PV/barre_de_pv_verte.tres" id="3_tfl1k"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gjlf6"]

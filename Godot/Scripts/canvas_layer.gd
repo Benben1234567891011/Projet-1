@@ -11,8 +11,6 @@ func _ready() -> void:
 	panel_menu.visible = false
 	bouton_sac.visible = false
 	bouton_menu_sac.visible = false
-	bouton_courrier.pressed.connect(_on_ouvrir_courrier)
-	bouton_son.pressed.connect(_on_ouvrir_son)
 
 func _process(delta: float) -> void:
 	if Global.personnage_actif and Global.personnage_actif.etat_jeu.has("mere_a_donne_sac"):
@@ -37,32 +35,30 @@ func _input(event):
 			panel_menu.visible = false
 	if event.is_action_pressed("bouton_sac"):
 		if InterfaceInventaire.instance.visible != true:
+			tout_fermer()
+			InterfaceInventaire.instance.state = InterfaceInventaire.instance.State.OVERWORLD
 			InterfaceInventaire.instance.ouvrir()
 		else:
 			InterfaceInventaire.instance.fermer()
 	if event.is_action_pressed("bouton_equipe"):
-		if InterfaceEquipe.instance.visible != true:
-			InterfaceEquipe.instance.ouvrir()
+		if InterfaceEquipeCombat.instance.visible != true:
+			tout_fermer()
+			InterfaceEquipeCombat.instance.ouvrir()
+			InterfaceEquipeCombat.instance.state = InterfaceEquipeCombat.instance.State.OVERWORLD
 		else:
-			InterfaceEquipe.instance.fermer()
-
-func _on_ouvrir_courrier():
-	if not panel_menu.visible: return
-	panel_menu.visible = false
-	var interface_courrier = get_tree().root.find_child("InterfaceCourrier", true, false)
-	if interface_courrier:
-		interface_courrier.ouvrir()
-	else:
-		print("Erreur : InterfaceCourrier introuvable ! Vérifie le nom du nœud.")
-
-func _on_ouvrir_son():
-	if not panel_menu.visible: return
-	panel_menu.visible = false
-	var interface_son = get_tree().root.find_child("InterfaceSon", true, false)
-	if interface_son:
-		interface_son.ouvrir()
-	else:
-		print("Erreur : InterfaceSon introuvable ! Vérifie le nom du nœud.")
+			InterfaceEquipeCombat.instance.fermer()
+	if event.is_action_pressed("bouton_courrier"):
+		if InterfaceCourrier.instance.visible != true:
+			tout_fermer()
+			InterfaceCourrier.instance.ouvrir()
+		else:
+			InterfaceCourrier.instance.fermer()
+	if event.is_action_pressed("bouton_son"):
+		if InterfaceSon.instance.visible != true:
+			tout_fermer()
+			InterfaceSon.instance.ouvrir()
+		else:
+			InterfaceSon.instance.fermer()
 
 func _mettre_a_jour_argent():
 	if not Global.personnage_actif: return
@@ -71,3 +67,11 @@ func _mettre_a_jour_argent():
 		label_argent.text = str(montant_actuel) + " ₽"
 	else:
 		label_argent.text = "0 ₽"
+
+func tout_fermer():
+	InterfaceConnexion.instance.fermer()
+	InterfaceEquipeCombat.instance.fermer()
+	InterfaceInventaire.instance.fermer()
+	InterfaceCourrier.instance.fermer()
+	InterfaceSon.instance.fermer()
+	panel_menu.visible = false

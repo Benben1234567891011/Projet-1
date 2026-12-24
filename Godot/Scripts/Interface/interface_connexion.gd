@@ -1,17 +1,21 @@
 extends CanvasLayer
 
+class_name InterfaceConnexion
+
 @onready var label: Label = $Label
 @onready var line_edit: LineEdit = $LineEdit
 
+static var instance: InterfaceConnexion
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	instance = self
 	multiplayer.connected_to_server.connect(on_connected)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func fermer():
+	visible = false
 
 func on_connected():
 	print("connecte")

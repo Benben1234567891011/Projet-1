@@ -2,27 +2,27 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://cvh0raoov4slx"
-path="res://.godot/imported/pokemon-emerald.ttf-4e27e8208cd0edcdb0a27d51cac8fbb1.fontdata"
+uid="uid://dejx4cyjqdqs3"
+path="res://.godot/imported/PokemonDS.ttf-3d35529bf6c4493dc822f2e4a359a942.fontdata"
 
 [deps]
 
-source_file="res://pokemon-emerald.ttf"
-dest_files=["res://.godot/imported/pokemon-emerald.ttf-4e27e8208cd0edcdb0a27d51cac8fbb1.fontdata"]
+source_file="res://Asset/Fonts/PokemonDS.ttf"
+dest_files=["res://.godot/imported/PokemonDS.ttf-3d35529bf6c4493dc822f2e4a359a942.fontdata"]
 
 [params]
 
 Rendering=null
-antialiasing=0
+antialiasing=1
 generate_mipmaps=false
 disable_embedded_bitmaps=true
-multichannel_signed_distance_field=true
+multichannel_signed_distance_field=false
 msdf_pixel_range=8
-msdf_size=250
+msdf_size=48
 allow_system_fallback=true
 force_autohinter=false
 modulate_color_glyphs=false
-hinting=0
+hinting=1
 subpixel_positioning=4
 keep_rounding_remainders=true
 oversampling=0.0

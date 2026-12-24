@@ -149,6 +149,7 @@ func declencher_combat_sauvage(espece: PokemonEspece, niveau: int):
 	OS.set_environment("POS_JOUEUR_X", str(Joueur.global_position.x))
 	OS.set_environment("POS_JOUEUR_Y", str(Joueur.global_position.y))
 	OS.set_environment("DIRECTION_ARRIVEE", _calculer_direction_string(derniere_direction))
+	await CompteurRencontre.instance.actualiser(espece)
 	get_tree().change_scene_to_file("res://Scenes/Interfaces/SceneCombat.tscn")
 
 func _on_collision_maj(est_bloque):

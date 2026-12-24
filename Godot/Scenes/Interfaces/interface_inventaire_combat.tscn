@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cj6agppowsun2"]
 
 [ext_resource type="Script" uid="uid://c8vnphk72fv30" path="res://Scripts/Interface/interface_inventaire_combat.gd" id="1_fl5kn"]
-[ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://PokemonDS.ttf" id="2_wxpii"]
+[ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://Asset/Fonts/PokemonDS.ttf" id="2_wxpii"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_taigh"]
 bg_color = Color(0.88235295, 0.17254902, 0.011764706, 1)
