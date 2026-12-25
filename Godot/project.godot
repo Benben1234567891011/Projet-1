@@ -33,6 +33,7 @@ SoundManager="*uid://cfm3f77l3tvq0"
 ItemDatabase="*uid://dgobh8iiuw6pg"
 CinematiqueManager="*uid://dakgjxahqvgm2"
 BattleManager="*uid://b1ivcvbsennfl"
+TransitionManager="*uid://d25exablpvauc"
 
 [display]
 

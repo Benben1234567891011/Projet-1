@@ -4,5 +4,5 @@ class_name EffetConsommationCharge
 func _init() -> void:
 	self.declencheur = Trigger.AUCUN
 
-func appliquer_effet(_cible: PokemonInstance, _contexte: Dictionary = {}) -> bool:
+func appliquer_effet(_cible: PokemonInstance = null, _contexte: Dictionary = {}) -> bool:
 	return true

@@ -10,7 +10,6 @@
 [ext_resource type="PackedScene" uid="uid://bcy0s2fm75nxf" path="res://Scenes/canvas_layer.tscn" id="6_1xx6g"]
 [ext_resource type="PackedScene" uid="uid://kqxfoo7fc681" path="res://Scenes/Entitées/PNJ/Objets/pc_1.tscn" id="6_wf7f6"]
 [ext_resource type="PackedScene" uid="uid://uvbyfa1jtt5l" path="res://Scenes/Entitées/PNJ/Objets/blibliothèque1.tscn" id="7_1xx6g"]
-[ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="10_dovw2"]
 [ext_resource type="Script" uid="uid://dlagk381i4bve" path="res://Scripts/precharge_scene.gd" id="11_eg6ui"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wb38y"]
@@ -14347,8 +14346,6 @@ shape = SubResource("RectangleShape2D_8jtnb")
 [node name="CollisionShape2D11" type="CollisionShape2D" parent="Collisions" unique_id=1052750599]
 position = Vector2(640, 320)
 shape = SubResource("RectangleShape2D_8jtnb")
-
-[node name="TransitionManager" parent="." unique_id=1750414866 instance=ExtResource("10_dovw2")]
 
 [node name="PrechargeScene" type="Node" parent="." unique_id=544715084]
 script = ExtResource("11_eg6ui")

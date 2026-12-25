@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://dvgpmm6b5074i"]
+
+[ext_resource type="Texture2D" uid="uid://it6fj4o20men" path="res://Asset/Interface/Pokedex/buttons.png" id="1_elhxt"]
+
+[resource]
+atlas = ExtResource("1_elhxt")
+region = Rect2(0, 20, 74, 19)

@@ -12,7 +12,6 @@
 [ext_resource type="PackedScene" uid="uid://kqxfoo7fc681" path="res://Scenes/Entitées/PNJ/Objets/pc_1.tscn" id="8_1uryu"]
 [ext_resource type="PackedScene" uid="uid://bcy0s2fm75nxf" path="res://Scenes/canvas_layer.tscn" id="8_52r81"]
 [ext_resource type="PackedScene" uid="uid://b8odvekqqdm3u" path="res://Scenes/Entitées/PNJ/Objets/télé_1.tscn" id="9_26dnk"]
-[ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="12_qhv3c"]
 [ext_resource type="Script" uid="uid://dlagk381i4bve" path="res://Scripts/precharge_scene.gd" id="13_6hs6i"]
 [ext_resource type="PackedScene" uid="uid://cfedfjbcotlrj" path="res://Scenes/Entitées/PNJ/pnj_rival.tscn" id="20_52r81"]
 
@@ -1514,9 +1513,6 @@ shape = SubResource("RectangleShape2D_jxq7v")
 [node name="CollisionShape2D6" type="CollisionShape2D" parent="Collisions" unique_id=1601322079]
 position = Vector2(224, 336)
 shape = SubResource("RectangleShape2D_jxq7v")
-
-[node name="TransitionManager" parent="." unique_id=1267449581 instance=ExtResource("12_qhv3c")]
-visible = false
 
 [node name="PrechargeScene" type="Node" parent="." unique_id=216768816]
 script = ExtResource("13_6hs6i")

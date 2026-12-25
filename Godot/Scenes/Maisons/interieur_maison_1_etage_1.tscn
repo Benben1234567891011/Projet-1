@@ -17,7 +17,6 @@
 [ext_resource type="PackedScene" uid="uid://bys4vtjylsh5q" path="res://Scenes/joueur.tscn" id="8_qlakp"]
 [ext_resource type="PackedScene" uid="uid://bcy0s2fm75nxf" path="res://Scenes/canvas_layer.tscn" id="9_0abew"]
 [ext_resource type="PackedScene" uid="uid://b8odvekqqdm3u" path="res://Scenes/Entitées/PNJ/Objets/télé_1.tscn" id="9_bw1in"]
-[ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="13_sw3vf"]
 [ext_resource type="Script" uid="uid://dlagk381i4bve" path="res://Scripts/precharge_scene.gd" id="14_aggl0"]
 
 [sub_resource type="Resource" id="Resource_e85xy"]
@@ -2305,6 +2304,7 @@ scene_cible = "res://Scenes/Maisons/interieur_maison_1.tscn"
 spawn_point_cible = "SpawnPoint2"
 direction_arrivee = "gauche"
 musique_de_la_zone = ExtResource("7_bw1in")
+mode_transition = 1
 
 [node name="NodePC" type="Node2D" parent="." unique_id=1878226772]
 script = ExtResource("7_d5521")
@@ -2352,8 +2352,6 @@ shape = SubResource("RectangleShape2D_jxq7v")
 [node name="CollisionShape2D6" type="CollisionShape2D" parent="Collisions" unique_id=709917457]
 position = Vector2(224, 352)
 shape = SubResource("RectangleShape2D_jxq7v")
-
-[node name="TransitionManager" parent="." unique_id=361303392 instance=ExtResource("13_sw3vf")]
 
 [node name="PrechargeScene" type="Node" parent="." unique_id=451181518]
 script = ExtResource("14_aggl0")

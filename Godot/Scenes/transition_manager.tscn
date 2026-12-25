@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://hidt05tj11wt"]
+[gd_scene format=3 uid="uid://hidt05tj11wt"]
 
-[ext_resource type="Script" uid="uid://d25exablpvauc" path="res://Scripts/transition_manager.gd" id="1_xqma1"]
+[ext_resource type="Script" uid="uid://d25exablpvauc" path="res://Scripts/Interface/TransitionManager.gd" id="1_xqma1"]
 
-[node name="TransitionManager" type="CanvasLayer"]
+[node name="TransitionManager" type="CanvasLayer" unique_id=1876701120]
 script = ExtResource("1_xqma1")

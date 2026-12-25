@@ -38,7 +38,7 @@ func _on_succes():
 	SaveManager.sauvegarder_identifiants(pseudo.text, mdp.text)
 	
 	# Direction la suite !
-	TransitionManager.instance.changer_scene("res://Scenes/liste_personnages.tscn", "")
+	TransitionManager.changer_scene("res://Scenes/liste_personnages.tscn", "")
 
 func _on_error(msg):
 	if msg == "OFFLINE":

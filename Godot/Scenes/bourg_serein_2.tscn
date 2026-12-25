@@ -27,7 +27,6 @@
 [ext_resource type="PackedScene" uid="uid://dfxadp8w4ssqi" path="res://Scenes/Entitées/PNJ/Objets/porte.tscn" id="25_aed4s"]
 [ext_resource type="PackedScene" uid="uid://cemuqc6eptvte" path="res://Scenes/scene_trigger.tscn" id="28_0j1fl"]
 [ext_resource type="AudioStream" uid="uid://b3qfef1aeshtu" path="res://Audio/bgm/lyra.ogg" id="29_gb4ee"]
-[ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="29_k2lrx"]
 [ext_resource type="Script" uid="uid://dlagk381i4bve" path="res://Scripts/precharge_scene.gd" id="30_7fdfu"]
 
 [sub_resource type="Resource" id="Resource_6b3ef"]
@@ -10634,8 +10633,6 @@ scene_cible = "res://Scenes/Maisons/interieur_maison_6.tscn"
 spawn_point_cible = "SpawnPoint1"
 direction_arrivee = "haut"
 musique_de_la_zone = ExtResource("29_gb4ee")
-
-[node name="TransitionManager" parent="." unique_id=570618 instance=ExtResource("29_k2lrx")]
 
 [node name="PrechargeScene" type="Node" parent="." unique_id=547537645]
 script = ExtResource("30_7fdfu")

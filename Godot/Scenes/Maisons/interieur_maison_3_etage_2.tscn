@@ -8,7 +8,6 @@
 [ext_resource type="AudioStream" uid="uid://b3qfef1aeshtu" path="res://Audio/bgm/lyra.ogg" id="5_npdfn"]
 [ext_resource type="PackedScene" uid="uid://bys4vtjylsh5q" path="res://Scenes/joueur.tscn" id="5_tyuq7"]
 [ext_resource type="PackedScene" uid="uid://bcy0s2fm75nxf" path="res://Scenes/canvas_layer.tscn" id="6_ouqew"]
-[ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="10_yikvg"]
 [ext_resource type="Script" uid="uid://dlagk381i4bve" path="res://Scripts/precharge_scene.gd" id="11_h44ub"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wb38y"]
@@ -14299,8 +14298,6 @@ shape = SubResource("RectangleShape2D_8jtnb")
 [node name="CollisionShape2D11" type="CollisionShape2D" parent="Collisions" unique_id=1245672466]
 position = Vector2(640, 320)
 shape = SubResource("RectangleShape2D_8jtnb")
-
-[node name="TransitionManager" parent="." unique_id=1098610190 instance=ExtResource("10_yikvg")]
 
 [node name="PrechargeScene" type="Node" parent="." unique_id=1479607154]
 script = ExtResource("11_h44ub")

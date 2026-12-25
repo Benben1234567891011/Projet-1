@@ -11,7 +11,6 @@
 [ext_resource type="PackedScene" uid="uid://8pgbs3yrloqt" path="res://Scenes/Entitées/PNJ/pnj_mère.tscn" id="6_e7kbt"]
 [ext_resource type="PackedScene" uid="uid://bcy0s2fm75nxf" path="res://Scenes/canvas_layer.tscn" id="6_mq4vi"]
 [ext_resource type="PackedScene" uid="uid://b8odvekqqdm3u" path="res://Scenes/Entitées/PNJ/Objets/télé_1.tscn" id="7_jp5fj"]
-[ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="10_n5as2"]
 [ext_resource type="Script" uid="uid://dlagk381i4bve" path="res://Scripts/precharge_scene.gd" id="11_pd7i7"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wb38y"]
@@ -14313,8 +14312,6 @@ shape = SubResource("RectangleShape2D_0q4ij")
 position = Vector2(422.068, 24.9669)
 rotation = -0.463495
 shape = SubResource("RectangleShape2D_47ky6")
-
-[node name="TransitionManager" parent="." unique_id=479924445 instance=ExtResource("10_n5as2")]
 
 [node name="PrechargeScene" type="Node" parent="." unique_id=1907432220]
 script = ExtResource("11_pd7i7")

@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://cmltbq6hs2671" path="res://Scenes/Interfaces/interface_inventaire.tscn" id="16_pbjlg"]
 [ext_resource type="PackedScene" uid="uid://cp8rc4xmu4tju" path="res://Scenes/ClavierVirtuel/saisie_clavier_virtuel.tscn" id="17_u3mci"]
 [ext_resource type="PackedScene" uid="uid://db0lcn2rfbu44" path="res://Scenes/Interfaces/interface_equipe_combat.tscn" id="18_o0r35"]
+[ext_resource type="PackedScene" uid="uid://cb8c3fxy52qd" path="res://Scenes/Interfaces/InterfacePokedex.tscn" id="20_7okog"]
 
 [node name="TouchControl" type="CanvasLayer" unique_id=1290073742]
 script = ExtResource("1_o6y36")
@@ -111,4 +112,7 @@ visible = false
 visible = false
 
 [node name="InterfaceEquipeCombat" parent="." unique_id=1474254610 instance=ExtResource("18_o0r35")]
+visible = false
+
+[node name="InterfacePokedex" parent="." unique_id=964292770 instance=ExtResource("20_7okog")]
 visible = false

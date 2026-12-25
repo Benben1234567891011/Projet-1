@@ -1,0 +1,164 @@
+[gd_scene format=3 uid="uid://cb8c3fxy52qd"]
+
+[ext_resource type="Script" uid="uid://bn3c18px6oj3b" path="res://Scripts/Interface/InterfacePokedex.gd" id="1_iixsf"]
+[ext_resource type="Texture2D" uid="uid://oydxu1b4e28l" path="res://Asset/Interface/Pokedex/fond.png" id="2_ejbpl"]
+[ext_resource type="Texture2D" uid="uid://b5olx7rua6v5d" path="res://Asset/Interface/Pokedex/frame.png" id="3_0kyna"]
+[ext_resource type="Texture2D" uid="uid://u1x6u0wexdlc" path="res://Asset/Interface/Pokedex/bouton_bleu.tres" id="4_0kyna"]
+[ext_resource type="Texture2D" uid="uid://dvgpmm6b5074i" path="res://Asset/Interface/Pokedex/bouton_bleu_pressed.tres" id="5_cq4pm"]
+[ext_resource type="Texture2D" uid="uid://bioeebm6i33as" path="res://Asset/Interface/Pokedex/bouton_rouge.tres" id="6_p55qw"]
+[ext_resource type="Texture2D" uid="uid://c1lj53oy1en7m" path="res://Asset/Interface/Pokedex/bouton_rouge_pressed.tres" id="7_bxfcr"]
+[ext_resource type="Texture2D" uid="uid://bbyera2w5tovd" path="res://Asset/Interface/Pokedex/winnum.png" id="8_2fsx4"]
+[ext_resource type="Texture2D" uid="uid://bwjrq716k3gis" path="res://Asset/Interface/Pokedex/winsprite.png" id="9_gw6fp"]
+[ext_resource type="Texture2D" uid="uid://6ahu1njqgtds" path="res://Asset/Interface/Pokedex/scroll.png" id="10_naiud"]
+[ext_resource type="Texture2D" uid="uid://datq23iyqmvkl" path="res://Asset/Interface/Pokedex/but_scroll.png" id="11_4bpaq"]
+[ext_resource type="Texture2D" uid="uid://dg6hgcvf4la53" path="res://Asset/Interface/Pokedex/arrow.png" id="12_naiud"]
+[ext_resource type="Script" uid="uid://c5eevj42waja4" path="res://Scripts/Interface/Arrow.gd" id="13_4bpaq"]
+[ext_resource type="Script" uid="uid://bfvx0irowt1o7" path="res://Scripts/Interface/ScrollContainer.gd" id="14_4bpaq"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4bpaq"]
+texture = ExtResource("10_naiud")
+expand_margin_left = 4.0
+expand_margin_top = 6.0
+expand_margin_right = 4.0
+expand_margin_bottom = 6.0
+
+[sub_resource type="Theme" id="Theme_of7iv"]
+
+[node name="InterfacePokedex" type="CanvasLayer" unique_id=964292770]
+script = ExtResource("1_iixsf")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1454550742]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_ejbpl")
+
+[node name="Frame" type="Sprite2D" parent="." unique_id=1165484811]
+position = Vector2(576, 40)
+scale = Vector2(3.6, 2.857143)
+texture = ExtResource("3_0kyna")
+
+[node name="PanelListe" type="Panel" parent="." unique_id=1532013952]
+
+[node name="BoutonInfos" type="TextureButton" parent="PanelListe" unique_id=772901615]
+layout_mode = 0
+offset_top = 584.0
+offset_right = 384.0
+offset_bottom = 648.0
+texture_normal = ExtResource("4_0kyna")
+texture_pressed = ExtResource("5_cq4pm")
+texture_hover = ExtResource("5_cq4pm")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="PanelListe/BoutonInfos" unique_id=1583618799]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 8.0
+offset_right = 368.0
+offset_bottom = 56.0
+text = "Infos"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 100
+
+[node name="BoutonModeListe" type="TextureButton" parent="PanelListe" unique_id=1643653834]
+layout_mode = 0
+offset_left = 384.0
+offset_top = 584.0
+offset_right = 768.0
+offset_bottom = 648.0
+texture_normal = ExtResource("4_0kyna")
+texture_pressed = ExtResource("5_cq4pm")
+texture_hover = ExtResource("5_cq4pm")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="PanelListe/BoutonModeListe" unique_id=764853046]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 8.0
+offset_right = 368.0
+offset_bottom = 56.0
+text = "Mode Liste"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 100
+
+[node name="BoutonRetour" type="TextureButton" parent="PanelListe" unique_id=1992074643]
+layout_mode = 0
+offset_left = 768.0
+offset_top = 584.0
+offset_right = 1152.0
+offset_bottom = 648.0
+texture_normal = ExtResource("6_p55qw")
+texture_pressed = ExtResource("7_bxfcr")
+texture_hover = ExtResource("7_bxfcr")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="PanelListe/BoutonRetour" unique_id=1412052636]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 8.0
+offset_right = 368.0
+offset_bottom = 56.0
+text = "X : Retour"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 100
+
+[node name="Winnum" type="Sprite2D" parent="PanelListe" unique_id=1719319484]
+position = Vector2(140.37646, 475)
+scale = Vector2(3.2470589, 3.5357137)
+texture = ExtResource("8_2fsx4")
+
+[node name="Winsprite" type="Sprite2D" parent="PanelListe" unique_id=1273071589]
+position = Vector2(232, 184.00002)
+scale = Vector2(2.8852458, 2.5755396)
+texture = ExtResource("9_gw6fp")
+
+[node name="VScrollBar" type="VSlider" parent="PanelListe" unique_id=1586305388]
+texture_filter = 1
+layout_mode = 0
+offset_left = 1112.0
+offset_top = 104.0
+offset_right = 1120.0
+offset_bottom = 256.0
+scale = Vector2(3, 3)
+theme_override_icons/grabber = ExtResource("11_4bpaq")
+theme_override_styles/slider = SubResource("StyleBoxTexture_4bpaq")
+step = 164.0
+rounded = true
+
+[node name="Arrow" type="Sprite2D" parent="PanelListe" unique_id=609410418]
+position = Vector2(448, 328)
+scale = Vector2(2.5, 2.7857144)
+texture = ExtResource("12_naiud")
+script = ExtResource("13_4bpaq")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="PanelListe" unique_id=124207326 node_paths=PackedStringArray("slider")]
+layout_mode = 0
+offset_left = 496.0
+offset_top = 88.0
+offset_right = 1104.0
+offset_bottom = 576.0
+theme = SubResource("Theme_of7iv")
+scroll_vertical_custom_step = 164.0
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+script = ExtResource("14_4bpaq")
+slider = NodePath("../VScrollBar")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelListe/ScrollContainer" unique_id=1971630122]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[connection signal="value_changed" from="PanelListe/VScrollBar" to="PanelListe/ScrollContainer" method="_on_slider_changed"]

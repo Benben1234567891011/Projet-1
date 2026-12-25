@@ -9,7 +9,6 @@
 [ext_resource type="PackedScene" uid="uid://bcy0s2fm75nxf" path="res://Scenes/canvas_layer.tscn" id="5_5dxlo"]
 [ext_resource type="AudioStream" uid="uid://b3qfef1aeshtu" path="res://Audio/bgm/lyra.ogg" id="5_g8cmo"]
 [ext_resource type="PackedScene" uid="uid://kqxfoo7fc681" path="res://Scenes/Entitées/PNJ/Objets/pc_1.tscn" id="6_g8cmo"]
-[ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="7_tcfe8"]
 [ext_resource type="PackedScene" uid="uid://uvbyfa1jtt5l" path="res://Scenes/Entitées/PNJ/Objets/blibliothèque1.tscn" id="7_yx63d"]
 [ext_resource type="PackedScene" uid="uid://b8odvekqqdm3u" path="res://Scenes/Entitées/PNJ/Objets/télé_1.tscn" id="8_st2r2"]
 [ext_resource type="Script" uid="uid://dlagk381i4bve" path="res://Scripts/precharge_scene.gd" id="11_31048"]
@@ -14302,8 +14301,6 @@ shape = SubResource("RectangleShape2D_0q4ij")
 position = Vector2(422.068, 24.9669)
 rotation = -0.463495
 shape = SubResource("RectangleShape2D_47ky6")
-
-[node name="TransitionManager" parent="." unique_id=1111072276 instance=ExtResource("7_tcfe8")]
 
 [node name="PrechargeScene" type="Node" parent="." unique_id=1907432220]
 script = ExtResource("11_31048")

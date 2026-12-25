@@ -32,7 +32,7 @@ func _ready():
 	if MessageManagerUI.instance:
 		MessageManagerUI.instance.dialogue_ferme.connect(_on_dialogue_ferme)
 		
-	var spawn_name = OS.get_environment("PROCHAIN_SPAWN")
+	var spawn_name = TransitionManager.prochain_spawn
 	
 	if spawn_name != "" and spawn_name != "POSITION_JOUEUR":
 		await get_tree().process_frame
@@ -71,9 +71,9 @@ func _ready():
 	
 	spawn_termine.emit()
 	
-	if TransitionManager.instance._rect:
+	if TransitionManager._rect:
 		var tween = create_tween()
-		tween.tween_property(TransitionManager.instance._rect, "color:a", 0.0, 0.3)
+		tween.tween_property(TransitionManager._rect, "color:a", 0.0, 0.3)
 		await tween.finished
 		if MessageManagerUI and MessageManagerUI.instance and MessageManagerUI.instance.dialogue_ouvert:
 			joueur_bloque = true
@@ -131,8 +131,10 @@ func _bloquer_joueur(bloquer: bool):
 			print("bloquer")
 			script_input.set_process(false)
 			script_input.set_process_unhandled_input(false)
-			var mouvement_node = get_node_or_null("Mouvement")
+			var mouvement_node = get_node("Mouvement")
 			if mouvement_node:
+				print("mouvement")
+				mouvement_node.est_en_marche = false
 				mouvement_node.est_a_l_arret()
 		else:
 			script_input.set_process(true)

@@ -12,7 +12,6 @@
 [ext_resource type="PackedScene" uid="uid://b8odvekqqdm3u" path="res://Scenes/Entitées/PNJ/Objets/télé_1.tscn" id="7_otvhx"]
 [ext_resource type="PackedScene" uid="uid://gi3tbt33d7cp" path="res://Scenes/Entitées/PNJ/pnj_professeur_oak.tscn" id="8_wsh70"]
 [ext_resource type="PackedScene" uid="uid://bnjaj1vy6scgl" path="res://Scenes/Entitées/PNJ/pnj_assistant_du_professeur_oak.tscn" id="9_4bavq"]
-[ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="10_4bavq"]
 [ext_resource type="PackedScene" uid="uid://cfedfjbcotlrj" path="res://Scenes/Entitées/PNJ/pnj_rival.tscn" id="10_s5u4o"]
 [ext_resource type="Script" uid="uid://dlagk381i4bve" path="res://Scripts/precharge_scene.gd" id="11_6dwc3"]
 
@@ -14382,8 +14381,6 @@ shape = SubResource("RectangleShape2D_47ky6")
 [node name="CollisionShape2D10" type="CollisionShape2D" parent="Collisions" unique_id=1631105305]
 position = Vector2(656, 64)
 shape = SubResource("RectangleShape2D_8pm4l")
-
-[node name="TransitionManager" parent="." unique_id=1464051773 instance=ExtResource("10_4bavq")]
 
 [node name="PrechargeScene" type="Node" parent="." unique_id=1209059238]
 script = ExtResource("11_6dwc3")

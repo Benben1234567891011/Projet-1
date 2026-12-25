@@ -65,11 +65,11 @@ func _lancer_partie(perso_objet: Personnage):
 	Global.personnage_actif = perso_objet
 	MultiplayerManager.demarrer_mmo()
 	SoundManager.prochaine_musique = musique_depart
-	TransitionManager.instance.changer_scene("res://Scenes/Maisons/interieur_maison_1_etage_1.tscn", "SpawnDepart")
+	TransitionManager.changer_scene("res://Scenes/Maisons/interieur_maison_1_etage_1.tscn", "SpawnDepart")
 
 func _on_nouveau_perso():
-	TransitionManager.instance.changer_scene("res://Scenes/SelectionPersonnage.tscn", "")
+	TransitionManager.changer_scene("res://Scenes/SelectionPersonnage.tscn", "")
 
 func _on_deconnexion():
 	SupabaseManager.est_connecte = false
-	TransitionManager.instance.changer_scene("res://Scenes/connexion_compte.tscn", "")
+	TransitionManager.changer_scene("res://Scenes/connexion_compte.tscn", "")

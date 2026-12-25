@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://bgok8flelif0a"]
+
+[ext_resource type="Texture2D" uid="uid://b0aegpcbye3kv" path="res://Asset/Interface/Pokedex/but_list.png" id="1_86m3w"]
+[ext_resource type="Script" uid="uid://bqv23xukjtvf4" path="res://Scripts/Interface/BoutonPokeListeDex.gd" id="1_upgwq"]
+[ext_resource type="Texture2D" uid="uid://lkvjo30e5x51" path="res://Asset/Interface/Pokedex/catch.png" id="3_of7iv"]
+
+[node name="BoutonPokeListeDex" type="Control" unique_id=1950802086]
+custom_minimum_size = Vector2(608, 160)
+custom_maximum_size = Vector2(608, 160)
+layout_mode = 3
+anchor_right = 0.528
+anchor_bottom = 0.24700001
+offset_right = -0.25598145
+offset_bottom = -0.055999756
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_upgwq")
+
+[node name="Fond" type="TextureRect" parent="." unique_id=451394989]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_86m3w")
+stretch_mode = 4
+flip_v = true
+
+[node name="Capture" type="TextureRect" parent="." unique_id=470049620]
+layout_mode = 0
+offset_left = 512.0
+offset_top = 48.0
+offset_right = 584.0
+offset_bottom = 120.0
+texture = ExtResource("3_of7iv")
+stretch_mode = 4
+
+[node name="LabelNom" type="Label" parent="." unique_id=913116234]
+layout_mode = 0
+offset_left = 152.0
+offset_top = 24.0
+offset_right = 488.0
+offset_bottom = 80.0
+text = "AAA"
+vertical_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 100
+
+[node name="LabelId" type="Label" parent="." unique_id=821268961]
+layout_mode = 0
+offset_left = 152.0
+offset_top = 96.0
+offset_right = 488.0
+offset_bottom = 136.0
+text = "AAA"
+vertical_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 100
+
+[node name="Icone" type="TextureRect" parent="." unique_id=1948809127]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.066
+anchor_right = 0.066
+offset_left = -21.487999
+offset_top = 24.0
+offset_right = 90.512
+offset_bottom = 136.0
