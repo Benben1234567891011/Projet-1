@@ -1,12 +1,23 @@
 extends CanvasLayer
 
 var _rect: ColorRect
+var _mat: ShaderMaterial
 var _en_transition: bool = false
 var prochain_spawn: String = ""
+var direction_arrivee: String = "bas"
+var pos_joueur_x: String = ""
+var pos_joueur_y: String = ""
 
-const IRIS_SHADER = preload("res://Scripts/Shaders/iris.gdshader")
+enum Modes {NORMAL, IRIS, DIAGONAL_DIAMOND_SWEEP, DIAMOND, PIXELATE_DIMOND_SWEEP, TILE_BASED}
 
-enum Modes {NORMAL, IRIS}
+const SHADERS_PATHS = {
+	Modes.NORMAL: "res://Scripts/Shaders/normal.gdshader",
+	Modes.IRIS: "res://Scripts/Shaders/iris.gdshader",
+	Modes.DIAGONAL_DIAMOND_SWEEP: "res://Scripts/Shaders/diagonal_diamond_sweep.gdshader",
+	Modes.DIAMOND: "res://Scripts/Shaders/diamond.gdshader",
+	Modes.PIXELATE_DIMOND_SWEEP: "res://Scripts/Shaders/pixelate_diamond_sweep.gdshader",
+	Modes.TILE_BASED: "res://Scripts/Shaders/tile_based.gdshader"
+}
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -18,13 +29,17 @@ func _ready():
 	_rect = ColorRect.new()
 	_rect.color = Color(0, 0, 0, 0) # Transparent au debut
 	_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(_rect)
 	_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_rect)
+	_mat = ShaderMaterial.new()
+	_rect.material = _mat
 
-func changer_scene(chemin_scene: String, nom_spawn: String = "", mode: Modes = Modes.NORMAL):
+func changer_scene(chemin_scene: String, nom_spawn: String = "", mode: Modes = Modes.NORMAL, _direction_arrivee: String = ""):
 	if _en_transition: return
 	_en_transition = true
 	prochain_spawn = nom_spawn
+	if _direction_arrivee != "":
+		direction_arrivee = _direction_arrivee
 	
 	var joueur = get_tree().current_scene.find_child("Joueur", true, false)
 	if joueur:
@@ -85,34 +100,43 @@ func changer_scene(chemin_scene: String, nom_spawn: String = "", mode: Modes = M
 			joueur_new_2._bloquer_joueur(false)
 
 func transition_aller(mode: Modes = Modes.NORMAL):
+	var shader_path: String = SHADERS_PATHS[mode]
+	_mat.shader = load(shader_path)
+	_mat.set_shader_parameter("progress", 0.0)
+	var duration: float = 0.5
 	if mode == Modes.NORMAL:
-		# Fondu au noir
-		var tween = create_tween()
-		tween.tween_property(_rect, "color:a", 1.0, 0.3)
-		await tween.finished
+		duration = 1.0
 	elif mode == Modes.IRIS:
-		_rect.color = Color(0, 0, 0, 1)
-		var mat: ShaderMaterial = ShaderMaterial.new()
-		mat.shader = IRIS_SHADER
-		_rect.material = mat
-		mat.set_shader_parameter("center", Vector2(0.5, 0.5))
-		var t = create_tween()
-		t.tween_method(func(v): mat.set_shader_parameter("radius", v), 1.5, 0.0, 2)
-		await t.finished
+		duration = 2.0
+	elif mode == Modes.DIAGONAL_DIAMOND_SWEEP:
+		duration = 2.0
+	elif mode == Modes.DIAMOND:
+		duration = 2.0
+	elif mode == Modes.PIXELATE_DIMOND_SWEEP:
+		duration = 2.0
+	elif mode == Modes.TILE_BASED:
+		duration = 2.0
+	var t = create_tween()
+	t.tween_property(_mat, "shader_parameter/progress", 1.0, duration).set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_IN_OUT)
+	await t.finished
 
 func tranistion_retour(mode: Modes = Modes.NORMAL):
+	var shader_path: String = SHADERS_PATHS[mode]
+	_mat.shader = load(shader_path)
+	_mat.set_shader_parameter("progress", 1.0)
+	var duration: float = 0.5
 	if mode == Modes.NORMAL:
-		# Fondu retour
-		var tween2 = create_tween()
-		tween2.tween_property(_rect, "color:a", 0.0, 0.3)
-		await tween2.finished
+		duration = 1.0
 	elif mode == Modes.IRIS:
-		var mat: ShaderMaterial = ShaderMaterial.new()
-		mat.shader = IRIS_SHADER
-		_rect.material = mat
-		mat.set_shader_parameter("center", Vector2(0.5, 0.5))
-		var t = create_tween()
-		t.tween_method(func(v): mat.set_shader_parameter("radius", v), 0.0, 1.5, 2)
-		await t.finished
-		_rect.material = null
-		_rect.color = Color(0, 0, 0, 0)
+		duration = 2.0
+	elif mode == Modes.DIAGONAL_DIAMOND_SWEEP:
+		duration = 2.0
+	elif mode == Modes.DIAMOND:
+		duration = 2.0
+	elif mode == Modes.PIXELATE_DIMOND_SWEEP:
+		duration = 2.0
+	elif mode == Modes.TILE_BASED:
+		duration = 2.0
+	var t = create_tween()
+	t.tween_property(_mat, "shader_parameter/progress", 0.0, duration).set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_IN_OUT)
+	await t.finished

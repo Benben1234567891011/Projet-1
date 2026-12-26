@@ -146,11 +146,10 @@ func tenter_apparition_sauvage(donnees_map: DonneesMap, id_table: int):
 func declencher_combat_sauvage(espece: PokemonEspece, niveau: int):
 	est_en_marche = true
 	await Global.preparer_combat_sauvage(espece, niveau, Joueur.global_position)
-	OS.set_environment("POS_JOUEUR_X", str(Joueur.global_position.x))
-	OS.set_environment("POS_JOUEUR_Y", str(Joueur.global_position.y))
-	OS.set_environment("DIRECTION_ARRIVEE", _calculer_direction_string(derniere_direction))
+	TransitionManager.pos_joueur_x = str(Joueur.global_position.x)
+	TransitionManager.pos_joueur_y = str(Joueur.global_position.y)
 	await CompteurRencontre.instance.actualiser(espece)
-	get_tree().change_scene_to_file("res://Scenes/Interfaces/SceneCombat.tscn")
+	TransitionManager.changer_scene("res://Scenes/Interfaces/SceneCombat.tscn", "", TransitionManager.Modes.IRIS, _calculer_direction_string(derniere_direction))
 
 func _on_collision_maj(est_bloque):
 	collision_detectee = est_bloque

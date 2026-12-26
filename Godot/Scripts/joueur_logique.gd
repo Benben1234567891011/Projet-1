@@ -41,16 +41,16 @@ func _ready():
 		var spawn_node = get_tree().current_scene.find_child(spawn_name, true, false)
 		if spawn_node:
 			global_position = spawn_node.global_position
-			OS.set_environment("PROCHAIN_SPAWN", "")
+			TransitionManager.prochain_spawn = ""
 			var mouvement = get_node("Mouvement")
-			var dir_str = OS.get_environment("DIRECTION_ARRIVEE")
+			var dir_str = TransitionManager.direction_arrivee
 			if mouvement and dir_str != "":
 				var dir_map = {"haut": Vector2(0,-1), "bas": Vector2(0,1), "gauche": Vector2(-1,0), "droite": Vector2(1,0)}
 				mouvement.derniere_direction = dir_map[dir_str]
 				mouvement.est_a_l_arret()
-				OS.set_environment("DIRECTION_ARRIVEE", "")
+				TransitionManager.direction_arrivee = ""
 	
-	var spawn_pos = Vector2(float(int(OS.get_environment("POS_JOUEUR_X"))), float(int(OS.get_environment("POS_JOUEUR_Y"))))
+	var spawn_pos = Vector2(float(int(TransitionManager.pos_joueur_x)), float(int(TransitionManager.pos_joueur_y)))
 	print(spawn_pos)
 	
 	if spawn_pos != Vector2(0.0, 0.0):
@@ -58,16 +58,16 @@ func _ready():
 		await get_tree().process_frame
 		
 		global_position = spawn_pos
-		OS.set_environment("POS_JOUEUR_X", "")
-		OS.set_environment("POS_JOUEUR_Y", "")
+		TransitionManager.pos_joueur_x = ""
+		TransitionManager.pos_joueur_y = ""
 		var mouvement = get_node("Mouvement")
-		var dir_str = OS.get_environment("DIRECTION_ARRIVEE")
+		var dir_str = TransitionManager.direction_arrivee
 		if mouvement and dir_str != "":
 			var dir_map = {"haut": Vector2(0,-1), "bas": Vector2(0,1), "gauche": Vector2(-1,0), "droite": Vector2(1,0)}
 			mouvement.derniere_direction = dir_map[dir_str]
 			mouvement.est_a_l_arret()
-			OS.set_environment("DIRECTION_ARRIVEE", "")
-		OS.set_environment("PROCHAIN_SPAWN", "")
+			TransitionManager.direction_arrivee = ""
+		TransitionManager.prochain_spawn = ""
 	
 	spawn_termine.emit()
 	

@@ -1,6 +1,6 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://6ow6iyxqy2lk"]
 
-[ext_resource type="Texture2D" uid="uid://cv5xhchmhrctv" path="res://player_m_walk.png" id="1_j1obd"]
+[ext_resource type="Texture2D" uid="uid://cv5xhchmhrctv" path="res://Asset/SpriteSheets/Joueur/player_m_walk.png" id="1_j1obd"]
 [ext_resource type="Texture2D" uid="uid://cl56be5kcnk4u" path="res://Asset/SpriteSheets/Joueur/player_m_pokecenter.png" id="2_qxf85"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kqiic"]

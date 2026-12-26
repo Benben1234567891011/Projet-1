@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://011uky8jc6yy"]
 
 [ext_resource type="Script" uid="uid://bamm1d4unfeu5" path="res://Scripts/DonneesMap.gd" id="1_n5as2"]
-[ext_resource type="Texture2D" uid="uid://7nke286rhl6q" path="res://Asset/DP_Interieur_part1.png" id="1_pd7i7"]
+[ext_resource type="Texture2D" uid="uid://7nke286rhl6q" path="res://Asset/Tileset/DP_Interieur_part1.png" id="1_pd7i7"]
 [ext_resource type="TileSet" uid="uid://0ih8jdppl4yu" path="res://Ressources/lit.tres" id="2_2q6t3"]
 [ext_resource type="TileSet" uid="uid://dn8keuup3a7i0" path="res://Ressources/plantes_interieur_maison.tres" id="3_c6e8b"]
 [ext_resource type="PackedScene" uid="uid://cemuqc6eptvte" path="res://Scenes/scene_trigger.tscn" id="4_vxpjo"]
@@ -14246,6 +14246,7 @@ scale = Vector2(2.5, 2.5)
 scene_cible = "res://Scenes/bourg_serein_2.tscn"
 spawn_point_cible = "SpawnMaison1"
 musique_de_la_zone = ExtResource("5_mq4vi")
+modes_transition = Array[int]([2, 3, 4, 5])
 
 [node name="SceneTrigger2" parent="." unique_id=173552665 instance=ExtResource("4_vxpjo")]
 position = Vector2(416, 80)
@@ -14254,6 +14255,7 @@ scene_cible = "res://Scenes/Maisons/interieur_maison_1_etage_1.tscn"
 spawn_point_cible = "SpawnPoint1"
 direction_arrivee = "gauche"
 musique_de_la_zone = ExtResource("5_mq4vi")
+modes_transition = Array[int]([2, 3, 4, 5])
 
 [node name="AutresJoueurs" type="Node2D" parent="." unique_id=2099671261]
 

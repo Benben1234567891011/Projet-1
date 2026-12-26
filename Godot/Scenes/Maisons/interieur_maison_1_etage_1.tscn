@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://cdgmm7b80bj45"]
 
-[ext_resource type="Texture2D" uid="uid://7nke286rhl6q" path="res://Asset/DP_Interieur_part1.png" id="1_aggl0"]
+[ext_resource type="Texture2D" uid="uid://7nke286rhl6q" path="res://Asset/Tileset/DP_Interieur_part1.png" id="1_aggl0"]
 [ext_resource type="Script" uid="uid://bamm1d4unfeu5" path="res://Scripts/DonneesMap.gd" id="1_qlakp"]
 [ext_resource type="TileSet" uid="uid://bel5nrksxpjso" path="res://Ressources/meubles_interieur_maison.tres" id="2_m28q4"]
 [ext_resource type="TileSet" uid="uid://0ih8jdppl4yu" path="res://Ressources/lit.tres" id="3_homer"]
@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://cemuqc6eptvte" path="res://Scenes/scene_trigger.tscn" id="6_xqwqe"]
 [ext_resource type="AudioStream" uid="uid://b3qfef1aeshtu" path="res://Audio/bgm/lyra.ogg" id="7_bw1in"]
 [ext_resource type="Script" uid="uid://u7e3y1kw2f6a" path="res://Scripts/pc.gd" id="7_d5521"]
-[ext_resource type="Texture2D" uid="uid://3l41cgx1i4fg" path="res://Asset/basic.png" id="8_c41ao"]
+[ext_resource type="Texture2D" uid="uid://3l41cgx1i4fg" path="res://Asset/Tileset/basic.png" id="8_c41ao"]
 [ext_resource type="PackedScene" uid="uid://bys4vtjylsh5q" path="res://Scenes/joueur.tscn" id="8_qlakp"]
 [ext_resource type="PackedScene" uid="uid://bcy0s2fm75nxf" path="res://Scenes/canvas_layer.tscn" id="9_0abew"]
 [ext_resource type="PackedScene" uid="uid://b8odvekqqdm3u" path="res://Scenes/Entitées/PNJ/Objets/télé_1.tscn" id="9_bw1in"]
@@ -2304,7 +2304,7 @@ scene_cible = "res://Scenes/Maisons/interieur_maison_1.tscn"
 spawn_point_cible = "SpawnPoint2"
 direction_arrivee = "gauche"
 musique_de_la_zone = ExtResource("7_bw1in")
-mode_transition = 1
+modes_transition = Array[int]([3])
 
 [node name="NodePC" type="Node2D" parent="." unique_id=1878226772]
 script = ExtResource("7_d5521")
