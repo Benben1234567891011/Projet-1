@@ -96,6 +96,7 @@ func changer_scene(chemin_scene: String, nom_spawn: String = "", mode: Modes = M
 			joueur_new_2.joueur_bloque = true
 			joueur_new_2._bloquer_joueur(true)
 		else:
+			await get_tree().create_timer(1).timeout
 			joueur_new_2.joueur_bloque = false
 			joueur_new_2._bloquer_joueur(false)
 
