@@ -4,7 +4,7 @@
 [ext_resource type="AudioStream" uid="uid://b3qfef1aeshtu" path="res://Audio/bgm/lyra.ogg" id="2_pkj8h"]
 [ext_resource type="Script" uid="uid://dhb8fodo8xtud" path="res://Scripts/Map/RencontrePokemon/TableRencontreData.gd" id="3_htoac"]
 [ext_resource type="Script" uid="uid://b80ihmslbahs0" path="res://Scripts/Map/RencontrePokemon/SlotRencontreData.gd" id="4_aaeum"]
-[ext_resource type="Resource" uid="uid://daeqhqc8hr28v" path="res://Ressources/Pokemons/Bulbizarre.tres" id="5_pwyoq"]
+[ext_resource type="Resource" uid="uid://daeqhqc8hr28v" path="res://Ressources/Pokemons/Pokemons/Bulbizarre.tres" id="5_pwyoq"]
 [ext_resource type="Texture2D" uid="uid://3l41cgx1i4fg" path="res://Asset/basic.png" id="6_4pq62"]
 [ext_resource type="Texture2D" uid="uid://cl57dwf540wlf" path="res://Asset/tileset_johto_1_part2.png" id="7_c4fal"]
 [ext_resource type="Texture2D" uid="uid://bhcp6vrq4uq6o" path="res://Asset/tileset_dp_1_part1.png" id="8_enrqf"]

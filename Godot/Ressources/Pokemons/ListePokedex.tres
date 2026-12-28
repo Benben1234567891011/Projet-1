@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ListePokedex" format=3 uid="uid://qak57qpx8ycc"]
+
+[ext_resource type="Script" uid="uid://bs3hl4kadx74h" path="res://Scripts/Combat/Pokemon/PokemonEspece.gd" id="1_qmyoi"]
+[ext_resource type="Resource" uid="uid://daeqhqc8hr28v" path="res://Ressources/Pokemons/Pokemons/Bulbizarre.tres" id="2_5g5vl"]
+[ext_resource type="Script" uid="uid://b1enkln5npllt" path="res://Scripts/Combat/Pokemon/ListePokedex.gd" id="2_sbpkg"]
+[ext_resource type="Resource" uid="uid://ccdd81bnfwl8q" path="res://Ressources/Pokemons/Pokemons/Herbizarre.tres" id="3_lfrko"]
+
+[resource]
+script = ExtResource("2_sbpkg")
+liste = Array[ExtResource("1_qmyoi")]([ExtResource("2_5g5vl"), ExtResource("3_lfrko")])
+metadata/_custom_type_script = "uid://b1enkln5npllt"
