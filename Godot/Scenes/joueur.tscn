@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://bys4vtjylsh5q"]
 
-[ext_resource type="Script" uid="uid://t4e3c7t0f4vk" path="res://Scripts/Input.gd" id="1_sc3x6"]
-[ext_resource type="Script" uid="uid://dfum8p4qjdav5" path="res://Scripts/joueur_logique.gd" id="1_wr1qv"]
-[ext_resource type="Script" uid="uid://b5yvophs3qpue" path="res://Scripts/Mouvement.gd" id="2_l85yd"]
-[ext_resource type="Script" uid="uid://drd7qkobrndle" path="res://Scripts/collision_ray_cast_2d.gd" id="4_7j7mc"]
+[ext_resource type="Script" uid="uid://t4e3c7t0f4vk" path="res://Scripts/Joueur/Input.gd" id="1_sc3x6"]
+[ext_resource type="Script" uid="uid://dfum8p4qjdav5" path="res://Scripts/Joueur/joueur_logique.gd" id="1_wr1qv"]
+[ext_resource type="Script" uid="uid://b5yvophs3qpue" path="res://Scripts/Joueur/Mouvement.gd" id="2_l85yd"]
+[ext_resource type="Script" uid="uid://drd7qkobrndle" path="res://Scripts/Joueur/collision_ray_cast_2d.gd" id="4_7j7mc"]
 [ext_resource type="SpriteFrames" uid="uid://6ow6iyxqy2lk" path="res://Ressources/SpriteFrames/Joueur/joueur_garcon_sprite_frames.tres" id="4_umn3c"]
 [ext_resource type="PackedScene" uid="uid://c8dc131sr01vt" path="res://Scenes/Entitées/PokemonSuiveur.tscn" id="6_0wo10"]
 

@@ -1,14 +1,14 @@
 [gd_resource type="Resource" script_class="FichePNJ" format=3 uid="uid://b4q2bqjkb7rdb"]
 
-[ext_resource type="Script" uid="uid://gpu3cnh17r54" path="res://Scripts/ConditionEvenement.gd" id="1_0dc6p"]
-[ext_resource type="Script" uid="uid://pumdl036x6j6" path="res://Scripts/ActionPNJData/ActionPNJData.gd" id="1_hso66"]
-[ext_resource type="Script" uid="uid://ba2624405dh5v" path="res://Scripts/RegleScenarioGlobal.gd" id="1_opbec"]
-[ext_resource type="Script" uid="uid://cbgd2pd421ior" path="res://Scripts/PointEntreeScenario.gd" id="2_cx6ma"]
-[ext_resource type="Script" uid="uid://cuo22fo622glf" path="res://Scripts/ConditionDialogue.gd" id="2_xv87j"]
-[ext_resource type="Script" uid="uid://dcnov32ibxenn" path="res://Scripts/EtapeDialogue.gd" id="3_0dc6p"]
-[ext_resource type="Script" uid="uid://i3cfl86itm6" path="res://Scripts/ZoneBlocageData.gd" id="4_hso66"]
-[ext_resource type="Script" uid="uid://cv246dg0b4fte" path="res://Scripts/FichePNJ.gd" id="5_opbec"]
-[ext_resource type="Script" uid="uid://bkc6nb1t70qcg" path="res://Scripts/ZoneDeclenchementData.gd" id="5_xv87j"]
+[ext_resource type="Script" uid="uid://gpu3cnh17r54" path="res://Scripts/PNJ/ConditionEvenement.gd" id="1_0dc6p"]
+[ext_resource type="Script" uid="uid://pumdl036x6j6" path="res://Scripts/PNJ/ActionPNJData/ActionPNJData.gd" id="1_hso66"]
+[ext_resource type="Script" uid="uid://ba2624405dh5v" path="res://Scripts/PNJ/RegleScenarioGlobal.gd" id="1_opbec"]
+[ext_resource type="Script" uid="uid://cbgd2pd421ior" path="res://Scripts/PNJ/PointEntreeScenario.gd" id="2_cx6ma"]
+[ext_resource type="Script" uid="uid://cuo22fo622glf" path="res://Scripts/PNJ/ConditionDialogue.gd" id="2_xv87j"]
+[ext_resource type="Script" uid="uid://dcnov32ibxenn" path="res://Scripts/PNJ/EtapeDialogue.gd" id="3_0dc6p"]
+[ext_resource type="Script" uid="uid://i3cfl86itm6" path="res://Scripts/PNJ/ZoneBlocageData.gd" id="4_hso66"]
+[ext_resource type="Script" uid="uid://cv246dg0b4fte" path="res://Scripts/PNJ/FichePNJ.gd" id="5_opbec"]
+[ext_resource type="Script" uid="uid://bkc6nb1t70qcg" path="res://Scripts/PNJ/ZoneDeclenchementData.gd" id="5_xv87j"]
 
 [sub_resource type="Resource" id="Resource_opbec"]
 script = ExtResource("2_xv87j")

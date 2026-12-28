@@ -1,11 +1,9 @@
 [gd_resource type="Resource" script_class="PokemonEspece" format=3 uid="uid://ccdd81bnfwl8q"]
 
-[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="1_3shsd"]
-[ext_resource type="Script" uid="uid://yod110grxf8m" path="res://Scripts/ApprentissageCapacite.gd" id="2_44ueb"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/Combat/Pokemon/Capacite/CapaciteData.gd" id="1_3shsd"]
+[ext_resource type="Script" uid="uid://yod110grxf8m" path="res://Scripts/Combat/Pokemon/Capacite/ApprentissageCapacite.gd" id="2_44ueb"]
 [ext_resource type="Resource" uid="uid://cpa60d4ta5rl6" path="res://Ressources/Pokemons/Capacités/Feuille Magik.tres" id="2_77in8"]
 [ext_resource type="Resource" uid="uid://bh8q2a1hf1whk" path="res://Ressources/Pokemons/Capacités/Lance-Soleil.tres" id="3_1akmo"]
-[ext_resource type="Script" uid="uid://bs3hl4kadx74h" path="res://Scripts/PokemonEspece.gd" id="3_u3yds"]
-[ext_resource type="Script" uid="uid://m0chbs4cnih6" path="res://Scripts/TalentData.gd" id="4_cv02v"]
 [ext_resource type="Resource" uid="uid://dycv4w28h5cjs" path="res://Ressources/Pokemons/Capacités/Mur Lumière.tres" id="4_l7im6"]
 [ext_resource type="Resource" uid="uid://biaoblfuiuklo" path="res://Ressources/Pokemons/Capacités/Rune Protect.tres" id="5_ejk70"]
 [ext_resource type="Resource" uid="uid://cg1kubex1jm8s" path="res://Ressources/Pokemons/Capacités/Repos.tres" id="6_1g7qq"]
@@ -52,12 +50,14 @@
 [ext_resource type="Texture2D" uid="uid://c75wm3fh5tekr" path="res://Asset/PokeIconeShiny/Femelle/0002_Icone_Femelle_Shiny.tres" id="46_dtnw5"]
 [ext_resource type="Texture2D" uid="uid://cgt7xjty0ueqo" path="res://Asset/PokeIcone/Male/0002_Icone_Male.tres" id="47_mqdky"]
 [ext_resource type="Texture2D" uid="uid://bhswqheibgijn" path="res://Asset/PokeIconeShiny/Male/0002_Icone_Male_Shiny.tres" id="48_yvatu"]
+[ext_resource type="Script" uid="uid://bs3hl4kadx74h" path="res://Scripts/Combat/Pokemon/PokemonEspece.gd" id="49_5i8rp"]
 [ext_resource type="Texture2D" uid="uid://bmvitv5vte2y" path="res://Asset/PokeBack/0002.png" id="50_tetxy"]
 [ext_resource type="Texture2D" uid="uid://cujjfin5exwls" path="res://Asset/PokeBackShiny/0002s.png" id="51_n67q4"]
 [ext_resource type="SpriteFrames" uid="uid://bftg0cpue3rf3" path="res://Ressources/SpriteFrames/Pokemons/Normal/0002_SpriteFrames_Normal.tres" id="52_q32j1"]
 [ext_resource type="SpriteFrames" uid="uid://d33qavskes27u" path="res://Ressources/SpriteFrames/Pokemons/Shiny/0002_SpriteFrames_Shiny.tres" id="53_lvnvn"]
 [ext_resource type="Texture2D" uid="uid://dcopufoqlkhsq" path="res://Asset/PokeFront/0002.png" id="54_eduf5"]
 [ext_resource type="Texture2D" uid="uid://c6sk8sqmh3hw1" path="res://Asset/PokeFrontShiny/0002s.png" id="55_s07gx"]
+[ext_resource type="Script" uid="uid://m0chbs4cnih6" path="res://Scripts/Combat/Pokemon/Talent/TalentData.gd" id="57_5i8rp"]
 
 [sub_resource type="Resource" id="Resource_wmb3w"]
 script = ExtResource("2_44ueb")
@@ -125,7 +125,7 @@ capacite = ExtResource("3_1akmo")
 metadata/_custom_type_script = "uid://yod110grxf8m"
 
 [resource]
-script = ExtResource("3_u3yds")
+script = ExtResource("49_5i8rp")
 id_pokedex = 2
 nom = "Herbizarre"
 categorie = "Pokémon Graine"
@@ -151,7 +151,7 @@ attaques_par_niveau = Array[ExtResource("2_44ueb")]([SubResource("Resource_wmb3w
 attaques_ct_cs = Array[ExtResource("1_3shsd")]([ExtResource("2_77in8"), ExtResource("3_1akmo"), ExtResource("4_l7im6"), ExtResource("5_ejk70"), ExtResource("6_1g7qq"), ExtResource("7_y60il"), ExtResource("8_6r4yp"), ExtResource("9_jqavs"), ExtResource("10_uejow"), ExtResource("11_1h5y3"), ExtResource("12_h3r5u"), ExtResource("13_12s68"), ExtResource("14_e77sf"), ExtResource("15_lup5l"), ExtResource("16_f85il"), ExtResource("17_dy6ac"), ExtResource("18_mk46x"), ExtResource("19_n43uc"), ExtResource("20_5i8rp")])
 egg_moves = Array[ExtResource("1_3shsd")]([ExtResource("39_h3r5u"), ExtResource("40_12s68"), ExtResource("41_e77sf"), ExtResource("42_lup5l"), ExtResource("43_f85il"), ExtResource("44_dy6ac")])
 attaques_tuteur = Array[ExtResource("1_3shsd")]([ExtResource("32_uejow"), ExtResource("33_1h5y3")])
-talent_possibles = Array[ExtResource("4_cv02v")]([ExtResource("40_7frys")])
+talent_possibles = Array[ExtResource("57_5i8rp")]([ExtResource("40_7frys")])
 talent_cache = ExtResource("38_hqkf0")
 sprite_front = ExtResource("54_eduf5")
 sprite_back = ExtResource("50_tetxy")

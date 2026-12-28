@@ -12,8 +12,8 @@
 [ext_resource type="Texture2D" uid="uid://6ahu1njqgtds" path="res://Asset/Interface/Pokedex/scroll.png" id="10_naiud"]
 [ext_resource type="Texture2D" uid="uid://datq23iyqmvkl" path="res://Asset/Interface/Pokedex/but_scroll.png" id="11_4bpaq"]
 [ext_resource type="Texture2D" uid="uid://dg6hgcvf4la53" path="res://Asset/Interface/Pokedex/arrow.png" id="12_naiud"]
-[ext_resource type="Script" uid="uid://c5eevj42waja4" path="res://Scripts/Interface/Arrow.gd" id="13_4bpaq"]
-[ext_resource type="Script" uid="uid://bfvx0irowt1o7" path="res://Scripts/Interface/ScrollContainer.gd" id="14_4bpaq"]
+[ext_resource type="Script" uid="uid://c5eevj42waja4" path="res://Scripts/Interface/Éléments/Arrow.gd" id="13_4bpaq"]
+[ext_resource type="Script" uid="uid://bfvx0irowt1o7" path="res://Scripts/Interface/Éléments/ScrollContainer.gd" id="14_4bpaq"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4bpaq"]
 texture = ExtResource("10_naiud")

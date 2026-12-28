@@ -1,14 +1,14 @@
 [gd_resource type="Resource" script_class="FichePNJ" format=3 uid="uid://c3tewgi84iy2h"]
 
-[ext_resource type="Script" uid="uid://ba2624405dh5v" path="res://Scripts/RegleScenarioGlobal.gd" id="1_at1nm"]
-[ext_resource type="Script" uid="uid://cuo22fo622glf" path="res://Scripts/ConditionDialogue.gd" id="1_k3c38"]
-[ext_resource type="Script" uid="uid://pumdl036x6j6" path="res://Scripts/ActionPNJData/ActionPNJData.gd" id="1_whe4g"]
-[ext_resource type="Script" uid="uid://cbgd2pd421ior" path="res://Scripts/PointEntreeScenario.gd" id="2_5p1hq"]
-[ext_resource type="Script" uid="uid://gpu3cnh17r54" path="res://Scripts/ConditionEvenement.gd" id="2_whe4g"]
-[ext_resource type="Script" uid="uid://dcnov32ibxenn" path="res://Scripts/EtapeDialogue.gd" id="3_pryj3"]
-[ext_resource type="Script" uid="uid://i3cfl86itm6" path="res://Scripts/ZoneBlocageData.gd" id="4_whe4g"]
-[ext_resource type="Script" uid="uid://bkc6nb1t70qcg" path="res://Scripts/ZoneDeclenchementData.gd" id="5_pryj3"]
-[ext_resource type="Script" uid="uid://cv246dg0b4fte" path="res://Scripts/FichePNJ.gd" id="5_x4l0o"]
+[ext_resource type="Script" uid="uid://ba2624405dh5v" path="res://Scripts/PNJ/RegleScenarioGlobal.gd" id="1_at1nm"]
+[ext_resource type="Script" uid="uid://cuo22fo622glf" path="res://Scripts/PNJ/ConditionDialogue.gd" id="1_k3c38"]
+[ext_resource type="Script" uid="uid://pumdl036x6j6" path="res://Scripts/PNJ/ActionPNJData/ActionPNJData.gd" id="1_whe4g"]
+[ext_resource type="Script" uid="uid://cbgd2pd421ior" path="res://Scripts/PNJ/PointEntreeScenario.gd" id="2_5p1hq"]
+[ext_resource type="Script" uid="uid://gpu3cnh17r54" path="res://Scripts/PNJ/ConditionEvenement.gd" id="2_whe4g"]
+[ext_resource type="Script" uid="uid://dcnov32ibxenn" path="res://Scripts/PNJ/EtapeDialogue.gd" id="3_pryj3"]
+[ext_resource type="Script" uid="uid://i3cfl86itm6" path="res://Scripts/PNJ/ZoneBlocageData.gd" id="4_whe4g"]
+[ext_resource type="Script" uid="uid://bkc6nb1t70qcg" path="res://Scripts/PNJ/ZoneDeclenchementData.gd" id="5_pryj3"]
+[ext_resource type="Script" uid="uid://cv246dg0b4fte" path="res://Scripts/PNJ/FichePNJ.gd" id="5_x4l0o"]
 
 [sub_resource type="Resource" id="Resource_27rgr"]
 script = ExtResource("1_k3c38")

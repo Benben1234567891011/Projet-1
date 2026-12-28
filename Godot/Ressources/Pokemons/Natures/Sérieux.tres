@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="NatureData" format=3 uid="uid://cbltlkm5vc72c"]
 
-[ext_resource type="Script" uid="uid://ckt65nvd5ttsj" path="res://Scripts/NatureData.gd" id="1_j46q4"]
+[ext_resource type="Script" uid="uid://ckt65nvd5ttsj" path="res://Scripts/Combat/Pokemon/NatureData.gd" id="1_j46q4"]
 
 [resource]
 script = ExtResource("1_j46q4")

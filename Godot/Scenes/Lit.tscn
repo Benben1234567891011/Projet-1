@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://dnmub37ruo8u7"]
 
-[ext_resource type="Script" uid="uid://cb1ojideandcl" path="res://Scripts/lit.gd" id="1_rmqb6"]
-[ext_resource type="Texture2D" uid="uid://7nke286rhl6q" path="res://Asset/Tileset/DP_Interieur_part1.png" id="2_u67p5"]
+[ext_resource type="Script" uid="uid://cb1ojideandcl" path="res://Scripts/Interface/lit.gd" id="1_rmqb6"]
+[ext_resource type="Texture2D" uid="uid://7nke286rhl6q" path="res://Asset/DP_Interieur_part1.png" id="2_u67p5"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_67qli"]
 texture = ExtResource("2_u67p5")

@@ -1,10 +1,10 @@
 [gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://d2jxy2iq3ojtr"]
 
-[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_8fvlu"]
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/Combat/Pokemon/Capacite/ActionCapacite/ActionCapacite.gd" id="1_8fvlu"]
 [ext_resource type="Resource" uid="uid://trft2qwfyhay" path="res://Ressources/Pokemons/Capacités/Triplattaque.tres" id="2_jkoxk"]
-[ext_resource type="Script" uid="uid://dregcqes1fk3s" path="res://Scripts/ActionCapacite/ActionForceNature.gd" id="2_ux6k4"]
+[ext_resource type="Script" uid="uid://dregcqes1fk3s" path="res://Scripts/Combat/Pokemon/Capacite/ActionCapacite/ActionForceNature.gd" id="2_ux6k4"]
 [ext_resource type="Resource" uid="uid://cwfvjl603218y" path="res://Ressources/Pokemons/Capacités/Pouvoir Lunaire.tres" id="2_whwvu"]
-[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_wjhxc"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/Combat/Pokemon/Capacite/CapaciteData.gd" id="2_wjhxc"]
 [ext_resource type="Resource" uid="uid://coiwdqsbx5ml7" path="res://Ressources/Pokemons/Capacités/Rayon Gemme.tres" id="3_jkoxk"]
 [ext_resource type="Resource" uid="uid://d37s65mt0br63" path="res://Ressources/Pokemons/Capacités/Tonnerre.tres" id="3_n6slp"]
 [ext_resource type="Resource" uid="uid://bdr2421ryjwhk" path="res://Ressources/Pokemons/Capacités/Laser Glace.tres" id="4_6hnkm"]

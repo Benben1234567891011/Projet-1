@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bynd1i65fixg5"]
 
 [ext_resource type="Texture2D" uid="uid://catvh4fo600wh" path="res://Asset/Interface/battlebacks/back_grass.png" id="1_nonvj"]
-[ext_resource type="Script" uid="uid://beor8amhfg02" path="res://Scripts/scene_combat.gd" id="2_7n5ee"]
+[ext_resource type="Script" uid="uid://beor8amhfg02" path="res://Scripts/Combat/scene_combat.gd" id="2_7n5ee"]
 [ext_resource type="Texture2D" uid="uid://5qal13ekrrmm" path="res://Asset/Interface/Combat/message_box.png" id="2_24hxr"]
 [ext_resource type="Texture2D" uid="uid://deaj4jf2dhql0" path="res://Asset/Interface/pause2.png" id="3_66amy"]
 [ext_resource type="Texture2D" uid="uid://cd7kkp8wic7tp" path="res://Asset/Interface/Combat/PPBoxRouge.tres" id="3_xv4v8"]

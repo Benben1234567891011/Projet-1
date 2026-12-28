@@ -1,20 +1,20 @@
 [gd_scene format=4 uid="uid://b0bvnjfw3mvom"]
 
-[ext_resource type="Texture2D" uid="uid://7nke286rhl6q" path="res://Asset/DP_Interieur_part1.png" id="1_koqj8"]
-[ext_resource type="Script" uid="uid://bamm1d4unfeu5" path="res://Scripts/DonneesMap.gd" id="1_npvw4"]
-[ext_resource type="TileSet" uid="uid://0ih8jdppl4yu" path="res://Ressources/lit.tres" id="2_je3va"]
-[ext_resource type="TileSet" uid="uid://dn8keuup3a7i0" path="res://Ressources/plantes_interieur_maison.tres" id="2_p8af0"]
-[ext_resource type="PackedScene" uid="uid://cemuqc6eptvte" path="res://Scenes/scene_trigger.tscn" id="3_je3va"]
-[ext_resource type="PackedScene" uid="uid://bys4vtjylsh5q" path="res://Scenes/joueur.tscn" id="4_83y3j"]
-[ext_resource type="PackedScene" uid="uid://bcy0s2fm75nxf" path="res://Scenes/canvas_layer.tscn" id="5_5dxlo"]
-[ext_resource type="AudioStream" uid="uid://b3qfef1aeshtu" path="res://Audio/bgm/lyra.ogg" id="5_g8cmo"]
-[ext_resource type="PackedScene" uid="uid://kqxfoo7fc681" path="res://Scenes/Entitées/PNJ/Objets/pc_1.tscn" id="6_g8cmo"]
-[ext_resource type="PackedScene" uid="uid://uvbyfa1jtt5l" path="res://Scenes/Entitées/PNJ/Objets/blibliothèque1.tscn" id="7_yx63d"]
-[ext_resource type="PackedScene" uid="uid://b8odvekqqdm3u" path="res://Scenes/Entitées/PNJ/Objets/télé_1.tscn" id="8_st2r2"]
-[ext_resource type="Script" uid="uid://dlagk381i4bve" path="res://Scripts/precharge_scene.gd" id="11_31048"]
+[ext_resource type="Script" uid="uid://bamm1d4unfeu5" path="res://Scripts/Map/DonneesMap.gd" id="1_mdi0j"]
+[ext_resource type="AudioStream" uid="uid://b3qfef1aeshtu" path="res://Audio/bgm/lyra.ogg" id="2_bcops"]
+[ext_resource type="Texture2D" uid="uid://7nke286rhl6q" path="res://Asset/DP_Interieur_part1.png" id="3_qmire"]
+[ext_resource type="TileSet" uid="uid://0ih8jdppl4yu" path="res://Ressources/lit.tres" id="4_gme5e"]
+[ext_resource type="TileSet" uid="uid://dn8keuup3a7i0" path="res://Ressources/plantes_interieur_maison.tres" id="5_jamnw"]
+[ext_resource type="PackedScene" uid="uid://cemuqc6eptvte" path="res://Scenes/scene_trigger.tscn" id="6_tohrf"]
+[ext_resource type="PackedScene" uid="uid://kqxfoo7fc681" path="res://Scenes/Entitées/PNJ/Objets/pc_1.tscn" id="7_0kbxw"]
+[ext_resource type="PackedScene" uid="uid://uvbyfa1jtt5l" path="res://Scenes/Entitées/PNJ/Objets/blibliothèque1.tscn" id="8_ivlmb"]
+[ext_resource type="PackedScene" uid="uid://b8odvekqqdm3u" path="res://Scenes/Entitées/PNJ/Objets/télé_1.tscn" id="9_xx27i"]
+[ext_resource type="PackedScene" uid="uid://bys4vtjylsh5q" path="res://Scenes/joueur.tscn" id="10_vs4ff"]
+[ext_resource type="PackedScene" uid="uid://bcy0s2fm75nxf" path="res://Scenes/canvas_layer.tscn" id="11_vdw5c"]
+[ext_resource type="Script" uid="uid://dlagk381i4bve" path="res://Scripts/Map/precharge_scene.gd" id="12_0gnbd"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wb38y"]
-texture = ExtResource("1_koqj8")
+texture = ExtResource("3_qmire")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 1:0/0 = 0
@@ -479,7 +479,7 @@ tile_size = Vector2i(32, 32)
 sources/1 = SubResource("TileSetAtlasSource_wb38y")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3urrs"]
-texture = ExtResource("1_koqj8")
+texture = ExtResource("3_qmire")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 1:0/0 = 0
@@ -944,7 +944,7 @@ tile_size = Vector2i(32, 32)
 sources/1 = SubResource("TileSetAtlasSource_3urrs")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_aukmp"]
-texture = ExtResource("1_koqj8")
+texture = ExtResource("3_qmire")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 1:0/0 = 0
@@ -1409,7 +1409,7 @@ tile_size = Vector2i(32, 32)
 sources/0 = SubResource("TileSetAtlasSource_aukmp")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0q4ij"]
-texture = ExtResource("1_koqj8")
+texture = ExtResource("3_qmire")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 1:0/0 = 0
@@ -1953,7 +1953,7 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_0q4ij")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jxq7v"]
-texture = ExtResource("1_koqj8")
+texture = ExtResource("3_qmire")
 texture_region_size = Vector2i(8, 8)
 0:0/0 = 0
 1:0/0 = 0
@@ -8052,7 +8052,7 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_jxq7v")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_47ky6"]
-texture = ExtResource("1_koqj8")
+texture = ExtResource("3_qmire")
 texture_region_size = Vector2i(8, 8)
 0:0/0 = 0
 1:0/0 = 0
@@ -14189,9 +14189,9 @@ size = Vector2(160, 32)
 size = Vector2(103.905, 25)
 
 [node name="InterieurMaison4" type="Node2D" unique_id=386407741]
-script = ExtResource("1_npvw4")
+script = ExtResource("1_mdi0j")
 nom_lieu = "Maison Bourg Serein"
-musique_bgm = ExtResource("5_g8cmo")
+musique_bgm = ExtResource("2_bcops")
 
 [node name="Tiles" type="Node2D" parent="." unique_id=701810458]
 
@@ -14220,11 +14220,11 @@ tile_set = SubResource("TileSet_47ky6")
 
 [node name="Lit" type="TileMapLayer" parent="Tiles" unique_id=656606862]
 tile_map_data = PackedByteArray("AAAMAAgAAAAAACkAAAAMAAkAAAAAACoAAAAMAAoAAAAAACsAAAAMAAsAAAAAACwAAAAMAAwAAAAAAC0AAAANAAgAAAABACkAAAANAAkAAAABACoAAAANAAoAAAABACsAAAANAAsAAAABACwAAAANAAwAAAABAC0AAAA=")
-tile_set = ExtResource("2_je3va")
+tile_set = ExtResource("4_gme5e")
 
 [node name="Plantes" type="TileMapLayer" parent="Tiles" unique_id=821664876]
 tile_map_data = PackedByteArray("AAANABAAAAAAADQAAAANABEAAAAAADUAAAANABIAAAAAADYAAAANABMAAAAAADcAAAAAABAAAAABADQAAAAAABEAAAABADUAAAAAABIAAAABADYAAAAAABMAAAABADcAAAA=")
-tile_set = ExtResource("2_p8af0")
+tile_set = ExtResource("5_jamnw")
 
 [node name="Esaclier" type="TileMapLayer" parent="Tiles" unique_id=1403718181]
 tile_set = SubResource("TileSet_0q4ij")
@@ -14236,31 +14236,32 @@ tile_set = SubResource("TileSet_otdiu")
 [node name="SpawnPoint1" type="Marker2D" parent="." unique_id=106303007]
 position = Vector2(224, 288)
 
-[node name="SceneTrigger" parent="." unique_id=1653135851 instance=ExtResource("3_je3va")]
+[node name="SceneTrigger" parent="." unique_id=1653135851 instance=ExtResource("6_tohrf")]
 position = Vector2(240, 352)
 scale = Vector2(2.5, 2.5)
-scene_cible = "res://Scenes/bourg_serein_2.tscn"
+scene_cible = "res://Scenes/Map/Villes/bourg_serein_2.tscn"
 spawn_point_cible = "SpawnMaison4"
-musique_de_la_zone = ExtResource("5_g8cmo")
+musique_de_la_zone = ExtResource("2_bcops")
+modes_transition = Array[int]([2, 3, 4, 5])
 
 [node name="AutresJoueurs" type="Node2D" parent="." unique_id=2139842398]
 
-[node name="PC1" parent="." unique_id=844560525 instance=ExtResource("6_g8cmo")]
+[node name="PC1" parent="." unique_id=844560525 instance=ExtResource("7_0kbxw")]
 position = Vector2(288, 128)
 
-[node name="Blibliothèque" parent="." unique_id=1665951425 instance=ExtResource("7_yx63d")]
+[node name="Blibliothèque" parent="." unique_id=1665951425 instance=ExtResource("8_ivlmb")]
 position = Vector2(160, 128)
 
-[node name="Télé1" parent="." unique_id=204639431 instance=ExtResource("8_st2r2")]
+[node name="Télé1" parent="." unique_id=204639431 instance=ExtResource("9_xx27i")]
 position = Vector2(192, 128)
 
-[node name="Télé2" parent="." unique_id=1506987830 instance=ExtResource("8_st2r2")]
+[node name="Télé2" parent="." unique_id=1506987830 instance=ExtResource("9_xx27i")]
 position = Vector2(224, 128)
 
-[node name="Joueur" parent="." unique_id=1239228250 instance=ExtResource("4_83y3j")]
+[node name="Joueur" parent="." unique_id=1239228250 instance=ExtResource("10_vs4ff")]
 position = Vector2(288, 160)
 
-[node name="TouchControl" parent="." unique_id=819152339 instance=ExtResource("5_5dxlo")]
+[node name="TouchControl" parent="." unique_id=819152339 instance=ExtResource("11_vdw5c")]
 
 [node name="Collisions" type="StaticBody2D" parent="." unique_id=1365732586]
 physics_material_override = SubResource("PhysicsMaterial_3urrs")
@@ -14303,4 +14304,4 @@ rotation = -0.463495
 shape = SubResource("RectangleShape2D_47ky6")
 
 [node name="PrechargeScene" type="Node" parent="." unique_id=1907432220]
-script = ExtResource("11_31048")
+script = ExtResource("12_0gnbd")

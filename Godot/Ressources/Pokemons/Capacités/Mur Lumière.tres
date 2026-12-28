@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://dycv4w28h5cjs"]
 
-[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_s1qwy"]
-[ext_resource type="Script" uid="uid://tauedf8f1wsp" path="res://Scripts/ActionCapacite/ActionProtection.gd" id="2_4qe27"]
-[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_7smk0"]
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/Combat/Pokemon/Capacite/ActionCapacite/ActionCapacite.gd" id="1_s1qwy"]
+[ext_resource type="Script" uid="uid://tauedf8f1wsp" path="res://Scripts/Combat/Pokemon/Capacite/ActionCapacite/ActionProtection.gd" id="2_4qe27"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/Combat/Pokemon/Capacite/CapaciteData.gd" id="2_7smk0"]
 
 [sub_resource type="Resource" id="Resource_k707j"]
 script = ExtResource("2_4qe27")

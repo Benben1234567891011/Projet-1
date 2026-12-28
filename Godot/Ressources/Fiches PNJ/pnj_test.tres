@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="FichePNJ" format=3 uid="uid://bcv0s7cd5sjk"]
 
-[ext_resource type="Script" uid="uid://cr4elqmq5fvgh" path="res://Scripts/Message.gd" id="1_cr5a7"]
-[ext_resource type="Script" uid="uid://dcnov32ibxenn" path="res://Scripts/EtapeDialogue.gd" id="1_ejweq"]
-[ext_resource type="Script" uid="uid://cv246dg0b4fte" path="res://Scripts/FichePNJ.gd" id="1_ukdku"]
-[ext_resource type="Script" uid="uid://i3cfl86itm6" path="res://Scripts/ZoneBlocageData.gd" id="3_c7ryq"]
+[ext_resource type="Script" uid="uid://cr4elqmq5fvgh" path="res://Scripts/Interface/Message/Message.gd" id="1_cr5a7"]
+[ext_resource type="Script" uid="uid://dcnov32ibxenn" path="res://Scripts/PNJ/EtapeDialogue.gd" id="1_ejweq"]
+[ext_resource type="Script" uid="uid://cv246dg0b4fte" path="res://Scripts/PNJ/FichePNJ.gd" id="1_ukdku"]
+[ext_resource type="Script" uid="uid://i3cfl86itm6" path="res://Scripts/PNJ/ZoneBlocageData.gd" id="3_c7ryq"]
 
 [sub_resource type="Resource" id="Resource_ejweq"]
 script = ExtResource("1_ejweq")

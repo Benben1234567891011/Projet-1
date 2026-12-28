@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="FichePNJ" format=3 uid="uid://b8awd57ud2f7r"]
 
-[ext_resource type="Script" uid="uid://gpu3cnh17r54" path="res://Scripts/ConditionEvenement.gd" id="1_6i35q"]
-[ext_resource type="Script" uid="uid://pumdl036x6j6" path="res://Scripts/ActionPNJData/ActionPNJData.gd" id="1_17fmt"]
-[ext_resource type="Script" uid="uid://cv246dg0b4fte" path="res://Scripts/FichePNJ.gd" id="1_jm2td"]
-[ext_resource type="Script" uid="uid://cuo22fo622glf" path="res://Scripts/ConditionDialogue.gd" id="1_y5w4y"]
-[ext_resource type="Script" uid="uid://dcnov32ibxenn" path="res://Scripts/EtapeDialogue.gd" id="2_cllf6"]
-[ext_resource type="Script" uid="uid://i3cfl86itm6" path="res://Scripts/ZoneBlocageData.gd" id="3_ji6uo"]
+[ext_resource type="Script" uid="uid://gpu3cnh17r54" path="res://Scripts/PNJ/ConditionEvenement.gd" id="1_6i35q"]
+[ext_resource type="Script" uid="uid://pumdl036x6j6" path="res://Scripts/PNJ/ActionPNJData/ActionPNJData.gd" id="1_17fmt"]
+[ext_resource type="Script" uid="uid://cv246dg0b4fte" path="res://Scripts/PNJ/FichePNJ.gd" id="1_jm2td"]
+[ext_resource type="Script" uid="uid://cuo22fo622glf" path="res://Scripts/PNJ/ConditionDialogue.gd" id="1_y5w4y"]
+[ext_resource type="Script" uid="uid://dcnov32ibxenn" path="res://Scripts/PNJ/EtapeDialogue.gd" id="2_cllf6"]
+[ext_resource type="Script" uid="uid://i3cfl86itm6" path="res://Scripts/PNJ/ZoneBlocageData.gd" id="3_ji6uo"]
 [ext_resource type="SpriteFrames" uid="uid://crp1mny1jtoke" path="res://Ressources/pnj_sprite_frames (modele).tres" id="4_cllf6"]
-[ext_resource type="Script" uid="uid://bkc6nb1t70qcg" path="res://Scripts/ZoneDeclenchementData.gd" id="5_e0ril"]
+[ext_resource type="Script" uid="uid://bkc6nb1t70qcg" path="res://Scripts/PNJ/ZoneDeclenchementData.gd" id="5_e0ril"]
 
 [sub_resource type="Resource" id="Resource_cllf6"]
 script = ExtResource("1_y5w4y")

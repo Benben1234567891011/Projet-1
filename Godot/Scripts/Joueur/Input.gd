@@ -29,13 +29,14 @@ func _process(_delta: float) -> void:
 	# 3. ENVOI DE L'ORDRE AU NOEUDMOUVEMENT
 	var mouvement_node = get_parent().get_node("Mouvement")
 	
-	if mouvement_node:
-		if input_vector != Vector2.ZERO:
-			# Envoie la direction  (Haut, Bas, Gauche ou Droite)
-			mouvement_node.ecouter_input_continu(input_vector)
-		else:
-			# COMMANDE D'ARRET : Règle ton problème d'animation
-			mouvement_node.est_a_l_arret()
-	else :
-		print("ERREUR : Le noeud Mouvement est introuvable")
+	if TransitionManager._en_transition == false:
+		if mouvement_node:
+			if input_vector != Vector2.ZERO:
+				# Envoie la direction  (Haut, Bas, Gauche ou Droite)
+				mouvement_node.ecouter_input_continu(input_vector)
+			else:
+				# COMMANDE D'ARRET : Règle ton problème d'animation
+				mouvement_node.est_a_l_arret()
+		else :
+			print("ERREUR : Le noeud Mouvement est introuvable")
 	

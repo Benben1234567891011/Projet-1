@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://itxu2jgi5qs0"]
 
-[ext_resource type="Texture2D" uid="uid://c2js06vf4dgas" path="res://Asset/Interieur.png" id="1_i6vkf"]
+[ext_resource type="Texture2D" uid="uid://c2js06vf4dgas" path="res://Asset/Tileset/Interieur.png" id="1_i6vkf"]
 [ext_resource type="PackedScene" uid="uid://cemuqc6eptvte" path="res://Scenes/scene_trigger.tscn" id="2_p6gmc"]
 [ext_resource type="PackedScene" uid="uid://bys4vtjylsh5q" path="res://Scenes/joueur.tscn" id="2_tlyrh"]
 [ext_resource type="PackedScene" uid="uid://bcy0s2fm75nxf" path="res://Scenes/canvas_layer.tscn" id="3_p6gmc"]

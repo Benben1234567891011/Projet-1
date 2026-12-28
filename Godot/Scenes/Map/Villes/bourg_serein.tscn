@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://gc2toqcvrgvc"]
 
-[ext_resource type="Script" uid="uid://t50px08yeays" path="res://Scripts/Level.gd" id="1_mwbbi"]
+[ext_resource type="Script" uid="uid://t50px08yeays" path="res://Scripts/Map/Level.gd" id="1_mwbbi"]
 [ext_resource type="Texture2D" uid="uid://dmupoy5inx8gv" path="res://Nature.png" id="2_lpeir"]
 [ext_resource type="Texture2D" uid="uid://lp802da8egm1" path="res://Batiments.png" id="3_srsnh"]
 [ext_resource type="Texture2D" uid="uid://dg86yb52clrdx" path="res://Nature 2.png" id="4_xtwso"]
@@ -13,8 +13,8 @@
 [ext_resource type="PackedScene" uid="uid://cemuqc6eptvte" path="res://Scenes/scene_trigger.tscn" id="11_p6sp5"]
 [ext_resource type="PackedScene" uid="uid://bys4vtjylsh5q" path="res://Scenes/joueur.tscn" id="12_b4nec"]
 [ext_resource type="PackedScene" uid="uid://bcy0s2fm75nxf" path="res://Scenes/canvas_layer.tscn" id="13_qp78n"]
-[ext_resource type="PackedScene" uid="uid://cb3ct3wwfyspi" path="res://Scenes/PNJ/pnj_capitaine1.tscn" id="14_jlqa4"]
-[ext_resource type="PackedScene" uid="uid://d14iffnoki04b" path="res://Scenes/PNJ/pnj_bloc_b_serein.tscn" id="15_mhcbw"]
+[ext_resource type="PackedScene" uid="uid://cb3ct3wwfyspi" path="res://Scenes/pnj_capitaine1.tscn" id="14_jlqa4"]
+[ext_resource type="PackedScene" uid="uid://d14iffnoki04b" path="res://Scenes/pnj_bloc_b_serein.tscn" id="15_mhcbw"]
 [ext_resource type="PackedScene" uid="uid://b7tc2k648ws8o" path="res://Scenes/message_manager.tscn" id="16_t8mb8"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ap3gs"]

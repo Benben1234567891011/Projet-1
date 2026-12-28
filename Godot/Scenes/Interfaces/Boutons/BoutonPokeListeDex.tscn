@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bgok8flelif0a"]
 
 [ext_resource type="Texture2D" uid="uid://b0aegpcbye3kv" path="res://Asset/Interface/Pokedex/but_list.png" id="1_86m3w"]
-[ext_resource type="Script" uid="uid://bqv23xukjtvf4" path="res://Scripts/Interface/BoutonPokeListeDex.gd" id="1_upgwq"]
+[ext_resource type="Script" uid="uid://bqv23xukjtvf4" path="res://Scripts/Interface/Éléments/Boutons/BoutonPokeListeDex.gd" id="1_upgwq"]
 [ext_resource type="Texture2D" uid="uid://lkvjo30e5x51" path="res://Asset/Interface/Pokedex/catch.png" id="3_of7iv"]
 
 [node name="BoutonPokeListeDex" type="Control" unique_id=1950802086]

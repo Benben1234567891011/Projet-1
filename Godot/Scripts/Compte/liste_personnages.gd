@@ -8,7 +8,7 @@ var musique_depart = preload("res://Audio/bgm/lyra.ogg")
 func _ready():
 	ResourceLoader.load_threaded_request("res://Scenes/SelectionPersonnage.tscn")
 	ResourceLoader.load_threaded_request("res://Scenes/connexion_compte.tscn")
-	ResourceLoader.load_threaded_request("res://Scenes/Maisons/interieur_maison_1_etage_1.tscn")
+	ResourceLoader.load_threaded_request("res://Scenes/Map/Maisons/interieur_maison_1_etage_1.tscn")
 	nouveau.pressed.connect(_on_nouveau_perso)
 	deco.pressed.connect(_on_deconnexion)
 	
@@ -65,7 +65,7 @@ func _lancer_partie(perso_objet: Personnage):
 	Global.personnage_actif = perso_objet
 	MultiplayerManager.demarrer_mmo()
 	SoundManager.prochaine_musique = musique_depart
-	TransitionManager.changer_scene("res://Scenes/Maisons/interieur_maison_1_etage_1.tscn", "SpawnDepart")
+	TransitionManager.changer_scene("res://Scenes/Map/Maisons/interieur_maison_1_etage_1.tscn", "SpawnDepart")
 
 func _on_nouveau_perso():
 	TransitionManager.changer_scene("res://Scenes/SelectionPersonnage.tscn", "")

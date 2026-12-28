@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=4 uid="uid://6lbljihcvpy1"]
+[gd_scene format=4 uid="uid://6lbljihcvpy1"]
 
 [ext_resource type="Texture2D" uid="uid://7nke286rhl6q" path="res://Asset/DP_Interieur_part1.png" id="1_8u45x"]
 [ext_resource type="TileSet" uid="uid://bel5nrksxpjso" path="res://Ressources/meubles_interieur_maison.tres" id="2_dy0a7"]
@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://bcy0s2fm75nxf" path="res://Scenes/canvas_layer.tscn" id="7_hnk2x"]
 [ext_resource type="PackedScene" uid="uid://b7tc2k648ws8o" path="res://Scenes/message_manager.tscn" id="8_bdwhw"]
 [ext_resource type="PackedScene" uid="uid://hidt05tj11wt" path="res://Scenes/transition_manager.tscn" id="10_e3fsk"]
-[ext_resource type="Script" uid="uid://dlagk381i4bve" path="res://Scripts/precharge_scene.gd" id="11_pr465"]
+[ext_resource type="Script" uid="uid://dlagk381i4bve" path="res://Scripts/Map/precharge_scene.gd" id="11_pr465"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wb38y"]
 texture = ExtResource("1_8u45x")

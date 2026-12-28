@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cohpg6jboxlfo"]
 
 [ext_resource type="Texture2D" uid="uid://bgps8v6ourfud" path="res://Asset/Interface/Equipe/SlotPokemon1.tres" id="1_a0ner"]
-[ext_resource type="Script" uid="uid://d1grxqci8s6pk" path="res://Scripts/slot_pokemon_combat.gd" id="2_a0ner"]
+[ext_resource type="Script" uid="uid://d1grxqci8s6pk" path="res://Scripts/Interface/Éléments/Boutons/slot_pokemon_combat.gd" id="2_a0ner"]
 [ext_resource type="FontFile" uid="uid://dejx4cyjqdqs3" path="res://Asset/Fonts/PokemonDS.ttf" id="3_r60rj"]
 [ext_resource type="Texture2D" uid="uid://dbf55uc6dquvu" path="res://Asset/Interface/Equipe/Barres de PV/barre_de_pv_verte.tres" id="4_x5dfe"]
 [ext_resource type="StyleBox" uid="uid://dxl2m7rsc1ouy" path="res://Asset/Styles/StyleBoxFlatBoutonResume.tres" id="5_xc2cq"]

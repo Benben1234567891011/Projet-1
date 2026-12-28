@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b2k6c5dr1l1qm"]
 
 [ext_resource type="Texture2D" uid="uid://bbwatgs446hb1" path="res://Asset/PokeIcone/Femelle/0001_Icone_Femelle.tres" id="1_7gph1"]
-[ext_resource type="Script" uid="uid://bblxgky4344co" path="res://Scripts/Interface/BoutonPokeCompteur.gd" id="1_alj7u"]
+[ext_resource type="Script" uid="uid://bblxgky4344co" path="res://Scripts/Interface/Éléments/Boutons/BoutonPokeCompteur.gd" id="1_alj7u"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lcvpj"]
 bg_color = Color(0.4313402, 0.43134028, 0.43134007, 1)

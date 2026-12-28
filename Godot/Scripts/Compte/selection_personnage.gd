@@ -14,7 +14,7 @@ func _ready() -> void:
 	color_rect_garcon.visible = false
 	color_rect_fille.visible = false
 	
-	ResourceLoader.load_threaded_request("res://Scenes/Maisons/interieur_maison_1_etage_1.tscn")
+	ResourceLoader.load_threaded_request("res://Scenes/Map/Maisons/interieur_maison_1_etage_1.tscn")
 	
 	bouton_garcon.pressed.connect(_on_garcon_choisi)
 	bouton_fille.pressed.connect(_on_fille_choisi)
@@ -62,7 +62,7 @@ func _on_valider():
 			SaveManager.sauvegarder()
 			MultiplayerManager.demarrer_mmo()
 			SoundManager.prochaine_musique = musique_depart
-			TransitionManager.instance.changer_scene("res://Scenes/Maisons/interieur_maison_1_etage_1.tscn", "SpawnDepart")
+			TransitionManager.instance.changer_scene("res://Scenes/Map/Maisons/interieur_maison_1_etage_1.tscn", "SpawnDepart")
 		else:
 			print("Échec : Ce pseudo de personnage est déjà utilisé.")
 		bouton_valider.disabled = false

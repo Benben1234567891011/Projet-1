@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d4c2sy7t2cc0h"]
 
-[ext_resource type="Script" uid="uid://0pto226ibg8w" path="res://Scripts/joueur_distant.gd" id="1_rvi6u"]
+[ext_resource type="Script" uid="uid://0pto226ibg8w" path="res://Scripts/MultiJoueur/joueur_distant.gd" id="1_rvi6u"]
 [ext_resource type="SpriteFrames" uid="uid://6ow6iyxqy2lk" path="res://Ressources/SpriteFrames/Joueur/joueur_garcon_sprite_frames.tres" id="4_8f7q8"]
 
 [node name="Joueur" type="CharacterBody2D" unique_id=995675222 groups=["Joueur"]]

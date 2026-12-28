@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="TalentData" format=3 uid="uid://csnh363e7m8wv"]
 
-[ext_resource type="Script" uid="uid://c36kvifj4epgi" path="res://Scripts/ActionCombatData/ActionCombatData.gd" id="1_g548j"]
-[ext_resource type="Script" uid="uid://ciwdvybxior7y" path="res://Scripts/ActionCombatData/ActionEmpecheStatut.gd" id="2_evmf7"]
-[ext_resource type="Script" uid="uid://m0chbs4cnih6" path="res://Scripts/TalentData.gd" id="2_ncn4x"]
+[ext_resource type="Script" uid="uid://c36kvifj4epgi" path="res://Scripts/Combat/Pokemon/Talent/ActionCombatData/ActionCombatData.gd" id="1_g548j"]
+[ext_resource type="Script" uid="uid://ciwdvybxior7y" path="res://Scripts/Combat/Pokemon/Talent/ActionCombatData/ActionEmpecheStatut.gd" id="2_evmf7"]
+[ext_resource type="Script" uid="uid://m0chbs4cnih6" path="res://Scripts/Combat/Pokemon/Talent/TalentData.gd" id="2_ncn4x"]
 
 [sub_resource type="Resource" id="Resource_rlxk5"]
 script = ExtResource("2_evmf7")

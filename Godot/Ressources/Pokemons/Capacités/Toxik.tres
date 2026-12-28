@@ -1,10 +1,10 @@
 [gd_resource type="Resource" script_class="CapaciteData" format=3 uid="uid://baiuokoik7eum"]
 
-[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/ActionCapacite/ActionCapacite.gd" id="1_kshtb"]
-[ext_resource type="Script" uid="uid://dao2vrdt2kxea" path="res://Scripts/ProbabiliteStatut.gd" id="2_df0my"]
-[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/CapaciteData.gd" id="2_pl4lf"]
-[ext_resource type="Script" uid="uid://b5awuotgatbwm" path="res://Scripts/ActionCapacite/ActionStatutAleatoires.gd" id="3_oi4fu"]
-[ext_resource type="Script" uid="uid://dbqk8c0cl1l63" path="res://Scripts/ActionCapacite/ActionPrecisionType.gd" id="4_oi4fu"]
+[ext_resource type="Script" uid="uid://bo30qedb4ejyx" path="res://Scripts/Combat/Pokemon/Capacite/ActionCapacite/ActionCapacite.gd" id="1_kshtb"]
+[ext_resource type="Script" uid="uid://dao2vrdt2kxea" path="res://Scripts/Combat/ProbabiliteStatut.gd" id="2_df0my"]
+[ext_resource type="Script" uid="uid://of4ywksbb4eo" path="res://Scripts/Combat/Pokemon/Capacite/CapaciteData.gd" id="2_pl4lf"]
+[ext_resource type="Script" uid="uid://b5awuotgatbwm" path="res://Scripts/Combat/Pokemon/Capacite/ActionCapacite/ActionStatutAleatoires.gd" id="3_oi4fu"]
+[ext_resource type="Script" uid="uid://dbqk8c0cl1l63" path="res://Scripts/Combat/Pokemon/Capacite/ActionCapacite/ActionPrecisionType.gd" id="4_oi4fu"]
 
 [sub_resource type="Resource" id="Resource_c6rdq"]
 script = ExtResource("2_df0my")

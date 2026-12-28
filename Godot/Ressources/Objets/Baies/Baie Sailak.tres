@@ -1,10 +1,10 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://qtlv78i8rhy1"]
 
-[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/ActionItem/ActionItem.gd" id="1_y6hcn"]
-[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/ItemData.gd" id="2_nbg1i"]
-[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/ActionItem/Baies/EffetBaie.gd" id="2_xhu66"]
-[ext_resource type="Script" uid="uid://qcnexy4i4bg6" path="res://Scripts/ActionItem/Baies/EffetBoostStatSurPV.gd" id="3_u2ggo"]
-[ext_resource type="Script" uid="uid://bk6s1yy3nhtqm" path="res://Scripts/ModifStat.gd" id="4_gr6p5"]
+[ext_resource type="Script" uid="uid://dhlo1ror03jid" path="res://Scripts/Item/ActionItem/ActionItem.gd" id="1_y6hcn"]
+[ext_resource type="Script" uid="uid://dvjqmupi1n7n7" path="res://Scripts/Item/ItemData.gd" id="2_nbg1i"]
+[ext_resource type="Script" uid="uid://b8kidfc60s2k" path="res://Scripts/Item/ActionItem/Baies/EffetBaie.gd" id="2_xhu66"]
+[ext_resource type="Script" uid="uid://qcnexy4i4bg6" path="res://Scripts/Item/ActionItem/Baies/EffetBoostStatSurPV.gd" id="3_u2ggo"]
+[ext_resource type="Script" uid="uid://bk6s1yy3nhtqm" path="res://Scripts/Combat/ModifStat.gd" id="4_gr6p5"]
 [ext_resource type="Texture2D" uid="uid://chpjqd5hytuq3" path="res://Asset/Icones/Baies/Baie Sailak.png" id="5_qpont"]
 
 [sub_resource type="Resource" id="Resource_oyarh"]

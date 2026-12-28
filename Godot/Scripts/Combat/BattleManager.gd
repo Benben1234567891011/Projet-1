@@ -334,7 +334,7 @@ func _finir_combat(resultat: String):
 	print("🏁 FIN DU COMBAT : ", resultat)
 	if SceneCombat.instance:
 		await SceneCombat.instance.afficher_message_combat("🏁 FIN DU COMBAT : " + resultat)
-	TransitionManager.instance.changer_scene(Global.dernier_lieu_visite, "POSITION_JOUEUR")
+	TransitionManager.changer_scene(Global.dernier_lieu_visite, "POSITION_JOUEUR", TransitionManager.Modes.IRIS)
 	etat_actuel = BattleState.END
 	nb_tentatives_fuite = 0
 

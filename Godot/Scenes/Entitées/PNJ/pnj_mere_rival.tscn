@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cspxgmhfidgot"]
 
-[ext_resource type="Script" uid="uid://csdh1pb5nq83a" path="res://Scripts/pnj.gd" id="1_8wth5"]
-[ext_resource type="Script" uid="uid://c607bepbctn2j" path="res://Scripts/MouvementPNJ.gd" id="2_ttob8"]
+[ext_resource type="Script" uid="uid://csdh1pb5nq83a" path="res://Scripts/PNJ/pnj.gd" id="1_8wth5"]
+[ext_resource type="Script" uid="uid://c607bepbctn2j" path="res://Scripts/PNJ/MouvementPNJ.gd" id="2_ttob8"]
 [ext_resource type="SpriteFrames" uid="uid://ywomh5ojyemq" path="res://Ressources/SpriteFrames/PNJ/pnj_sprite_frames (mere_rival).tres" id="3_8wth5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pcvj2"]

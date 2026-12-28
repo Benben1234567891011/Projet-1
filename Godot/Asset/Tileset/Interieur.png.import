@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2js06vf4dgas"
-path="res://.godot/imported/Interieur.png-6354c47cb5f108cead4905ac054d1af6.ctex"
+path="res://.godot/imported/Interieur.png-865d9335ab114681cf1ee3bb3ede8fa7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Scripts/Interieur.png"
-dest_files=["res://.godot/imported/Interieur.png-6354c47cb5f108cead4905ac054d1af6.ctex"]
+source_file="res://Asset/Tileset/Interieur.png"
+dest_files=["res://.godot/imported/Interieur.png-865d9335ab114681cf1ee3bb3ede8fa7.ctex"]
 
 [params]
 
