@@ -14,6 +14,8 @@ static var instance: InterfacePokedex
 @onready var scroll_container: ScrollContainer = $PanelListe/ScrollContainer
 @onready var v_box_container: VBoxContainer = $PanelListe/ScrollContainer/VBoxContainer
 @onready var marker_2d: Marker2D = $Marker2D
+@onready var label_vus: Label = $PanelListe/LabelVus
+@onready var label_pris: Label = $PanelListe/LabelPris
 
 @onready var winsprite: Sprite2D = $Winsprite
 @onready var label: Label = $Label
@@ -34,6 +36,8 @@ func fermer():
 	visible = false
 
 func actualiser():
+	var pris: int = 0
+	var vus: int = 0
 	for enfant in v_box_container.get_children():
 		enfant.queue_free()
 	var pokedex_local: Dictionary = {"res://Ressources/Pokemons/Pokemons/Bulbizarre.tres": "capture", "res://Ressources/Pokemons/Pokemons/Herbizarre.tres": "vu"}
@@ -50,15 +54,21 @@ func actualiser():
 		btn.label_nom.text = poke.nom
 		var btn_2 = btn.duplicate()
 		v_box_container.add_child(btn_2)
+		if pokedex_local[path_poke] == "capture":
+			pris += 1
+		else:
+			vus += 1
+	label_pris.text = "PRIS : " + str(pris)
+	label_vus.text = "VUS : " + str(vus)
 	var btn_bas: BoutonPokeListeDex = bouton.instantiate()
 	v_box_container.add_child(btn_bas)
 	btn_bas.modulate = Color("ffffff00")
+	
 	await get_tree().process_frame
 	scroll_container.value_changed.connect(_on_value_changed)
 	_on_value_changed()
 
 func _on_value_changed():
-	print("_on_v_scroll_bar_value_changed")
 	var btn: BoutonPokeListeDex = null
 	for enfant in v_box_container.get_children():
 		if "visible" in enfant:

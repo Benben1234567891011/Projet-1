@@ -114,7 +114,7 @@ resize_font_to_fit = true
 maximum_font_size = 100
 
 [node name="Winnum" type="Sprite2D" parent="PanelListe" unique_id=1719319484]
-position = Vector2(140.37646, 475)
+position = Vector2(136.00002, 472)
 scale = Vector2(3.2470589, 3.5357137)
 texture = ExtResource("8_2fsx4")
 
@@ -155,6 +155,24 @@ texture_filter = 1
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+
+[node name="LabelVus" type="Label" parent="PanelListe" unique_id=545379490]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 392.0
+offset_right = 256.0
+offset_bottom = 448.0
+vertical_alignment = 1
+resize_font_to_fit = true
+
+[node name="LabelPris" type="Label" parent="PanelListe" unique_id=1072421094]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 488.0
+offset_right = 256.0
+offset_bottom = 544.0
+vertical_alignment = 1
+resize_font_to_fit = true
 
 [node name="PanelInfos" type="Panel" parent="." unique_id=917347651]
 visible = false
