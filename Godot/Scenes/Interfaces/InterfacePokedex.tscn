@@ -118,11 +118,6 @@ position = Vector2(140.37646, 475)
 scale = Vector2(3.2470589, 3.5357137)
 texture = ExtResource("8_2fsx4")
 
-[node name="Winsprite" type="Sprite2D" parent="PanelListe" unique_id=1273071589]
-position = Vector2(232, 184.00002)
-scale = Vector2(2.8852458, 2.5755396)
-texture = ExtResource("9_gw6fp")
-
 [node name="VScrollBar" type="VSlider" parent="PanelListe" unique_id=1586305388]
 texture_filter = 1
 layout_mode = 0
@@ -162,11 +157,35 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="PanelInfos" type="Panel" parent="." unique_id=917347651]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Winsprite" type="Sprite2D" parent="." unique_id=1273071589]
+position = Vector2(232, 184.00002)
+scale = Vector2(2.8852458, 2.5755396)
+texture = ExtResource("9_gw6fp")
+
+[node name="Label" type="Label" parent="." unique_id=1467292692]
+texture_filter = 1
+offset_left = 80.0
+offset_top = 24.0
+offset_right = 384.0
+offset_bottom = 64.0
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=2020245547]
+offset_left = 104.0
+offset_top = 96.0
+offset_right = 360.0
+offset_bottom = 312.0
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=282040344]
 position = Vector2(736, 320)
