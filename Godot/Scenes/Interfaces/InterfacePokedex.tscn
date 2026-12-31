@@ -14,6 +14,8 @@
 [ext_resource type="Texture2D" uid="uid://dg6hgcvf4la53" path="res://Asset/Interface/Pokedex/arrow.png" id="12_naiud"]
 [ext_resource type="Script" uid="uid://c5eevj42waja4" path="res://Scripts/Interface/Éléments/Arrow.gd" id="13_4bpaq"]
 [ext_resource type="Script" uid="uid://bfvx0irowt1o7" path="res://Scripts/Interface/Éléments/ScrollContainer.gd" id="14_4bpaq"]
+[ext_resource type="Texture2D" uid="uid://bd5p1lxx60rbi" path="res://Asset/Interface/Pokedex/frameinfos.png" id="14_mh7aj"]
+[ext_resource type="Texture2D" uid="uid://cn3rx383m5f1c" path="res://Asset/Interface/Types/Acier.tres" id="15_mveor"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4bpaq"]
 texture = ExtResource("10_naiud")
@@ -35,12 +37,12 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_ejbpl")
 
-[node name="Frame" type="Sprite2D" parent="." unique_id=1165484811]
+[node name="PanelListe" type="Panel" parent="." unique_id=1532013952]
+
+[node name="Frame" type="Sprite2D" parent="PanelListe" unique_id=1165484811]
 position = Vector2(576, 40)
 scale = Vector2(3.6, 2.857143)
 texture = ExtResource("3_0kyna")
-
-[node name="PanelListe" type="Panel" parent="." unique_id=1532013952]
 
 [node name="BoutonInfos" type="TextureButton" parent="PanelListe" unique_id=772901615]
 layout_mode = 0
@@ -175,12 +177,54 @@ vertical_alignment = 1
 resize_font_to_fit = true
 
 [node name="PanelInfos" type="Panel" parent="." unique_id=917347651]
-visible = false
+self_modulate = Color(1, 1, 1, 0)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Frameinfos" type="TextureRect" parent="PanelInfos" unique_id=861905151]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("14_mh7aj")
+
+[node name="PanelInfosResume" type="Panel" parent="PanelInfos" unique_id=814921474]
+layout_mode = 0
+
+[node name="HBoxTypes" type="HBoxContainer" parent="PanelInfos/PanelInfosResume" unique_id=951145168]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 368.0
+offset_right = 408.0
+offset_bottom = 440.0
+alignment = 1
+
+[node name="Type1" type="TextureRect" parent="PanelInfos/PanelInfosResume/HBoxTypes" unique_id=1339407569]
+custom_minimum_size = Vector2(170, 72)
+custom_maximum_size = Vector2(170, 72)
+layout_mode = 2
+texture = ExtResource("15_mveor")
+
+[node name="Type2" type="TextureRect" parent="PanelInfos/PanelInfosResume/HBoxTypes" unique_id=2053463132]
+custom_minimum_size = Vector2(170, 72)
+custom_maximum_size = Vector2(170, 72)
+layout_mode = 2
+
+[node name="LabelDescription" type="Label" parent="PanelInfos/PanelInfosResume" unique_id=1670137085]
+texture_filter = 1
+layout_mode = 0
+offset_left = 32.0
+offset_top = 464.0
+offset_right = 1120.0
+offset_bottom = 640.0
+theme_override_font_sizes/font_size = 50
+autowrap_mode = 2
+resize_font_to_fit = true
 
 [node name="Winsprite" type="Sprite2D" parent="." unique_id=1273071589]
 position = Vector2(232, 184.00002)
@@ -208,4 +252,5 @@ stretch_mode = 5
 [node name="Marker2D" type="Marker2D" parent="." unique_id=282040344]
 position = Vector2(736, 320)
 
+[connection signal="pressed" from="PanelListe/BoutonInfos" to="." method="infos"]
 [connection signal="value_changed" from="PanelListe/VScrollBar" to="PanelListe/ScrollContainer" method="_on_slider_changed"]
