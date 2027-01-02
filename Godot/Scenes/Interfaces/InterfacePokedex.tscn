@@ -16,6 +16,8 @@
 [ext_resource type="Script" uid="uid://bfvx0irowt1o7" path="res://Scripts/Interface/Éléments/ScrollContainer.gd" id="14_4bpaq"]
 [ext_resource type="Texture2D" uid="uid://bd5p1lxx60rbi" path="res://Asset/Interface/Pokedex/frameinfos.png" id="14_mh7aj"]
 [ext_resource type="Texture2D" uid="uid://cn3rx383m5f1c" path="res://Asset/Interface/Types/Acier.tres" id="15_mveor"]
+[ext_resource type="Texture2D" uid="uid://cbtr3gkok6ia3" path="res://Asset/Interface/left.png" id="16_3rc5d"]
+[ext_resource type="Texture2D" uid="uid://dpbmsj0mskp1j" path="res://Asset/Interface/right.png" id="17_nxc0u"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4bpaq"]
 texture = ExtResource("10_naiud")
@@ -25,6 +27,20 @@ expand_margin_right = 4.0
 expand_margin_bottom = 6.0
 
 [sub_resource type="Theme" id="Theme_of7iv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3rc5d"]
+bg_color = Color(0, 0.24461794, 0.6279458, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nxc0u"]
+bg_color = Color(0.7850338, 0.5863468, 1.92523e-07, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
 
 [node name="InterfacePokedex" type="CanvasLayer" unique_id=964292770]
 script = ExtResource("1_iixsf")
@@ -196,7 +212,127 @@ texture = ExtResource("14_mh7aj")
 [node name="PanelInfosResume" type="Panel" parent="PanelInfos" unique_id=814921474]
 layout_mode = 0
 
-[node name="HBoxTypes" type="HBoxContainer" parent="PanelInfos/PanelInfosResume" unique_id=951145168]
+[node name="GridContainer" type="GridContainer" parent="PanelInfos/PanelInfosResume" unique_id=2141038993]
+layout_mode = 0
+offset_left = 416.0
+offset_top = 96.0
+offset_right = 1112.0
+offset_bottom = 376.0
+columns = 2
+
+[node name="LabelTaille" type="Label" parent="PanelInfos/PanelInfosResume/GridContainer" unique_id=367449377]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Taille : "
+vertical_alignment = 1
+autowrap_mode = 2
+resize_font_to_fit = true
+
+[node name="LabelPoids" type="Label" parent="PanelInfos/PanelInfosResume/GridContainer" unique_id=37683891]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Poids : "
+vertical_alignment = 1
+autowrap_mode = 2
+resize_font_to_fit = true
+
+[node name="LabelTalents" type="Label" parent="PanelInfos/PanelInfosResume/GridContainer" unique_id=1641764011]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Talents : "
+vertical_alignment = 1
+autowrap_mode = 2
+resize_font_to_fit = true
+
+[node name="LabelObjetsTenus" type="Label" parent="PanelInfos/PanelInfosResume/GridContainer" unique_id=2111061702]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Objets tenus : "
+vertical_alignment = 1
+autowrap_mode = 2
+resize_font_to_fit = true
+
+[node name="LabelGroupeOeuf" type="Label" parent="PanelInfos/PanelInfosResume/GridContainer" unique_id=1094307412]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Groupe d'oeuf : "
+vertical_alignment = 1
+autowrap_mode = 2
+resize_font_to_fit = true
+
+[node name="LabelEV" type="Label" parent="PanelInfos/PanelInfosResume/GridContainer" unique_id=2040834240]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "EV donnés : "
+vertical_alignment = 1
+autowrap_mode = 2
+resize_font_to_fit = true
+
+[node name="LabelExpBase" type="Label" parent="PanelInfos/PanelInfosResume/GridContainer" unique_id=581116257]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Exp de base : "
+vertical_alignment = 1
+autowrap_mode = 2
+resize_font_to_fit = true
+
+[node name="LabelGenre" type="Label" parent="PanelInfos/PanelInfosResume/GridContainer" unique_id=1826411599]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Ratio genre : "
+vertical_alignment = 1
+autowrap_mode = 2
+resize_font_to_fit = true
+
+[node name="LabelCourbeExp" type="Label" parent="PanelInfos/PanelInfosResume/GridContainer" unique_id=1042398096]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Courbe d'exp : "
+vertical_alignment = 1
+autowrap_mode = 2
+resize_font_to_fit = true
+
+[node name="LabelTauxCapture" type="Label" parent="PanelInfos/PanelInfosResume/GridContainer" unique_id=1134370480]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Taux de capture : "
+vertical_alignment = 1
+autowrap_mode = 2
+resize_font_to_fit = true
+
+[node name="PanelInfosCapacites" type="Panel" parent="PanelInfos" unique_id=1013850110]
+layout_mode = 0
+
+[node name="PanelInfosStatsBase" type="Panel" parent="PanelInfos" unique_id=1172636887]
+layout_mode = 0
+
+[node name="PanelInfosFaiblesses" type="Panel" parent="PanelInfos" unique_id=2045829700]
+layout_mode = 0
+
+[node name="PanelInfosLocalisation" type="Panel" parent="PanelInfos" unique_id=710331777]
+layout_mode = 0
+
+[node name="HBoxTypes" type="HBoxContainer" parent="PanelInfos" unique_id=951145168]
 layout_mode = 0
 offset_left = 56.0
 offset_top = 368.0
@@ -204,27 +340,94 @@ offset_right = 408.0
 offset_bottom = 440.0
 alignment = 1
 
-[node name="Type1" type="TextureRect" parent="PanelInfos/PanelInfosResume/HBoxTypes" unique_id=1339407569]
+[node name="Type1" type="TextureRect" parent="PanelInfos/HBoxTypes" unique_id=1339407569]
 custom_minimum_size = Vector2(170, 72)
 custom_maximum_size = Vector2(170, 72)
 layout_mode = 2
 texture = ExtResource("15_mveor")
 
-[node name="Type2" type="TextureRect" parent="PanelInfos/PanelInfosResume/HBoxTypes" unique_id=2053463132]
+[node name="Type2" type="TextureRect" parent="PanelInfos/HBoxTypes" unique_id=2053463132]
 custom_minimum_size = Vector2(170, 72)
 custom_maximum_size = Vector2(170, 72)
 layout_mode = 2
 
-[node name="LabelDescription" type="Label" parent="PanelInfos/PanelInfosResume" unique_id=1670137085]
+[node name="LabelDescription" type="Label" parent="PanelInfos" unique_id=1670137085]
 texture_filter = 1
 layout_mode = 0
 offset_left = 32.0
 offset_top = 464.0
 offset_right = 1120.0
 offset_bottom = 640.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
 theme_override_font_sizes/font_size = 50
 autowrap_mode = 2
 resize_font_to_fit = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelInfos" unique_id=1003331993]
+layout_mode = 0
+offset_left = 416.0
+offset_top = 384.0
+offset_right = 1112.0
+offset_bottom = 440.0
+
+[node name="BoutonGauche" type="Button" parent="PanelInfos/HBoxContainer" unique_id=1752801614]
+custom_maximum_size = Vector2(56, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+icon = ExtResource("16_3rc5d")
+flat = true
+expand_icon = true
+
+[node name="LabelGauche" type="Label" parent="PanelInfos/HBoxContainer" unique_id=1762491281]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+vertical_alignment = 1
+resize_font_to_fit = true
+
+[node name="LabelDroite" type="Label" parent="PanelInfos/HBoxContainer" unique_id=805461005]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+horizontal_alignment = 2
+vertical_alignment = 1
+resize_font_to_fit = true
+
+[node name="BoutonDroite" type="Button" parent="PanelInfos/HBoxContainer" unique_id=1626277499]
+custom_maximum_size = Vector2(56, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+icon = ExtResource("17_nxc0u")
+flat = true
+icon_alignment = 2
+expand_icon = true
+
+[node name="BoutonGenre" type="Button" parent="PanelInfos" unique_id=2075451720]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 184.0
+offset_right = 176.0
+offset_bottom = 224.0
+rotation = -1.5707964
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_3rc5d")
+text = "Femelle"
+
+[node name="BoutonShiny" type="Button" parent="PanelInfos" unique_id=1530956076]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 360.0
+offset_right = 176.0
+offset_bottom = 400.0
+rotation = -1.5707964
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_nxc0u")
+text = "Shiny"
 
 [node name="Winsprite" type="Sprite2D" parent="." unique_id=1273071589]
 position = Vector2(232, 184.00002)
@@ -233,9 +436,9 @@ texture = ExtResource("9_gw6fp")
 
 [node name="Label" type="Label" parent="." unique_id=1467292692]
 texture_filter = 1
-offset_left = 80.0
+offset_left = 72.0
 offset_top = 24.0
-offset_right = 384.0
+offset_right = 392.0
 offset_bottom = 64.0
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -254,3 +457,5 @@ position = Vector2(736, 320)
 
 [connection signal="pressed" from="PanelListe/BoutonInfos" to="." method="infos"]
 [connection signal="value_changed" from="PanelListe/VScrollBar" to="PanelListe/ScrollContainer" method="_on_slider_changed"]
+[connection signal="pressed" from="PanelInfos/BoutonGenre" to="." method="_on_bouton_genre_pressed"]
+[connection signal="pressed" from="PanelInfos/BoutonShiny" to="." method="_on_bouton_shiny_pressed"]

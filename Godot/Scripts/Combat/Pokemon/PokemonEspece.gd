@@ -17,6 +17,24 @@ enum CourbeExp {
 	EXP_1_640_000, # Fluctuante
 }
 
+enum GroupeOeuf {
+	AERIEN,
+	AMORPHE,
+	AQUATIQUE_1,
+	AQUATIQUE_2,
+	AQUATIQUE_3,
+	DRACONIQUE,
+	FEERIQUE,
+	HUMANOIDE,
+	INCONNU,
+	INSECTOIDE,
+	METAMORPH,
+	MINERAL,
+	MONSTRUEUX,
+	TERRESTRE,
+	VEGETAL
+}
+
 # ======================================================
 # --- IDENTITÉ & POKÉDEX ---
 # ======================================================
@@ -72,6 +90,7 @@ func get_stat_base(nom_stat: String) -> int:
 @export var ev_vit: int = 0
 @export var objets_tenus_sauvages: Dictionary = {}
 @export var evolutions: Array[Resource] = []
+@export var groupe_oeuf: Array[GroupeOeuf] = []
 
 # ======================================================
 # --- CAPACITÉS (MOVEPOOL) ---
@@ -155,3 +174,40 @@ func get_xp_necessaire_pour_niveau(n: int) -> int:
 			if lvl <= 36: return floor(pow(lvl, 3) * ((lvl + 14.0) / 50.0))
 			return floor(pow(lvl, 3) * ((floor(lvl / 2.0) + 32.0) /50.0))
 	return 0
+
+func get_ev() -> String:
+	var evs: String = ""
+	var i = 0
+	if ev_pv > 0:
+		evs += "+" + str(ev_pv) + "PV"
+		i += 1
+	if ev_atq > 0:
+		if i > 0:
+			evs += ", "
+		evs += "+" + str(ev_atq) + "Attaque"
+		i += 1
+	if ev_def > 0:
+		if i > 0:
+			evs += ", "
+		evs += "+" + str(ev_def) + "Défense"
+		i += 1
+	if ev_atq_spe > 0:
+		if i > 0:
+			evs += ", "
+		evs += "+" + str(ev_atq_spe) + "Attaque Spéciale"
+		i += 1
+	if ev_def_spe > 0:
+		if i > 0:
+			evs += ", "
+		evs += "+" + str(ev_def_spe) + "Défense Spéciale"
+		i += 1
+	if ev_vit > 0:
+		if i > 0:
+			evs += ", "
+		evs += "+" + str(ev_vit) + "Vitesse"
+		i += 1
+	return evs
+
+func get_genre() -> String:
+	if ratio_male == -1: return "Asexué"
+	return str(ratio_male) + " % Mâle / " + str(100 - ratio_male) + " % Femelle"

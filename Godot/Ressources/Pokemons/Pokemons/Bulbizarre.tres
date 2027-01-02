@@ -156,6 +156,7 @@ vitesse_base = 45
 taux_capture = 45
 courbe_experience = 3
 ev_atq_spe = 1
+groupe_oeuf = Array[int]([12, 14])
 attques_de_depart = Array[ExtResource("1_hptl0")]([ExtResource("2_shob7"), ExtResource("3_i4ajg")])
 attaques_par_niveau = Array[ExtResource("2_83nns")]([SubResource("Resource_aqram"), SubResource("Resource_gqd6j"), SubResource("Resource_pj1s4"), SubResource("Resource_0idss"), SubResource("Resource_6752v"), SubResource("Resource_ni8vj"), SubResource("Resource_hok6e"), SubResource("Resource_0wotr"), SubResource("Resource_eyspu"), SubResource("Resource_b6wo6"), SubResource("Resource_u7xb6"), SubResource("Resource_cw6nc"), SubResource("Resource_fyp54")])
 attaques_ct_cs = Array[ExtResource("1_hptl0")]([ExtResource("2_fyp54"), ExtResource("15_cw6nc"), ExtResource("4_qhmy0"), ExtResource("5_tnifw"), ExtResource("6_obi0o"), ExtResource("7_2hec0"), ExtResource("8_2hec0"), ExtResource("9_gn3bp"), ExtResource("10_12nij"), ExtResource("11_81au4"), ExtResource("12_blbk5"), ExtResource("13_xl2je"), ExtResource("14_6ps4u"), ExtResource("15_f55ks"), ExtResource("16_3tmbi"), ExtResource("17_8djb0"), ExtResource("18_8de0e"), ExtResource("19_msccd"), ExtResource("20_najdl")])

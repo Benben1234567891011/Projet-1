@@ -146,6 +146,7 @@ exp_de_base = 141
 courbe_experience = 3
 ev_atq_spe = 1
 ev_def_spe = 1
+groupe_oeuf = Array[int]([12, 14])
 attques_de_depart = Array[ExtResource("1_3shsd")]([ExtResource("32_garns"), ExtResource("33_ia8ng"), ExtResource("34_6ku27"), ExtResource("35_v6siv")])
 attaques_par_niveau = Array[ExtResource("2_44ueb")]([SubResource("Resource_wmb3w"), SubResource("Resource_0qcvm"), SubResource("Resource_uvvxe"), SubResource("Resource_junk1"), SubResource("Resource_kww5u"), SubResource("Resource_c68xe"), SubResource("Resource_rxjx7"), SubResource("Resource_pmdna"), SubResource("Resource_s80jc"), SubResource("Resource_8fqww"), SubResource("Resource_6drpi")])
 attaques_ct_cs = Array[ExtResource("1_3shsd")]([ExtResource("2_77in8"), ExtResource("3_1akmo"), ExtResource("4_l7im6"), ExtResource("5_ejk70"), ExtResource("6_1g7qq"), ExtResource("7_y60il"), ExtResource("8_6r4yp"), ExtResource("9_jqavs"), ExtResource("10_uejow"), ExtResource("11_1h5y3"), ExtResource("12_h3r5u"), ExtResource("13_12s68"), ExtResource("14_e77sf"), ExtResource("15_lup5l"), ExtResource("16_f85il"), ExtResource("17_dy6ac"), ExtResource("18_mk46x"), ExtResource("19_n43uc"), ExtResource("20_5i8rp")])
